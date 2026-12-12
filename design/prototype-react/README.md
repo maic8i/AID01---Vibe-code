@@ -89,10 +89,13 @@ Người nhận làm theo mục **Cách mở prototype** ở trên.
 | File | Chứa gì |
 |---|---|
 | `index.html` | Trang vỏ, Vite dùng làm điểm vào. Không mở trực tiếp |
-| `src/main.jsx` | Theme Ant Design, lấy từ token Figma (màu, font Roboto) |
-| `src/App.jsx` | Các màn SCR-05, 06, 07, 08, 12 cùng các sheet và popup |
-| `src/data.js` | Dữ liệu mẫu và rule nghiệp vụ theo SRS (BR-11 đến BR-42) |
-| `src/app.css` | Số đo lấy từ Figma (padding, bo góc, cỡ chữ) |
+| `src/main.jsx` | Nạp token, mở trang handoff (`src/site/Site.jsx`) |
+| `src/tokens/` | Token từ Figma: `figma-variables.json` → `build_tokens.py` → `tokens.css` |
+| `src/ds/`, `src/snowflakes/`, `src/templates/` | Component theo 3 tầng |
+| `src/prototype/screens.jsx` | Các màn SCR-05, 06, 07, 08, 12 cùng các sheet và popup |
+| `src/prototype/flows.js` | 4 flow ở menu trang Screen & Flow + bảng màn còn thiếu |
+| `src/data.js` | Dữ liệu mẫu và rule nghiệp vụ theo SRS (BR-11 đến BR-42), dùng chung với bản Mobbin |
+| `src/mobbin/`, `mobbin.html` | Bản tham khảo Mobbin (luồng research, dùng Ant Design) |
 | `public/assets/` | Icon, mascot, robot tải từ Figma |
 
 Phần đang giả lập vì SRS còn `[THIẾU]`: công thức gợi ý AI, câu nhắn Rolly ở màn chi tiết, cách làm tròn hạn mức tuần.

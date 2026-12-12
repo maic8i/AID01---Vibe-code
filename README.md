@@ -18,6 +18,10 @@ Repo chuẩn bị vibecode cho tính năng TN02 của đề DE02 (App theo dõi 
 
 ## Xem handoff + prototype
 
+**Cách nhanh (macOS):** bấm đúp file `Mo-prototype.command` ở thư mục gốc. Lần đầu nó tự cài thư viện, rồi tự mở trình duyệt vào trang flow http://localhost:5174/#/flows. Giữ cửa sổ Terminal mở trong lúc xem. (Lần đầu macOS có thể chặn: chuột phải vào file → Open → Open.)
+
+Cách thủ công:
+
 Cần cài Node.js, rồi trong thư mục `design/prototype-react/` chạy:
 
 ```bash
