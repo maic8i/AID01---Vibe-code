@@ -46,4 +46,4 @@
   - Site handoff `src/site/`: Tổng quan 7 tầng, Foundation, Token, DS component, Snowflake, Template, Screen & Flow.
 - Gợi ý (không phải từ nguồn): tầng Foundation gồm PRD §4 + SRS §10; phần "Quy tắc thiết kế" đọc từ Figma, chưa ai chốt.
 - `design/cau-truc-handoff.html` thay bằng site trên, giữ lại để đối chiếu. `src/App.jsx`, `src/app.css` cũ không còn dùng.
-- Người dùng duyệt bản cuối là trang Screen & Flow (`http://localhost:5174/#/flows`). Đã xoá `design/cau-truc-handoff.html`, `src/App.jsx`, `src/app.css`, `ring-an-uong.svg` (lấy lại được từ commit 86eb614). Giữ bản Mobbin (luồng research khác). Thêm file bấm đúp `Mo-prototype.command` ở gốc repo.
+- Người dùng duyệt bản cuối là trang Screen & Flow (`http://localhost:5174/#/flows`). Đã xoá `design/cau-truc-handoff.html`, `src/App.jsx`, `src/app.css`, `ring-an-uong.svg` (lấy lại được từ commit 86eb614). Giữ bản Mobbin (luồng research khác). Thêm file bấm đúp `Handoff-prototype.command` ở gốc repo.
