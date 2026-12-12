@@ -13,6 +13,8 @@ Trang handoff tính năng Danh mục & ngân sách, dựng theo Figma "PX 19 - d
 
 Bản tham khảo Mobbin (antd) vẫn ở `/mobbin.html`.
 
+File HTML đơn (không cần server): `python3 build_single.py` → `TN02-handoff.html` ở gốc repo. Ảnh được nhúng vào file; ảnh ghép tên lúc chạy đọc qua `asset()` trong `src/data.js`.
+
 ## Cách mở prototype
 
 > Không bấm đúp mở `index.html`, sẽ chỉ thấy trang trắng. Prototype phải chạy qua lệnh `npm run dev` rồi mở bằng địa chỉ `http://localhost:5174`.

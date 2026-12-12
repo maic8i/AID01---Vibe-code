@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import * as D from '../ds/index.jsx';
 import * as S from '../snowflakes/index.jsx';
 import * as T from '../templates/index.jsx';
+import { asset } from '../data.js';
 
 const cA = { name: 'Ăn uống', icon: '/assets/cat-an-uong.svg', color: '#1890FF' };
 const cB = { name: 'Giải trí', icon: '/assets/cat-giai-tri.svg', color: '#F5222D' };
@@ -63,7 +64,7 @@ export const DS = [
   { name: 'CategoryIcon', figma: 'Category with bg (section Danh mục)', desc: 'Biểu tượng danh mục: icon màu `color`, nền = color 10% (BR-38).', props: [['icon', 'string', 'đường dẫn svg'], ['color', 'hex', 'màu danh mục (dữ liệu, không phải token)'], ['size', 'number', 'mặc định 48']],
     demo: <div className="row"><D.CategoryIcon {...cA} /><D.CategoryIcon {...cB} size={56} /></div>, code: `<CategoryIcon icon={c.icon} color={c.color} size={56} />` },
   { name: 'Icon', figma: '_icon/*, lucide/*', desc: 'SVG làm mask, màu theo currentColor.', props: [['src', 'string', ''], ['size', 'number', '']],
-    demo: <div className="row" style={{ color: 'var(--icon-primary)' }}>{['help', 'history', 'calendar', 'search', 'edit', 'x'].map(i => <D.Icon key={i} src={`/assets/ic-${i}.svg`} size={24} />)}</div>, code: `<Icon src="/assets/ic-help.svg" size={24} />` },
+    demo: <div className="row" style={{ color: 'var(--icon-primary)' }}>{['help', 'history', 'calendar', 'search', 'edit', 'x'].map(i => <D.Icon key={i} src={asset(`ic-${i}.svg`)} size={24} />)}</div>, code: `<Icon src="/assets/ic-help.svg" size={24} />` },
   { name: 'StatusBar · HomeIndicator · Keyboard · Alert', figma: 'iOS kit (thư viện ngoài)', desc: 'Bản code tối thiểu của thư viện ngoài để prototype giống máy. Lên app thật dùng của hệ điều hành.', ext: true,
     props: [['Keyboard.onKey', '(0–9 | "bs") => void', ''], ['Alert', 'open, title, message, actions, onClose', 'popup MSG-11']],
     demo: <Box h={300}><D.Keyboard onKey={() => {}} /><D.Alert open title='Xoá danh mục "Con cái"?' message="Ngân sách của danh mục sẽ bị xoá." actions={<><D.Button type="secondary" danger>Xoá</D.Button><D.Button type="soft">Đóng</D.Button></>} /></Box>,

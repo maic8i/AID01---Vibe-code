@@ -1,6 +1,8 @@
 // Dữ liệu + rule nghiệp vụ theo doc/ba/srs/srs-tn02.md. Lưu localStorage.
 export const CFG = { maxTotal: 40, warn: 0.8, over: 1, roundTo: 50000, minContrast: 3 };
-const A = n => `/assets/cat-${n}.svg`;
+// Ảnh ghép tên lúc chạy: bản HTML đơn (build_single.py) nhúng sẵn vào window.__ASSETS
+export const asset = f => globalThis.__ASSETS?.[f] || `/assets/${f}`;
+const A = n => asset(`cat-${n}.svg`);
 
 export const GROUPS = [
   ['inc', 'Các khoản thu nhập'], ['live', 'Chi tiêu sinh hoạt'], ['adhoc', 'Chi phí phát sinh'],

@@ -18,6 +18,8 @@ Repo chuẩn bị vibecode cho tính năng TN02 của đề DE02 (App theo dõi 
 
 ## Xem handoff + prototype
 
+**Không cần cài gì:** bấm đúp file `TN02-handoff.html` ở thư mục gốc (1 file, gửi được cho người khác). Trang Screen & Flow ở mục "5–6" bên trái. Sửa code xong thì tạo lại file: trong `design/prototype-react/` chạy `python3 build_single.py`.
+
 **Cách nhanh (macOS):** bấm đúp file `Handoff-prototype.command` ở thư mục gốc. Lần đầu nó tự cài thư viện, rồi tự mở trình duyệt vào trang flow http://localhost:5174/#/flows. Giữ cửa sổ Terminal mở trong lúc xem. (Lần đầu macOS có thể chặn: chuột phải vào file → Open → Open.)
 
 Cách thủ công:
