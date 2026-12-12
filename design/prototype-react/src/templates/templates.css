@@ -1,0 +1,15 @@
+/* Tầng Template. Padding/gap lấy từ slot trong Figma. */
+.t-form { height: 100%; display: flex; flex-direction: column; background: var(--bg-default); }
+.t-form .slot-form { flex: 1; overflow-y: auto; padding: var(--spacing-6) var(--spacing-4); display: flex; flex-direction: column; gap: var(--spacing-6); }
+.t-items { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.t-search { display: flex; gap: var(--spacing-4); margin-bottom: var(--spacing-4); }
+.t-search .inp { flex: 1; }
+.t-groups { display: flex; flex-direction: column; gap: var(--spacing-4); }
+.t-icongrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--spacing-3); }
+.t-foot { display: flex; gap: var(--spacing-4); margin-top: var(--spacing-6); }
+.t-content { height: 100%; overflow-y: auto; scrollbar-width: none; background: var(--bg-muted); }
+.t-content::-webkit-scrollbar { display: none; }
+.t-top-wrap { background: var(--bg-default); border-radius: 0 0 var(--radius-3xl) var(--radius-3xl); padding-bottom: var(--spacing-6); }
+.t-top-wrap .slot-top { padding: var(--spacing-4) var(--spacing-4) 0; display: flex; flex-direction: column; gap: var(--spacing-4); }
+.t-lh { padding: var(--spacing-4) var(--spacing-4) 0; }
+.t-content .slot-list { padding: var(--spacing-4) var(--spacing-4) var(--spacing-8); display: flex; flex-direction: column; gap: var(--spacing-6); }

@@ -1,0 +1,12 @@
+/* Khung điện thoại + chỗ ghép riêng của màn (không thuộc DS). */
+.phone { width: 402px; height: 874px; border-radius: 48px; background: var(--bg-muted); position: relative; overflow: hidden; box-shadow: 0 20px 60px rgb(0 0 0 / .2); flex: none; color: var(--text-default); font: var(--font-weight-regular) var(--font-size-14)/var(--font-line-height-22) var(--font-family-body); }
+.phone > :first-child { height: 100%; }
+.page-white { height: 100%; overflow-y: auto; background: var(--bg-default); scrollbar-width: none; }
+.page-white .pad { padding: var(--spacing-4) var(--spacing-4) 42px; display: flex; flex-direction: column; gap: var(--spacing-4); }
+.err { color: var(--text-error); font: var(--font-weight-regular) var(--font-size-12)/var(--font-line-height-20) var(--font-family-body); margin: 0; }
+.slot-top .ai-strip, .slot-list .ai-strip { padding: 0; }
+.slot-list .ai-strip { margin-right: calc(-1 * var(--spacing-4)); }
+.icpick { border: 0; background: none; padding: 0; cursor: pointer; border-radius: var(--radius-full); }
+.icpick[aria-pressed=true] { outline: 2px solid var(--border-focus); }
+.colorpick { display: flex; flex-direction: column; align-items: center; gap: var(--spacing-4); }
+.colorpick input[type=color] { width: 100%; height: 160px; border: 0; padding: 0; background: none; cursor: pointer; }

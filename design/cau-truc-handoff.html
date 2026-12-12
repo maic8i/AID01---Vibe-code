@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TN02 · Cấu trúc handoff (PX 19)</title>
+<style>
+  :root{--ink:#16181d;--mute:#5f6670;--line:#e3e6ea;--bg:#f6f7f9;--card:#fff;--blue:#0a7cff;
+    --t1:#7c3aed;--t2:#0a7cff;--t3:#0d9488;--t4:#d97706;--t5:#db2777;--t6:#475569}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  header{padding:32px 40px 8px;max-width:1240px;margin:auto}
+  h1{font-size:28px;margin:0 0 6px}
+  h2{font-size:21px;margin:0 0 4px}
+  h3{font-size:16px;margin:18px 0 8px}
+  .sub{color:var(--mute);margin:0}
+  main{max-width:1240px;margin:auto;padding:0 40px 80px}
+  nav{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:24px;display:flex;gap:8px;flex-wrap:wrap}
+  nav a{padding:6px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+  nav a:hover{border-color:var(--blue);color:var(--blue)}
+  section{margin:0 0 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mute);font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+  code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:#eef1f4;padding:1px 5px;border-radius:5px}
+  .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:600;margin:2px 4px 2px 0;border:1px solid transparent}
+  .muted{color:var(--mute)}
+  /* tầng */
+  .stack{display:flex;flex-direction:column;gap:0}
+  .tier{display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:16px;padding:16px 18px;border:1px solid var(--line);border-left:6px solid var(--c);background:var(--card);border-radius:12px}
+  .tier+.arrow{height:22px;display:flex;align-items:center;padding-left:96px;color:var(--mute);font-size:13px}
+  .tier .name{font-weight:700;font-size:17px;color:var(--c)}
+  .tier .where{font-size:12.5px;color:var(--mute);margin-top:4px}
+  .tier .count{font-size:19px;font-weight:700;margin-top:6px}
+  .tier h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+  .tier p{margin:0}
+  @media (max-width:900px){.tier{grid-template-columns:1fr}}
+  /* token */
+  .ramp{display:flex;gap:2px;margin:4px 0 10px}
+  .ramp span{flex:1;height:18px;border-radius:3px}
+  /* flow */
+  .flow{overflow-x:auto;padding-bottom:6px}
+  .row{display:flex;align-items:stretch;gap:0;margin:10px 0}
+  .scr{min-width:200px;max-width:200px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;cursor:pointer}
+  .scr:hover,.scr.on{border-color:var(--blue);box-shadow:0 0 0 3px #0a7cff22}
+  .scr b{display:block;font-size:13.5px;margin-bottom:4px}
+  .scr .tpl{font-weight:700}
+  .edge{min-width:120px;max-width:120px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:12px;color:var(--mute);text-align:center;padding:0 6px}
+  .edge:after{content:"";display:block;width:100%;height:2px;background:var(--blue);margin-top:4px;
+    mask:linear-gradient(90deg,#000 calc(100% - 8px),transparent 0);-webkit-mask:linear-gradient(90deg,#000 calc(100% - 8px),transparent 0)}
+  .branch{padding-left:24px;border-left:2px dashed #b9c3cf;margin-left:12px}
+  .branch .from{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+  .detail{margin-top:12px}
+  .t-ds{background:#e8f1ff;color:#0a5fc2}.t-sf{background:#e6f7f5;color:#0b766b}.t-tp{background:#fdf2e3;color:#a35a05}
+  .t-ext{background:#eef1f4;color:#475569}.t-raw{background:#fde8ef;color:#b4235c}
+  .legend .pill{margin-right:8px}
+  .trace{font-size:14px}
+  .trace ol{margin:6px 0 0;padding-left:20px}
+  .trace li{margin:4px 0}
+  .warn{background:#fff8eb;border:1px solid #f5d9a8;border-radius:12px;padding:14px 18px}
+  .warn li{margin:3px 0}
+</style>
+</head>
+<body>
+<p style="background:#fef3c7;padding:10px 16px;margin:0">Bản cũ. Bản mới (code + prototype): <code>design/prototype-react</code>, chạy <code>npm run dev</code> rồi mở http://localhost:5174</p>
+<header>
+  <h1>TN02 · Danh mục & ngân sách: cấu trúc handoff</h1>
+  <p class="sub">File Figma "PX 19 - design". Cập nhật 12/12/2026. Nguồn nghiệp vụ: <code>doc/ba/srs/srs-tn02.md</code>. Số liệu đọc trực tiếp từ file Figma.</p>
+</header>
+<main>
+<nav>
+  <a href="#tang">Các tầng</a><a href="#token">1 · Token</a><a href="#ds">2 · Component base (DS)</a>
+  <a href="#snow">3 · Snowflake</a><a href="#tpl">Template</a><a href="#flow">4 · Flow handoff</a><a href="#trace">Truy vết 1 màn</a><a href="#gap">Chưa xong</a>
+</nav>
+
+<section id="tang">
+  <h2>Các tầng: tầng trên cấp instance cho tầng dưới</h2>
+  <p class="muted">Đọc từ trên xuống: mỗi tầng chỉ dùng instance của các tầng phía trên nó, không bao giờ ngược lại. Một component được đặt ở tầng chung nhất (gần Token nhất) mà nó vẫn đúng nghĩa: càng gắn với màn / rule cụ thể thì càng đi xuống.</p>
+  <div class="stack" id="tiers"></div>
+</section>
+
+<section id="token">
+  <h2>1 · Token (Figma Variables + Text styles)</h2>
+  <p class="muted">Page: Local variables của file. Component DS gắn biến Semantic, không gắn thẳng Primitive.</p>
+  <div class="grid g2" id="tokenCards"></div>
+</section>
+
+<section id="ds">
+  <h2>2 · Component base (DS)</h2>
+  <p class="muted">Page <b>Components</b>, section "DS Components". Không mang nghiệp vụ, dùng được cho mọi tính năng.</p>
+  <div class="grid g2" id="dsCards"></div>
+</section>
+
+<section id="snow">
+  <h2>3 · Snowflake</h2>
+  <p class="muted">Page <b>Snowflakes</b>. Vẫn là component (có props, variant) nhưng gắn với một màn / rule cụ thể. Mỗi section có text "Context" ghi màn, BR, MSG.</p>
+  <div class="grid g2" id="sfCards"></div>
+</section>
+
+<section id="tpl">
+  <h2>Template (tầng tuỳ chọn, giữa Snowflake và Screen)</h2>
+  <p class="muted">Page <b>Templates</b>. Khung màn lặp lại: phần cố định là component DS, phần thay đổi là slot. Template thuộc DS vì không gắn nghiệp vụ; nội dung nghiệp vụ (snowflake) chỉ được thả vào slot ở màn.</p>
+  <div class="grid g2" id="tplCards"></div>
+</section>
+
+<section id="flow">
+  <h2>4 · Flow handoff (Screen → Flow)</h2>
+  <p class="muted">Page <b>TN-02</b>: 4 section theo use case trong SRS, màn xếp trái → phải theo bước, mũi tên ghi thao tác. Nhánh (luồng thay thế) nằm ở hàng dưới. Bấm vào màn để xem nó ghép từ đâu.</p>
+  <p class="legend"><span class="pill t-tp">Template</span><span class="pill t-sf">Snowflake</span><span class="pill t-ds">DS</span><span class="pill t-ext">Thư viện ngoài (iOS kit)</span><span class="pill t-raw">Frame rời</span></p>
+  <div id="flows"></div>
+</section>
+
+<section id="trace">
+  <h2>Truy vết 1 màn: SCR-07 có ngân sách</h2>
+  <div class="card trace">
+    <ol>
+      <li><b>Flow</b>: nằm ở Flow 2 · UC-05, sau bước "Bấm Tạo mới (BR-17)" từ SCR-08. Từ đây rẽ sang Flow 3 (chạm thẻ → SCR-12) và nhánh "…" → Action sheet.</li>
+      <li><b>Screen</b> "Danh sách Ngân sách": frame chỉ chứa 1 instance <span class="pill t-tp">Content page</span>.</li>
+      <li><b>Template</b> Content page cấp Status bar, <span class="pill t-ds">Header</span> (title "Ngân sách", 2 action), slot <code>top</code>, slot <code>list</code>, Home Indicator.</li>
+      <li><b>Slot</b>: <code>top</code> = <span class="pill t-ds">Banner</span>; <code>list</code> = <span class="pill t-sf">Month bar</span> + 3 <span class="pill t-sf">Budget card</span> + <span class="pill t-sf">AI budget suggestion</span> (nổi ở đáy).</li>
+      <li><b>Snowflake</b> Budget card (variant success / warning / error theo BR-18) ghép từ <span class="pill t-ds">Progress ring</span> + <span class="pill t-ds">Badge</span> + <span class="pill t-ds">Category with bg</span>.</li>
+      <li><b>DS</b> Progress ring tô màu bằng token <code>progress/progress-success|warning|error</code> (Semantic) → alias <code>green-300</code>, <code>orange-300</code>, <code>red-300</code> (Primitive).</li>
+    </ol>
+  </div>
+</section>
+
+<section id="gap">
+  <h2>Chưa xong / chưa xác nhận</h2>
+  <div class="warn"><ul id="gaps"></ul></div>
+</section>
+</main>
+
+<script>
+const tiers=[
+ {name:'Token',c:'var(--t6)',where:'Local variables · Text styles',count:'252 biến · 23 style',
+  has:'Primitive (thang màu), Semantic (bg, text, icon, border, tag, progress; Light/Dark), Dimension (radius, spacing), Typography.',
+  from:'Không lấy từ đâu. Là giá trị gốc.',
+  why:'Đổi màu, theme, cỡ chữ ở một chỗ thì cả file đổi theo. Semantic tách nghĩa ("nền mặc định") khỏi giá trị ("neutral-50").'},
+ {name:'DS component',c:'var(--t2)',where:'Page Components › DS Components',count:'28 component / set',
+  has:'Base: Button, Input, Field, Switch, Avatar, Segmented-Item, icon. Ghép: Header, Bottom sheet, Bottom action bar, Progress ring, Action list item, Section header, List row, Segmented-Group, Banner, Scrim, Badge, Empty state.',
+  from:'Token + instance DS khác (vd Header lấy Button icon và Badge; Bottom action bar lấy Button).',
+  why:'Không có từ ngữ hay rule nghiệp vụ. Dùng lại được cho TN01, TN03 và app khác.'},
+ {name:'Snowflake',c:'var(--t3)',where:'Page Snowflakes · 4 section có Context',count:'16 component / set',
+  has:'Budget card, Month bar, AI budget suggestion / confirm, Budget form, Budget summary, Budget chart, Transaction day group, Category group, Category icon picker, Item Danh mục, Card/Log, Tag.',
+  from:'Instance DS (Progress ring, Badge, Field, Section header…) + Category with bg.',
+  why:'Hình dạng là component nhưng nghĩa gắn với màn: trạng thái theo BR-18, gợi ý theo BR-20, 7 nhóm BR-11. Đưa lên DS sẽ kéo rule TN02 vào thư viện chung.'},
+ {name:'Template',c:'var(--t4)',where:'Page Templates › DS Templates',count:'4 template',
+  has:'Form page, Action sheet, Picker sheet (mode icon / single / multi), Content page (gộp Detail + List).',
+  from:'Instance DS (Header, Bottom sheet, Scrim, Bottom action bar, Section header…) + slot rỗng cho nội dung.',
+  why:'Khung lặp ở ≥ 3 màn (Ver 2 + TN-02). Không gắn nghiệp vụ nên ở tầng DS; snowflake chỉ được thả vào slot ở màn.'},
+ {name:'Screen',c:'var(--t5)',where:'Page TN-02 · trong section Flow',count:'27 màn',
+  has:'Một trạng thái cụ thể của một màn SCR (trống, đã điền, mở sheet, lỗi…). Tên + nhãn SCR / BR / MSG ở trên.',
+  from:'1 instance Template (19 màn) hoặc ghép thẳng instance DS + Snowflake (màn chưa có template).',
+  why:'Handoff chỉ chứa instance, không chứa component, để mọi sửa đổi đi từ thư viện xuống.'},
+ {name:'Flow handoff',c:'var(--t1)',where:'Page TN-02 · 4 section',count:'4 flow',
+  has:'Flow 1 UC-04 Danh mục, Flow 2 UC-05 Đặt ngân sách, Flow 3 UC-06 Chi tiết, Flow 4 điểm vào từ SCR-04 (TN01).',
+  from:'Các Screen, xếp theo bước trong SRS §5, mũi tên ghi thao tác, nhánh A1/A2… ở hàng dưới.',
+  why:'Dev đọc theo use case, không theo component. Mỗi mũi tên trả lời "bấm gì thì sang đâu".'}
+];
+document.getElementById('tiers').innerHTML=tiers.map((t,i)=>`
+ <div class="tier" style="--c:${t.c}">
+  <div><div class="name">${t.name}</div><div class="where">${t.where}</div><div class="count">${t.count}</div></div>
+  <div><h4>Chứa gì</h4><p>${t.has}</p></div>
+  <div><h4>Lấy instance từ</h4><p>${t.from}</p></div>
+  <div><h4>Vì sao ở tầng này</h4><p>${t.why}</p></div>
+ </div>${i<tiers.length-1?'<div class="arrow">↓ cấp instance cho</div>':''}`).join('');
+
+// Token
+const ramps={brand:['#eff6fe','#ddebfd','#c2ddfd','#9ac9ff','#60abff','#1890ff','#0077d9','#0065b9','#005198','#004481','#032a50'],
+ neutral:['#fafafa','#f5f5f5','#e5e5e5','#d4d4d4','#a1a1a1','#737373','#525252','#404040','#262626','#171717','#0a0a0a'],
+ green:['#f0fdf4','#dcfce7','#b9f8cf','#7bf1a8','#05df72','#00c65a','#00a447','#00813a','#016630','#0d542b','#032e15'],
+ orange:['#fff7ed','#ffedd5','#ffd7a8','#ffb970','#ff8b1f','#fc7100','#ec5600','#c43e00','#9f2d00','#7e2a0c','#441306'],
+ red:['#fef2f2','#ffe2e2','#ffcaca','#ffa3a4','#ff6568','#fb2c36','#e40016','#bf000f','#9f0712','#82181a','#460809']};
+const tokenCards=[
+ {t:'Primitive',m:'1 mode (Value)',n:134,g:[['13 thang màu × 11 bậc','brand, neutral, red, green, orange, pink, cyan, indigo, purple, lime, amber, blue'],['base','2 (white, black)']],ramp:true,why:'Giá trị thô, ẩn khỏi picker. Chỉ Semantic được alias tới.'},
+ {t:'Semantic',m:'2 mode (Light, Dark)',n:71,g:[['bg','16'],['text','9'],['icon','7'],['border','6'],['utility/tag','30 (màu tag danh mục)'],['progress','3 · thêm 12/12 cho Progress ring']],why:'Component gắn vào đây. Đổi mode thì mọi màn đổi theo.'},
+ {t:'Dimension',m:'1 mode',n:23,g:[['radius','9 (none → full)'],['spacing','14']],why:'Padding, gap, bo góc của component.'},
+ {t:'Typography',m:'1 mode + 23 text style',n:24,g:[['font/*','24 biến: family, size, weight, line-height'],['Text style','display, amount, heading, body, label, caption, overline, mono']],why:'Text style là thứ layer gắn; biến font nằm bên dưới style.'}
+];
+document.getElementById('tokenCards').innerHTML=tokenCards.map(c=>`<div class="card"><h3 style="margin-top:0">${c.t} <span class="muted" style="font-weight:400">· ${c.m} · ${c.n} biến</span></h3>
+ ${c.ramp?Object.entries(ramps).map(([k,v])=>`<div class="muted" style="font-size:12px">${k} (50 → 950)</div><div class="ramp">${v.map(x=>`<span style="background:${x}"></span>`).join('')}</div>`).join(''):''}
+ <table>${c.g.map(r=>`<tr><td><code>${r[0]}</code></td><td>${r[1]}</td></tr>`).join('')}</table><p class="muted" style="margin:10px 0 0">${c.why}</p></div>`).join('');
+
+// DS
+const ds=[
+ {h:'Base (có từ trước)',items:[['Button','108 variant: type × size × state × danger'],['Input','8'],['Field','2: nhãn + Input + chữ trợ giúp'],['Switch','6'],['Avatar','9'],['Segmented-Item','4'],['Button icon','nút tròn chứa icon'],['Category with bg','23 biểu tượng danh mục (section "Danh mục")'],['Nav - Bottom TabBar','4 (section "Nav bar")'],['Icon','lucide/*, category/*, _icon/*']]},
+ {h:'Ghép, thêm cho TN02 (12/12/2026)',items:[['Header','title, back, 2 action, badge'],['Bottom sheet','title, close, mô tả, slot content'],['Bottom action bar','primary + secondary (exposed)'],['Progress ring','success / warning / error, icon swap'],['Action list item','selected, danger'],['Section header','tone, action'],['List row','label + Switch'],['Segmented-Group','2–3 item, trailing icon'],['Banner','ai / success / warning / error, mascot'],['Scrim','lớp phủ 45% (opacity ở layer)'],['Badge','success / warning / error'],['Empty state','minh hoạ, câu, action']]},
+ {h:'Thư viện ngoài (iOS kit, không sửa)',items:[['Status bar - iPhone',''],['Home Indicator',''],['Keyboard',''],['Alert','dùng cho MSG-11'],['Color Picker','dùng cho Thay đổi màu']]}
+];
+document.getElementById('dsCards').innerHTML=ds.map(g=>`<div class="card"><h3 style="margin-top:0">${g.h}</h3><table>${g.items.map(r=>`<tr><td style="width:40%"><b>${r[0]}</b></td><td class="muted">${r[1]}</td></tr>`).join('')}</table></div>`).join('');
+
+// Snowflake
+const sf=[
+ {s:'SCR-07 · Ngân sách',ctx:'UC-05. Trạng thái BR-18: Tốt < 80%, Sắp vượt 80–100%, Đã vượt > 100%. Gợi ý AI BR-20 / MSG-28.',items:[['Budget card','3 variant theo BR-18','Progress ring, Badge'],['Month bar','chọn tháng, "Còn n ngày"','Button'],['AI suggestion item','','Category with bg, Button'],['AI budget suggestion','hàng gợi ý cuộn ngang','AI suggestion item'],['AI budget confirm','nội dung MSG-28','List row, Switch'],['Budget form','SCR-08, showRepeat (BR-42)','Field, Input, List row, Switch']]},
+ {s:'SCR-12 · Chi tiết ngân sách',ctx:'UC-06. Tuần / Tháng (BR-40). Đường "Hạn mức trung bình/ngày" [THIẾU công thức].',items:[['Budget summary','3 variant','Progress ring'],['Budget chart','month / week / empty',''],['Budget chart legend','',''],['Transaction day group','giao dịch nhóm theo ngày','Section header, Card/Log']]},
+ {s:'SCR-05/06 · Danh mục',ctx:'UC-04. 7 nhóm BR-11, danh mục hệ thống chỉ xem (BR-13), tối đa 30 (MSG-10).',items:[['Category group','lưới theo nhóm','Section header, Item Danh mục'],['Category icon picker','biểu tượng + "Thay đổi"','Category with bg']]},
+ {s:'Dùng chung · Danh mục & giao dịch',ctx:'Dùng ở TN01, TN02, TN03 nhưng gắn dữ liệu danh mục / giao dịch, nên chưa đủ khái quát để lên DS.',items:[['Item Danh mục','removable, Type=Add','Category with bg'],['Card/Log lịch sử GD','8','Tag, Category with bg'],['Card/Log giao dịch','9','Tag, Category with bg'],['Tag','23 (mỗi danh mục 1 variant)','']]}
+];
+document.getElementById('sfCards').innerHTML=sf.map(g=>`<div class="card"><h3 style="margin-top:0">${g.s}</h3><p class="muted" style="margin:0 0 8px">Context: ${g.ctx}</p>
+ <table><tr><th>Snowflake</th><th>Ghi chú</th><th>Lấy từ DS</th></tr>${g.items.map(r=>`<tr><td><b>${r[0]}</b></td><td class="muted">${r[1]}</td><td>${r[2]?r[2].split(', ').map(x=>`<span class="pill ${/Card\/Log|Item Danh|AI suggestion item/.test(x)?'t-sf':'t-ds'}">${x}</span>`).join(''):'<span class="muted">chỉ token</span>'}</td></tr>`).join('')}</table></div>`).join('');
+
+// Template
+const tpl=[
+ ['Form page','Status bar → Header → slot form → Bottom action bar → Keyboard (showKeyboard)','Header, Field (mặc định), Bottom action bar · Status bar, Keyboard (iOS kit)','8 màn: SCR-06 ×5, SCR-08 ×3'],
+ ['Action sheet','slot background (màn gốc) → Scrim → Bottom sheet (Action list item)','Scrim, Bottom sheet, Action list item','3 màn: Chọn nhóm, Chọn hành động ×2'],
+ ['Picker sheet','mode = icon / single / multi. Bottom sheet chứa tìm kiếm + Tạo mới, nhóm, lưới, đáy Xoá bộ lọc / Áp dụng','Scrim, Bottom sheet, Input, Button, Section header, Category with bg','3 màn: Chọn biểu tượng, Chọn danh mục ×2'],
+ ['Content page','Vùng trắng: Header + slot top. Vùng xám: Section header + slot list. showTabBar','Header, Banner, Section header, Empty state, Nav - Bottom TabBar','5 màn: SCR-07 ×2, SCR-12 ×3']
+];
+document.getElementById('tplCards').innerHTML=tpl.map(r=>`<div class="card"><h3 style="margin-top:0"><span class="pill t-tp">${r[0]}</span></h3><p style="margin:0 0 6px">${r[1]}</p><p class="muted" style="margin:0 0 6px"><b>Lấy từ DS:</b> ${r[2]}</p><p style="margin:0"><b>Dùng ở:</b> ${r[3]}</p></div>`).join('');
+
+// Flow data (đọc từ page TN-02)
+const T=(t)=>`<span class="pill t-tp">${t}</span>`;
+const SF=['Category icon picker','Budget form','AI budget suggestion','AI suggestion item','Category group','Item Danh mục','Month bar','Budget summary','Budget chart','Budget chart legend','Transaction day group','Card/Log lịch sử GD'];
+const DSN=['Field','Banner','Segmented-Group','Empty state','Header','Bottom action bar','Scrim','Bottom sheet','Nav - Bottom TabBar'];
+const EXT=['Status bar - iPhone','Keyboard','Alert','Color Picker','Home Indicator'];
+const pill=x=>SF.includes(x)?`<span class="pill t-sf">${x}</span>`:DSN.includes(x)?`<span class="pill t-ds">${x}</span>`:EXT.includes(x)?`<span class="pill t-ext">${x}</span>`:`<span class="pill t-raw">${x}</span>`;
+const S=(label,name,tpl,inner,note)=>({label,name,tpl,inner,note});
+const flows=[
+ {t:'Flow 1 · UC-04 Quản lý danh mục',d:'SCR-05, SCR-06 · BR-11, 12, 13, 15, 38 · MSG-09, 10, 11',rows:[
+  {items:[[null,S('Menu (TN01) · điểm vào','Profile & Settings',null,['Status bar - iPhone','Frame rời','Nav - Bottom TabBar'],'Màn TN01, giả lập để nối luồng')],['Chạm "Quản lý danh mục"',S('Menu','Profile & Settings',null,['Status bar - iPhone','Frame rời','Nav - Bottom TabBar'])],['Mở',S('SCR-05 Quản lý danh mục','Chỉnh sửa danh mục',null,['Header','Frame rời'],'Chưa có template; lưới danh mục còn frame rời')],
+   ['Bấm "Tạo mới"',S('SCR-06 Tạo mới · trống','Tạo danh mục','Form page',['Category icon picker','Field'])],['Chạm ô Tên',S('SCR-06 · nhập tên','Tạo danh mục 2','Form page',['Category icon picker','Field','Keyboard'])],['Chạm "Thuộc nhóm"',S('Sheet Chọn nhóm (BR-11)','Chọn nhóm','Action sheet',['Form page (nền)','Action list item'])],
+   ['Chạm "Thay đổi"',S('Sheet Chọn hành động','Chọn hành động','Action sheet',['Form page (nền)','Action list item'])],['"Thay đổi biểu tượng"',S('Sheet Chọn biểu tượng','Chọn biểu tượng','Picker sheet · icon',['Form page (nền)','Category with bg'])],['Chọn xong',S('SCR-06 · đã điền','Tạo danh mục - Filled','Form page',['Category icon picker','Field'])]]},
+  {from:'Sheet Chọn hành động',items:[['"Thay đổi màu"',S('Sheet Thay đổi màu (BR-38)','Thay đổi màu',null,['Header','Bottom action bar','Keyboard','Scrim','Color Picker','Frame rời'],'Chưa có template')]]},
+  {from:'SCR-05',items:[['Chạm danh mục tự tạo (A1)',S('SCR-06 Sửa · tự tạo','Thông tin danh mục đã tạo','Form page',['Category icon picker','Field'])],['Bấm "Xoá" (A4)',S('MSG-11 Xoá danh mục (BR-15)','Xóa danh mục',null,['Header','Bottom action bar','Scrim','Alert','Frame rời'],'Popup dùng Alert của iOS kit')]]},
+  {from:'SCR-05',items:[['Chạm danh mục hệ thống (A2)',S('SCR-06 Chỉ xem (BR-13)','Thông tin danh mục mặc định','Form page',['Category icon picker','Field'],'Ẩn Bottom action bar')]]}]},
+ {t:'Flow 2 · UC-05 Đặt ngân sách',d:'SCR-07, SCR-08 · BR-17, 18, 20, 41, 42 · MSG-13, MSG-28',rows:[
+  {items:[[null,S('SCR-07 trống · MSG-13 · điểm vào','Ngân sách - Empty','Content page',['AI budget suggestion','Banner','Category group'])],['Chạm danh mục ở lưới',S('SCR-08 Tạo · chưa nhập','Default chưa nhập','Form page',['Budget form','Keyboard'],'Nút Tạo mới disabled')],['Chạm "Danh mục"',S('Sheet Chọn danh mục','Chọn danh mục khác','Picker sheet · single',['Form page (nền)','Item Danh mục'])],
+   ['Chọn, nhập hạn mức',S('SCR-08 Tạo · đã nhập','Tạo ngân sách','Form page',['Budget form','Keyboard'])],['Bấm "Tạo mới" (BR-17)',S('SCR-07 có ngân sách (BR-18)','Danh sách Ngân sách','Content page',['Banner','Month bar','Budget card','AI budget suggestion'])]]},
+  {from:'SCR-07 trống',items:[['"Tạo ngay" trên gợi ý AI (A6)',S('MSG-28 Tạo ngân sách (BR-20)','Ngân sách - Empty',null,['Category group','Scrim','Bottom sheet','AI budget confirm','Frame rời'],'Chưa có template Confirm sheet (B4). Đồng ý → SCR-07; Chỉnh sửa → SCR-08 điền sẵn')]]},
+  {from:'SCR-07 có ngân sách',items:[['Nút "…" trên thẻ',S('Sheet Chọn hành động','Chọn hành động','Action sheet',['SCR-07 (nền)','Action list item'],'"Xoá" → xoá ngay, không xác nhận (BR-41)')],['"Chỉnh sửa" (A1)',S('SCR-08 Sửa (BR-42)','Chỉnh sửa ngân sách','Form page',['Budget form','Keyboard'])]]}]},
+ {t:'Flow 3 · UC-06 Xem chi tiết ngân sách',d:'SCR-12 · BR-18, BR-40 · [THIẾU: mặc định Tuần hay Tháng]',rows:[
+  {items:[['Từ SCR-07: chạm thẻ',S('SCR-12 · Tháng','Xem theo tháng','Content page',['Segmented-Group','Banner','Budget summary','Budget chart','Transaction day group'])],['Chọn "Tuần này"',S('SCR-12 · Tuần này','Xem theo tuần','Content page',['Segmented-Group','Banner','Budget summary','Budget chart','Transaction day group'])]]},
+  {from:'SCR-12 · Tháng',items:[['Chưa có giao dịch',S('SCR-12 · trống','Empty','Content page',['Segmented-Group','Budget summary','Budget chart','Empty state'])]]}]},
+ {t:'Flow 4 · Điểm vào từ SCR-04 (TN01, ngoài phạm vi)',d:'"Tạo mới" ở sheet chọn danh mục → SCR-06 (Flow 1), xong quay lại SCR-04',rows:[
+  {items:[[null,S('SCR-04 Thêm giao dịch (TN01)','Tiết kiệm',null,['Frame rời'],'Màn TN01 giả lập')],['Chạm danh mục',S('Sheet Chọn danh mục','Chỉnh sửa nhanh danh mục - chọn 1','Picker sheet · single',['Form page (nền)','Item Danh mục'])],['Chọn danh mục khác',S('Đổi danh mục','Đổi danh mục',null,['Frame rời'],'Màn TN01 giả lập')]]}]}
+];
+let sid=0;const all={};
+const scrHTML=s=>{const id='s'+(sid++);all[id]=s;return `<div class="scr" data-id="${id}"><b>${s.label}</b><span class="muted">${s.name}</span><br>${s.tpl?T(s.tpl):'<span class="pill t-raw">Chưa có template</span>'}</div>`;};
+const rowHTML=r=>`<div class="row">${r.items.map(([e,s])=>(e?`<div class="edge">${e}</div>`:'')+scrHTML(s)).join('')}</div>`;
+document.getElementById('flows').innerHTML=flows.map((f,fi)=>`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">${f.t}</h3><p class="muted" style="margin:0">${f.d}</p>
+ <div class="flow">${rowHTML(f.rows[0])}${f.rows.slice(1).map(r=>`<div class="branch"><p class="from">↳ nhánh từ <b>${r.from}</b></p>${rowHTML(r)}</div>`).join('')}</div>
+ <div class="detail" id="d${fi}"></div></div>`).join('');
+document.querySelectorAll('.scr').forEach(el=>el.addEventListener('click',()=>{
+  const s=all[el.dataset.id];const card=el.closest('.card');const box=card.querySelector('.detail');
+  card.querySelectorAll('.scr.on').forEach(x=>x.classList.remove('on'));el.classList.add('on');
+  box.innerHTML=`<div class="card" style="background:#fbfcfd"><b>${s.label}</b> <span class="muted">· frame "${s.name}"</span>
+   <p style="margin:8px 0 4px"><b>Screen</b> = ${s.tpl?'1 instance '+T(s.tpl):'ghép thẳng, chưa có template'}</p>
+   <p style="margin:0 0 4px"><b>${s.tpl?'Trong slot':'Gồm'}:</b> ${s.inner.map(x=>x==='Budget card'?'<span class="pill t-sf">Budget card</span>':x==='Action list item'||x==='Category with bg'?'<span class="pill t-ds">'+x+'</span>':/\(nền\)/.test(x)?'<span class="pill t-tp">'+x+'</span>':pill(x)).join('')}</p>
+   ${s.note?`<p class="muted" style="margin:0">${s.note}</p>`:''}</div>`;
+}));
+
+const gaps=[
+ '8 màn chưa ghép template: Menu ×2 và SCR-04 ×2 (TN01, giả lập), SCR-05 Quản lý danh mục (lưới danh mục còn frame rời), Thay đổi màu, Xoá danh mục (MSG-11), MSG-28 (chờ template Confirm sheet B4).',
+ 'Prototype chưa nối (chưa có tương tác bấm được). Luồng hiện chỉ đọc bằng mũi tên trên canvas.',
+ 'Header: icon 2 nút action là swap lồng, mất khi thay instance. Gợi ý thêm prop icon1, icon2 (để sau, theo người dùng).',
+ 'Claude tự chọn, chưa xác nhận: token progress/*; gộp A3 + A4 thành Content page; Picker sheet dùng variant mode thay boolean.',
+ 'Lệch SRS chờ Design: "Thay đổi" còn hiện ở danh mục hệ thống (BR-13); SCR-08 Sửa vẫn đổi được danh mục (UC-05 A1).',
+ 'Chờ BA: state tháng cũ / trước start_month (BR-17); công thức "Hạn mức trung bình/ngày" (BR-40); mặc định Tuần hay Tháng ở SCR-12.'
+];
+document.getElementById('gaps').innerHTML=gaps.map(g=>`<li>${g}</li>`).join('');
+</script>
+</body>
+</html>

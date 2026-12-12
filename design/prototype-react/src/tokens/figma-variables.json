@@ -1,0 +1,1298 @@
+{
+ "collections": {
+  "Primitive": {
+   "modes": [
+    "Value"
+   ],
+   "vars": {
+    "brand/brand-50": [
+     "C",
+     "#eff6fe"
+    ],
+    "brand/brand-100": [
+     "C",
+     "#ddebfd"
+    ],
+    "brand/brand-200": [
+     "C",
+     "#c2ddfd"
+    ],
+    "brand/brand-300": [
+     "C",
+     "#9ac9ff"
+    ],
+    "brand/brand-400": [
+     "C",
+     "#60abff"
+    ],
+    "brand/brand-500": [
+     "C",
+     "#1890ff"
+    ],
+    "brand/brand-600": [
+     "C",
+     "#0077d9"
+    ],
+    "brand/brand-700": [
+     "C",
+     "#0065b9"
+    ],
+    "brand/brand-800": [
+     "C",
+     "#005198"
+    ],
+    "brand/brand-900": [
+     "C",
+     "#004481"
+    ],
+    "brand/brand-950": [
+     "C",
+     "#032a50"
+    ],
+    "base/white": [
+     "C",
+     "#ffffff"
+    ],
+    "base/black": [
+     "C",
+     "#000000"
+    ],
+    "neutral/neutral-50": [
+     "C",
+     "#fafafa"
+    ],
+    "neutral/neutral-100": [
+     "C",
+     "#f5f5f5"
+    ],
+    "neutral/neutral-200": [
+     "C",
+     "#e5e5e5"
+    ],
+    "neutral/neutral-300": [
+     "C",
+     "#d4d4d4"
+    ],
+    "neutral/neutral-400": [
+     "C",
+     "#a1a1a1"
+    ],
+    "neutral/neutral-500": [
+     "C",
+     "#737373"
+    ],
+    "neutral/neutral-600": [
+     "C",
+     "#525252"
+    ],
+    "neutral/neutral-700": [
+     "C",
+     "#404040"
+    ],
+    "neutral/neutral-800": [
+     "C",
+     "#262626"
+    ],
+    "neutral/neutral-900": [
+     "C",
+     "#171717"
+    ],
+    "neutral/neutral-950": [
+     "C",
+     "#0a0a0a"
+    ],
+    "red/red-50": [
+     "C",
+     "#fef2f2"
+    ],
+    "red/red-100": [
+     "C",
+     "#ffe2e2"
+    ],
+    "red/red-200": [
+     "C",
+     "#ffcaca"
+    ],
+    "red/red-300": [
+     "C",
+     "#ffa3a4"
+    ],
+    "red/red-400": [
+     "C",
+     "#ff6568"
+    ],
+    "red/red-500": [
+     "C",
+     "#fb2c36"
+    ],
+    "red/red-600": [
+     "C",
+     "#e40016"
+    ],
+    "red/red-700": [
+     "C",
+     "#bf000f"
+    ],
+    "red/red-800": [
+     "C",
+     "#9f0712"
+    ],
+    "red/red-900": [
+     "C",
+     "#82181a"
+    ],
+    "red/red-950": [
+     "C",
+     "#460809"
+    ],
+    "green/green-50": [
+     "C",
+     "#f0fdf4"
+    ],
+    "green/green-100": [
+     "C",
+     "#dcfce7"
+    ],
+    "green/green-200": [
+     "C",
+     "#b9f8cf"
+    ],
+    "green/green-300": [
+     "C",
+     "#7bf1a8"
+    ],
+    "green/green-400": [
+     "C",
+     "#05df72"
+    ],
+    "green/green-500": [
+     "C",
+     "#00c65a"
+    ],
+    "green/green-600": [
+     "C",
+     "#00a447"
+    ],
+    "green/green-700": [
+     "C",
+     "#00813a"
+    ],
+    "green/green-800": [
+     "C",
+     "#016630"
+    ],
+    "green/green-900": [
+     "C",
+     "#0d542b"
+    ],
+    "green/green-950": [
+     "C",
+     "#032e15"
+    ],
+    "orange/orange-50": [
+     "C",
+     "#fff7ed"
+    ],
+    "orange/orange-100": [
+     "C",
+     "#ffedd5"
+    ],
+    "orange/orange-200": [
+     "C",
+     "#ffd7a8"
+    ],
+    "orange/orange-300": [
+     "C",
+     "#ffb970"
+    ],
+    "orange/orange-400": [
+     "C",
+     "#ff8b1f"
+    ],
+    "orange/orange-500": [
+     "C",
+     "#fc7100"
+    ],
+    "orange/orange-600": [
+     "C",
+     "#ec5600"
+    ],
+    "orange/orange-700": [
+     "C",
+     "#c43e00"
+    ],
+    "orange/orange-800": [
+     "C",
+     "#9f2d00"
+    ],
+    "orange/orange-900": [
+     "C",
+     "#7e2a0c"
+    ],
+    "orange/orange-950": [
+     "C",
+     "#441306"
+    ],
+    "pink/pink-50": [
+     "C",
+     "#fdf2f8"
+    ],
+    "pink/pink-100": [
+     "C",
+     "#fce7f3"
+    ],
+    "pink/pink-200": [
+     "C",
+     "#fccee8"
+    ],
+    "pink/pink-300": [
+     "C",
+     "#fda5d5"
+    ],
+    "pink/pink-400": [
+     "C",
+     "#fb64b6"
+    ],
+    "pink/pink-500": [
+     "C",
+     "#f6339a"
+    ],
+    "pink/pink-600": [
+     "C",
+     "#e30076"
+    ],
+    "pink/pink-700": [
+     "C",
+     "#c2005c"
+    ],
+    "pink/pink-800": [
+     "C",
+     "#a2004c"
+    ],
+    "pink/pink-900": [
+     "C",
+     "#861043"
+    ],
+    "pink/pink-950": [
+     "C",
+     "#510424"
+    ],
+    "cyan/cyan-50": [
+     "C",
+     "#ecfeff"
+    ],
+    "cyan/cyan-100": [
+     "C",
+     "#cefafe"
+    ],
+    "cyan/cyan-200": [
+     "C",
+     "#a2f4fd"
+    ],
+    "cyan/cyan-300": [
+     "C",
+     "#53eafd"
+    ],
+    "cyan/cyan-400": [
+     "C",
+     "#00d1ec"
+    ],
+    "cyan/cyan-500": [
+     "C",
+     "#00b6d4"
+    ],
+    "cyan/cyan-600": [
+     "C",
+     "#0091b3"
+    ],
+    "cyan/cyan-700": [
+     "C",
+     "#007491"
+    ],
+    "cyan/cyan-800": [
+     "C",
+     "#005f78"
+    ],
+    "cyan/cyan-900": [
+     "C",
+     "#104e64"
+    ],
+    "cyan/cyan-950": [
+     "C",
+     "#053345"
+    ],
+    "indigo/indigo-50": [
+     "C",
+     "#eef2ff"
+    ],
+    "indigo/indigo-100": [
+     "C",
+     "#e0e7ff"
+    ],
+    "indigo/indigo-200": [
+     "C",
+     "#c7d2ff"
+    ],
+    "indigo/indigo-300": [
+     "C",
+     "#a4b4ff"
+    ],
+    "indigo/indigo-400": [
+     "C",
+     "#7d87ff"
+    ],
+    "indigo/indigo-500": [
+     "C",
+     "#6260ff"
+    ],
+    "indigo/indigo-600": [
+     "C",
+     "#4f39f6"
+    ],
+    "indigo/indigo-700": [
+     "C",
+     "#432dd7"
+    ],
+    "indigo/indigo-800": [
+     "C",
+     "#372aac"
+    ],
+    "indigo/indigo-900": [
+     "C",
+     "#312c85"
+    ],
+    "indigo/indigo-950": [
+     "C",
+     "#1e1a4d"
+    ],
+    "purple/purple-50": [
+     "C",
+     "#faf5ff"
+    ],
+    "purple/purple-100": [
+     "C",
+     "#f3e8ff"
+    ],
+    "purple/purple-200": [
+     "C",
+     "#e9d5ff"
+    ],
+    "purple/purple-300": [
+     "C",
+     "#d8b4ff"
+    ],
+    "purple/purple-400": [
+     "C",
+     "#bf7eff"
+    ],
+    "purple/purple-500": [
+     "C",
+     "#ab4eff"
+    ],
+    "purple/purple-600": [
+     "C",
+     "#9810fa"
+    ],
+    "purple/purple-700": [
+     "C",
+     "#8200d9"
+    ],
+    "purple/purple-800": [
+     "C",
+     "#6e11b0"
+    ],
+    "purple/purple-900": [
+     "C",
+     "#59168b"
+    ],
+    "purple/purple-950": [
+     "C",
+     "#3c0366"
+    ],
+    "lime/lime-50": [
+     "C",
+     "#f7fee7"
+    ],
+    "lime/lime-100": [
+     "C",
+     "#ecfcca"
+    ],
+    "lime/lime-200": [
+     "C",
+     "#d8f999"
+    ],
+    "lime/lime-300": [
+     "C",
+     "#bbf451"
+    ],
+    "lime/lime-400": [
+     "C",
+     "#9de500"
+    ],
+    "lime/lime-500": [
+     "C",
+     "#83cc00"
+    ],
+    "lime/lime-600": [
+     "C",
+     "#64a300"
+    ],
+    "lime/lime-700": [
+     "C",
+     "#4b7c00"
+    ],
+    "lime/lime-800": [
+     "C",
+     "#3d6300"
+    ],
+    "lime/lime-900": [
+     "C",
+     "#35530e"
+    ],
+    "lime/lime-950": [
+     "C",
+     "#192e03"
+    ],
+    "amber/amber-50": [
+     "C",
+     "#fffbeb"
+    ],
+    "amber/amber-100": [
+     "C",
+     "#fef3c6"
+    ],
+    "amber/amber-200": [
+     "C",
+     "#fee685"
+    ],
+    "amber/amber-300": [
+     "C",
+     "#ffd237"
+    ],
+    "amber/amber-400": [
+     "C",
+     "#fabc00"
+    ],
+    "amber/amber-500": [
+     "C",
+     "#f69e00"
+    ],
+    "amber/amber-600": [
+     "C",
+     "#da7700"
+    ],
+    "amber/amber-700": [
+     "C",
+     "#b55200"
+    ],
+    "amber/amber-800": [
+     "C",
+     "#953d00"
+    ],
+    "amber/amber-900": [
+     "C",
+     "#7b3306"
+    ],
+    "amber/amber-950": [
+     "C",
+     "#461901"
+    ],
+    "blue/blue-50": [
+     "C",
+     "#eff6ff"
+    ],
+    "blue/blue-100": [
+     "C",
+     "#dbeafe"
+    ],
+    "blue/blue-200": [
+     "C",
+     "#bedbff"
+    ],
+    "blue/blue-300": [
+     "C",
+     "#91c5ff"
+    ],
+    "blue/blue-400": [
+     "C",
+     "#56a2ff"
+    ],
+    "blue/blue-500": [
+     "C",
+     "#3280ff"
+    ],
+    "blue/blue-600": [
+     "C",
+     "#155dfc"
+    ],
+    "blue/blue-700": [
+     "C",
+     "#1447e6"
+    ],
+    "blue/blue-800": [
+     "C",
+     "#193cb8"
+    ],
+    "blue/blue-900": [
+     "C",
+     "#1c398e"
+    ],
+    "blue/blue-950": [
+     "C",
+     "#162456"
+    ]
+   }
+  },
+  "Semantic": {
+   "modes": [
+    "Light",
+    "Dark"
+   ],
+   "vars": {
+    "bg/bg-default": [
+     "C",
+     "@base/white",
+     "@neutral/neutral-950"
+    ],
+    "bg/bg-subtle": [
+     "C",
+     "@neutral/neutral-50",
+     "@neutral/neutral-900"
+    ],
+    "bg/bg-muted": [
+     "C",
+     "@neutral/neutral-100",
+     "@neutral/neutral-800"
+    ],
+    "bg/bg-muted-hover": [
+     "C",
+     "@neutral/neutral-200",
+     "@neutral/neutral-700"
+    ],
+    "bg/bg-inverse": [
+     "C",
+     "@neutral/neutral-900",
+     "@neutral/neutral-50"
+    ],
+    "bg/bg-disabled": [
+     "C",
+     "@neutral/neutral-100",
+     "@neutral/neutral-800"
+    ],
+    "bg/bg-primary": [
+     "C",
+     "@brand/brand-600",
+     "@brand/brand-600"
+    ],
+    "bg/bg-primary-hover": [
+     "C",
+     "@brand/brand-700",
+     "@brand/brand-700"
+    ],
+    "bg/bg-primary-subtle": [
+     "C",
+     "@brand/brand-50",
+     "@brand/brand-950"
+    ],
+    "bg/bg-error": [
+     "C",
+     "@red/red-600",
+     "@red/red-600"
+    ],
+    "bg/bg-success": [
+     "C",
+     "@green/green-700",
+     "@green/green-700"
+    ],
+    "bg/bg-warning": [
+     "C",
+     "@orange/orange-700",
+     "@orange/orange-700"
+    ],
+    "bg/bg-error-subtle": [
+     "C",
+     "@red/red-50",
+     "@red/red-950"
+    ],
+    "bg/bg-success-subtle": [
+     "C",
+     "@green/green-50",
+     "@green/green-950"
+    ],
+    "bg/bg-warning-subtle": [
+     "C",
+     "@orange/orange-50",
+     "@orange/orange-950"
+    ],
+    "text/text-default": [
+     "C",
+     "@neutral/neutral-800",
+     "@neutral/neutral-50"
+    ],
+    "text/text-secondary": [
+     "C",
+     "@neutral/neutral-600",
+     "@neutral/neutral-400"
+    ],
+    "text/text-disabled": [
+     "C",
+     "@neutral/neutral-400",
+     "@neutral/neutral-600"
+    ],
+    "text/text-inverse": [
+     "C",
+     "@base/white",
+     "@neutral/neutral-900"
+    ],
+    "text/text-oncolor": [
+     "C",
+     "@base/white",
+     "@base/white"
+    ],
+    "text/text-primary": [
+     "C",
+     "@brand/brand-700",
+     "@brand/brand-400"
+    ],
+    "text/text-error": [
+     "C",
+     "@red/red-700",
+     "@red/red-400"
+    ],
+    "text/text-success": [
+     "C",
+     "@green/green-700",
+     "@green/green-400"
+    ],
+    "text/text-warning": [
+     "C",
+     "@orange/orange-700",
+     "@orange/orange-400"
+    ],
+    "icon/icon-default": [
+     "C",
+     "@neutral/neutral-700",
+     "@neutral/neutral-300"
+    ],
+    "icon/icon-secondary": [
+     "C",
+     "@neutral/neutral-500",
+     "@neutral/neutral-500"
+    ],
+    "icon/icon-primary": [
+     "C",
+     "@brand/brand-600",
+     "@brand/brand-400"
+    ],
+    "icon/icon-oncolor": [
+     "C",
+     "@base/white",
+     "@base/white"
+    ],
+    "icon/icon-error": [
+     "C",
+     "@red/red-600",
+     "@red/red-400"
+    ],
+    "icon/icon-success": [
+     "C",
+     "@green/green-600",
+     "@green/green-400"
+    ],
+    "icon/icon-warning": [
+     "C",
+     "@orange/orange-500",
+     "@orange/orange-400"
+    ],
+    "border/border-default": [
+     "C",
+     "@neutral/neutral-200",
+     "@neutral/neutral-800"
+    ],
+    "border/border-strong": [
+     "C",
+     "@neutral/neutral-300",
+     "@neutral/neutral-700"
+    ],
+    "border/border-primary": [
+     "C",
+     "@brand/brand-600",
+     "@brand/brand-400"
+    ],
+    "border/border-focus": [
+     "C",
+     "@brand/brand-500",
+     "@brand/brand-400"
+    ],
+    "border/border-error": [
+     "C",
+     "@red/red-600",
+     "@red/red-400"
+    ],
+    "utility/tag/pink-bg": [
+     "C",
+     "@pink/pink-50",
+     "@pink/pink-950"
+    ],
+    "utility/tag/pink-border": [
+     "C",
+     "@pink/pink-200",
+     "@pink/pink-800"
+    ],
+    "utility/tag/pink-text": [
+     "C",
+     "@pink/pink-700",
+     "@pink/pink-300"
+    ],
+    "utility/tag/cyan-bg": [
+     "C",
+     "@cyan/cyan-50",
+     "@cyan/cyan-950"
+    ],
+    "utility/tag/cyan-border": [
+     "C",
+     "@cyan/cyan-200",
+     "@cyan/cyan-800"
+    ],
+    "utility/tag/cyan-text": [
+     "C",
+     "@cyan/cyan-700",
+     "@cyan/cyan-300"
+    ],
+    "utility/tag/indigo-bg": [
+     "C",
+     "@indigo/indigo-50",
+     "@indigo/indigo-950"
+    ],
+    "utility/tag/indigo-border": [
+     "C",
+     "@indigo/indigo-200",
+     "@indigo/indigo-800"
+    ],
+    "utility/tag/indigo-text": [
+     "C",
+     "@indigo/indigo-700",
+     "@indigo/indigo-300"
+    ],
+    "utility/tag/purple-bg": [
+     "C",
+     "@purple/purple-50",
+     "@purple/purple-950"
+    ],
+    "utility/tag/purple-border": [
+     "C",
+     "@purple/purple-200",
+     "@purple/purple-800"
+    ],
+    "utility/tag/purple-text": [
+     "C",
+     "@purple/purple-700",
+     "@purple/purple-300"
+    ],
+    "utility/tag/lime-bg": [
+     "C",
+     "@lime/lime-50",
+     "@lime/lime-950"
+    ],
+    "utility/tag/lime-border": [
+     "C",
+     "@lime/lime-200",
+     "@lime/lime-800"
+    ],
+    "utility/tag/lime-text": [
+     "C",
+     "@lime/lime-700",
+     "@lime/lime-300"
+    ],
+    "utility/tag/green-bg": [
+     "C",
+     "@green/green-50",
+     "@green/green-950"
+    ],
+    "utility/tag/green-border": [
+     "C",
+     "@green/green-200",
+     "@green/green-800"
+    ],
+    "utility/tag/green-text": [
+     "C",
+     "@green/green-700",
+     "@green/green-300"
+    ],
+    "utility/tag/red-bg": [
+     "C",
+     "@red/red-50",
+     "@red/red-950"
+    ],
+    "utility/tag/red-border": [
+     "C",
+     "@red/red-200",
+     "@red/red-800"
+    ],
+    "utility/tag/red-text": [
+     "C",
+     "@red/red-700",
+     "@red/red-300"
+    ],
+    "utility/tag/orange-bg": [
+     "C",
+     "@orange/orange-50",
+     "@orange/orange-950"
+    ],
+    "utility/tag/orange-border": [
+     "C",
+     "@orange/orange-200",
+     "@orange/orange-800"
+    ],
+    "utility/tag/orange-text": [
+     "C",
+     "@orange/orange-700",
+     "@orange/orange-300"
+    ],
+    "utility/tag/amber-bg": [
+     "C",
+     "@amber/amber-50",
+     "@amber/amber-950"
+    ],
+    "utility/tag/amber-border": [
+     "C",
+     "@amber/amber-200",
+     "@amber/amber-800"
+    ],
+    "utility/tag/amber-text": [
+     "C",
+     "@amber/amber-700",
+     "@amber/amber-300"
+    ],
+    "utility/tag/blue-bg": [
+     "C",
+     "@blue/blue-50",
+     "@blue/blue-950"
+    ],
+    "utility/tag/blue-border": [
+     "C",
+     "@blue/blue-200",
+     "@blue/blue-800"
+    ],
+    "utility/tag/blue-text": [
+     "C",
+     "@blue/blue-700",
+     "@blue/blue-300"
+    ],
+    "border/border-surface": [
+     "C",
+     "@base/white",
+     "@neutral/neutral-950"
+    ],
+    "bg/bg-error-hover": [
+     "C",
+     "@red/red-700",
+     "@red/red-700"
+    ],
+    "progress/progress-success": [
+     "C",
+     "@green/green-300",
+     "@green/green-300"
+    ],
+    "progress/progress-warning": [
+     "C",
+     "@orange/orange-300",
+     "@orange/orange-300"
+    ],
+    "progress/progress-error": [
+     "C",
+     "@red/red-300",
+     "@red/red-300"
+    ]
+   }
+  },
+  "Dimension": {
+   "modes": [
+    "Value"
+   ],
+   "vars": {
+    "radius/radius-none": [
+     "F",
+     0
+    ],
+    "radius/radius-xs": [
+     "F",
+     2
+    ],
+    "radius/radius-sm": [
+     "F",
+     4
+    ],
+    "radius/radius-md": [
+     "F",
+     8
+    ],
+    "radius/radius-lg": [
+     "F",
+     12
+    ],
+    "radius/radius-xl": [
+     "F",
+     16
+    ],
+    "radius/radius-2xl": [
+     "F",
+     24
+    ],
+    "radius/radius-3xl": [
+     "F",
+     32
+    ],
+    "radius/radius-full": [
+     "F",
+     9999
+    ],
+    "spacing/spacing-1": [
+     "F",
+     4
+    ],
+    "spacing/spacing-2": [
+     "F",
+     8
+    ],
+    "spacing/spacing-3": [
+     "F",
+     12
+    ],
+    "spacing/spacing-4": [
+     "F",
+     16
+    ],
+    "spacing/spacing-5": [
+     "F",
+     20
+    ],
+    "spacing/spacing-6": [
+     "F",
+     24
+    ],
+    "spacing/spacing-8": [
+     "F",
+     32
+    ],
+    "spacing/spacing-10": [
+     "F",
+     40
+    ],
+    "spacing/spacing-12": [
+     "F",
+     48
+    ],
+    "spacing/spacing-14": [
+     "F",
+     56
+    ],
+    "spacing/spacing-16": [
+     "F",
+     64
+    ],
+    "spacing/spacing-0-5": [
+     "F",
+     2
+    ],
+    "spacing/spacing-1-5": [
+     "F",
+     6
+    ],
+    "spacing/spacing-2-5": [
+     "F",
+     10
+    ]
+   }
+  },
+  "Typography": {
+   "modes": [
+    "Value"
+   ],
+   "vars": {
+    "font/family-body": [
+     "S",
+     "Roboto"
+    ],
+    "font/family-mono": [
+     "S",
+     "Roboto Mono"
+    ],
+    "font/size-10": [
+     "F",
+     10
+    ],
+    "font/size-12": [
+     "F",
+     12
+    ],
+    "font/size-14": [
+     "F",
+     14
+    ],
+    "font/size-16": [
+     "F",
+     16
+    ],
+    "font/size-20": [
+     "F",
+     20
+    ],
+    "font/size-22": [
+     "F",
+     22
+    ],
+    "font/size-24": [
+     "F",
+     24
+    ],
+    "font/size-28": [
+     "F",
+     28
+    ],
+    "font/size-30": [
+     "F",
+     30
+    ],
+    "font/line-height-16": [
+     "F",
+     16
+    ],
+    "font/line-height-20": [
+     "F",
+     20
+    ],
+    "font/line-height-22": [
+     "F",
+     22
+    ],
+    "font/line-height-24": [
+     "F",
+     24
+    ],
+    "font/line-height-28": [
+     "F",
+     28
+    ],
+    "font/line-height-32": [
+     "F",
+     32
+    ],
+    "font/line-height-36": [
+     "F",
+     36
+    ],
+    "font/line-height-40": [
+     "F",
+     40
+    ],
+    "font/weight-regular": [
+     "F",
+     400
+    ],
+    "font/weight-medium": [
+     "F",
+     500
+    ],
+    "font/weight-semibold": [
+     "F",
+     600
+    ],
+    "font/weight-bold": [
+     "F",
+     700
+    ],
+    "font/weight-extrabold": [
+     "F",
+     800
+    ]
+   }
+  }
+ },
+ "textStyles": [
+  [
+   "display/md",
+   "Roboto",
+   "SemiBold",
+   30,
+   40,
+   0
+  ],
+  [
+   "display/sm",
+   "Roboto",
+   "Bold",
+   28,
+   36,
+   0
+  ],
+  [
+   "amount/lg",
+   "Roboto",
+   "ExtraBold",
+   28,
+   32,
+   0
+  ],
+  [
+   "amount/md",
+   "Roboto",
+   "ExtraBold",
+   20,
+   28,
+   0
+  ],
+  [
+   "heading/xl",
+   "Roboto",
+   "Bold",
+   22,
+   28,
+   0
+  ],
+  [
+   "heading/lg",
+   "Roboto",
+   "Medium",
+   24,
+   32,
+   0
+  ],
+  [
+   "heading/md",
+   "Roboto",
+   "Medium",
+   20,
+   28,
+   0
+  ],
+  [
+   "heading/sm",
+   "Roboto",
+   "Medium",
+   16,
+   24,
+   0
+  ],
+  [
+   "body/lg",
+   "Roboto",
+   "Regular",
+   16,
+   24,
+   0
+  ],
+  [
+   "body/lg-tight",
+   "Roboto",
+   "Bold",
+   16,
+   20,
+   0
+  ],
+  [
+   "body/md",
+   "Roboto",
+   "Regular",
+   14,
+   22,
+   0
+  ],
+  [
+   "body/md-medium",
+   "Roboto",
+   "Medium",
+   14,
+   22,
+   0
+  ],
+  [
+   "body/md-bold",
+   "Roboto",
+   "Bold",
+   14,
+   22,
+   0
+  ],
+  [
+   "body/md-tight",
+   "Roboto",
+   "Regular",
+   14,
+   20,
+   0
+  ],
+  [
+   "body/md-tight-medium",
+   "Roboto",
+   "Medium",
+   14,
+   20,
+   0
+  ],
+  [
+   "body/md-tight-semibold",
+   "Roboto",
+   "SemiBold",
+   14,
+   20,
+   0
+  ],
+  [
+   "body/sm",
+   "Roboto",
+   "Regular",
+   12,
+   20,
+   0
+  ],
+  [
+   "body/sm-medium",
+   "Roboto",
+   "Medium",
+   12,
+   20,
+   0
+  ],
+  [
+   "label/nav",
+   "Roboto",
+   "SemiBold",
+   12,
+   20,
+   0
+  ],
+  [
+   "caption/sm",
+   "Roboto",
+   "Regular",
+   12,
+   16,
+   0
+  ],
+  [
+   "caption/sm-medium",
+   "Roboto",
+   "Medium",
+   12,
+   16,
+   0
+  ],
+  [
+   "overline/xs",
+   "Roboto",
+   "SemiBold",
+   10,
+   16,
+   0
+  ],
+  [
+   "mono/sm",
+   "Roboto Mono",
+   "Regular",
+   12,
+   20,
+   0
+  ]
+ ]
+}

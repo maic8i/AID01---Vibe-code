@@ -1,0 +1,129 @@
+/* Bản tham khảo Mobbin. Nguồn từng quyết định ghi trong README-mobbin.md. */
+* { box-sizing: border-box; }
+body { margin: 0; background: #dfe1e5; font-family: Inter, system-ui, sans-serif; color: #111; }
+.stage { display: flex; gap: 32px; justify-content: center; align-items: flex-start; padding: 24px; }
+.phone { width: 402px; height: 874px; border-radius: 48px; background: #f2f2f2; position: relative; overflow: hidden; box-shadow: 0 20px 60px #0003; flex: none; }
+.scroll { height: 100%; overflow-y: auto; scrollbar-width: none; padding-bottom: 40px; }
+.scroll::-webkit-scrollbar { display: none; }
+.white { background: #fff; }
+.home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 144px; height: 5px; border-radius: 100px; background: #000; z-index: 2000; pointer-events: none; }
+.sb { display: flex; justify-content: space-between; padding: 18px 32px 10px 48px; font: 600 17px/22px -apple-system, system-ui; }
+
+/* Nav bar kiểu iOS: back trái, tiêu đề giữa (Rocket Money add-budget:6) */
+.nav { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; height: 48px; border-bottom: 1px solid #e5e7eb; background: inherit; }
+.nav h1 { margin: 0; font: 600 17px/22px Inter; text-align: center; display: flex; gap: 6px; justify-content: center; align-items: center; }
+.nav button { border: 0; background: none; font: 500 16px Inter; cursor: pointer; padding: 8px 16px; color: #111; }
+.nav button:disabled { color: #c4c4c4; cursor: default; }
+.nav .ic { font-size: 24px; line-height: 1; }
+
+/* Nhãn mục viết hoa (Rocket Money "CATEGORY BUDGETS", Copilot "KEY METRICS") */
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; margin: 24px 20px 10px; }
+.sec-h span { font: 600 13px/18px Inter; letter-spacing: .08em; text-transform: uppercase; color: #374151; }
+.lnk { border: 0; background: none; font: 600 15px Inter; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; color: #111; padding: 0; }
+.lnk:disabled { color: #bbb; text-decoration: none; }
+
+.card { background: #fff; border-radius: 24px; margin: 0 16px; overflow: hidden; }
+.row { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-top: 1px solid #f0f0f0; width: 100%; background: none; border-left: 0; border-right: 0; border-bottom: 0; font: inherit; text-align: left; cursor: pointer; color: inherit; }
+.card > .row:first-child { border-top: 0; }
+.row:focus-visible, .tile:focus-visible, .chip:focus-visible { outline: 2px solid #111; outline-offset: -2px; }
+.row .t { font: 500 16px/22px Inter; }
+.row .s { font: 14px/20px Inter; color: #6b7280; }
+.row .amt { margin-left: auto; font: 600 16px Inter; white-space: nowrap; }
+.muted { color: #6b7280; font-size: 13px; }
+
+/* Icon danh mục: mask SVG, màu nền = màu icon 10% (BR-38) */
+.cic { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; flex: none; position: relative; }
+.cic i { width: 55%; height: 55%; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.ring { position: relative; flex: none; }
+.ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ring .dot { position: absolute; top: -2px; right: -2px; width: 18px; height: 18px; border-radius: 99px; background: #d46b08; color: #fff; font: 700 12px/18px Inter; text-align: center; border: 2px solid #fff; }
+.ring .dot.over { background: #d4380d; }
+
+/* Nhãn trạng thái: chữ + nền, không chỉ dựa màu (NFR, report badge) */
+.badge { font: 600 12px/16px Inter; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
+.badge.BINH_THUONG { background: #e8f5e1; color: #237804; }
+.badge.SAP_VUOT { background: #fff1e0; color: #ad4e00; }
+.badge.DA_VUOT { background: #ffe7e0; color: #ad2102; }
+
+/* Chọn tháng (Rocket Money "This Month  < >") */
+.month { display: flex; align-items: center; background: #fff; border-radius: 20px; margin: 16px 16px 0; padding: 6px 6px 6px 18px; gap: 8px; }
+.month b { font: 600 16px Inter; }
+.month .nb { width: 40px; height: 40px; border-radius: 14px; border: 0; background: #f4f4f5; cursor: pointer; font-size: 18px; }
+.month .nb:disabled { opacity: .35; cursor: default; }
+
+/* Gợi ý AI: thẻ cuộn ngang */
+.hs { display: flex; gap: 12px; overflow-x: auto; padding: 0 16px 4px; scrollbar-width: none; }
+.ai { flex: none; width: 168px; background: #fff; border-radius: 20px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ai .n { font: 500 14px Inter; } .ai .a { font: 700 18px Inter; }
+
+/* Màn trống (MSG-13), report empty-state: 1 CTA */
+.empty { text-align: center; padding: 28px 24px 8px; }
+.empty img { width: 96px; }
+.empty p { font: 500 16px/24px Inter; margin: 12px 0 0; }
+
+/* Lưới danh mục (Bless new-category:1, :6) */
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 12px; }
+.tile { border: 0; background: none; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 2px; border-radius: 16px; cursor: pointer; font: 12px/16px Inter; color: #111; position: relative; text-align: center; }
+.tile:hover { background: #f7f7f7; }
+.tile[aria-disabled="true"] { opacity: .35; cursor: not-allowed; }
+.tile .own { position: absolute; top: 6px; right: 10px; width: 8px; height: 8px; border-radius: 99px; background: #111; }
+.tile .mv { display: flex; gap: 4px; }
+.tile .mv button { width: 28px; height: 28px; border-radius: 99px; border: 1px solid #ddd; background: #fff; cursor: pointer; font-size: 14px; }
+.tile .mv button:disabled { opacity: .3; }
+.tile.drag { outline: 2px dashed #111; }
+
+/* Form danh mục (Bless new-category:2–4) */
+.preview { width: 104px; height: 104px; border-radius: 30px; margin: 20px auto 8px; display: flex; align-items: center; justify-content: center; }
+.preview i { width: 50%; height: 50%; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.fld { margin: 16px 16px 0; }
+.fld label, .fld .lb { display: block; font: 600 13px Inter; letter-spacing: .06em; text-transform: uppercase; color: #374151; margin-bottom: 8px; }
+.help { font-size: 13px; color: #6b7280; margin-top: 6px; display: flex; justify-content: space-between; }
+.err { color: #ad2102; font-size: 13px; margin-top: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1px solid #e5e7eb; background: #fff; border-radius: 99px; padding: 8px 14px; font: 500 14px Inter; cursor: pointer; color: #111; }
+.chip[aria-checked="true"], .chip[aria-pressed="true"] { background: #111; color: #fff; border-color: #111; }
+.chip:disabled { opacity: .5; cursor: default; }
+.sw { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+.sw button { aspect-ratio: 1; border-radius: 99px; border: 3px solid #fff; box-shadow: 0 0 0 1px #e5e7eb; cursor: pointer; color: #fff; font: 700 16px Inter; padding: 0; }
+.sw button[aria-checked="true"] { box-shadow: 0 0 0 2px #111; }
+.icons { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; background: #fff; border-radius: 20px; padding: 10px; }
+.icons button { aspect-ratio: 1; border: 0; border-radius: 99px; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.icons button i { width: 26px; height: 26px; background: #374151; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+.icons button[aria-checked="true"] { background: #111; }
+.icons button[aria-checked="true"] i { background: #fff; }
+.del { display: block; margin: 28px auto 0; border: 0; background: none; color: #ad2102; font: 600 15px Inter; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.note { background: #fff8e6; border-radius: 14px; padding: 10px 14px; margin: 12px 16px 0; font-size: 13px; line-height: 19px; color: #5c3d00; }
+
+/* SCR-08: số lớn ở giữa (Rocket Money add-budget:3) + bàn phím số */
+.big { text-align: center; padding: 8px 0 4px; }
+.big .v { font: 700 44px/52px Inter; color: #1d39c4; border-bottom: 2px solid #e5e7eb; display: inline-block; min-width: 140px; padding: 0 8px; }
+.big .v.ph { color: #c4c4c4; }
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 16px 0; }
+.keypad button { height: 52px; border: 0; border-radius: 14px; background: #f4f4f5; font: 500 22px Inter; cursor: pointer; }
+.keypad button:active { background: #e4e4e7; }
+
+/* SCR-12 (Copilot category-detail:2) */
+.hero { text-align: center; padding: 8px 16px 0; }
+.hero .cap { font: 600 13px Inter; letter-spacing: .08em; color: #6b7280; text-transform: uppercase; }
+.hero .spent { font: 700 36px/44px Inter; margin-top: 4px; }
+.hero .sub { font: 500 16px Inter; color: #6b7280; margin-top: 2px; }
+.bars { position: relative; height: 150px; display: flex; align-items: flex-end; gap: 2px; padding: 0 16px; margin-top: 16px; }
+.bars i { flex: 1; border-radius: 4px 4px 0 0; min-height: 2px; }
+.bars .lim { position: absolute; left: 0; right: 0; border-top: 2px dashed #111; }
+.bars .lim b { position: absolute; right: 8px; top: -26px; background: #111; color: #fff; font: 600 12px/20px Inter; padding: 0 8px; border-radius: 8px; }
+.xl { display: flex; justify-content: space-between; padding: 6px 16px 0; font: 12px Inter; color: #6b7280; }
+.rolly { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 18px; padding: 10px 14px; margin: 16px 16px 0; font-size: 14px; line-height: 20px; }
+.rolly img { width: 32px; height: 28px; object-fit: cover; object-position: bottom; flex: none; }
+.tx { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; padding: 12px 18px; border-top: 1px solid #f0f0f0; align-items: center; font-size: 15px; }
+.tx .d { color: #6b7280; font-size: 13px; }
+
+/* Sheet dùng antd Drawer */
+.sheet-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.sheet-h b { font: 600 18px Inter; }
+.grab { width: 40px; height: 5px; border-radius: 9px; background: #d4d4d8; margin: -8px auto 14px; }
+
+/* Bảng điều khiển ngoài máy */
+.dev { width: 300px; background: #fff; border-radius: 16px; padding: 16px; font-size: 13px; line-height: 20px; }
+.dev h4 { margin: 14px 0 6px; font-size: 13px; }
+.phone .ant-message { position: absolute; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

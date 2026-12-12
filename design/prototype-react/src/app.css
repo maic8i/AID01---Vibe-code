@@ -1,0 +1,109 @@
+/* Số đo lấy từ get_design_context của Figma PX 19 (frame 167:82915, 167:83005, 343:13435, 1368:60079). */
+* { box-sizing: border-box; }
+body { margin: 0; background: #e8eaee; font-family: Roboto, system-ui, sans-serif; color: #262626; }
+.stage { display: flex; gap: 32px; justify-content: center; align-items: flex-start; padding: 24px; }
+.phone { width: 402px; height: 874px; border-radius: 48px; background: #f5f5f5; position: relative; overflow: hidden; box-shadow: 0 20px 60px #0003; flex: none; }
+.phone-scroll { height: 100%; overflow-y: auto; scrollbar-width: none; }
+.phone-scroll::-webkit-scrollbar { display: none; }
+.home-ind { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 144px; height: 5px; border-radius: 100px; background: #000; z-index: 2000; pointer-events: none; }
+
+/* Status bar iOS */
+.sb { display: flex; align-items: center; justify-content: space-between; padding: 21px 24px 19px 52px; height: 62px; }
+.sb b { font: 600 17px/22px -apple-system, 'SF Pro', system-ui; }
+.sb span { display: flex; gap: 7px; align-items: center; padding-right: 22px; }
+
+/* Panel trắng bo dưới 32 */
+.panel { background: #fff; border-radius: 0 0 32px 32px; padding-bottom: 24px; }
+.bg-white { background: #fff; min-height: 100%; }
+
+/* Header */
+.hdr { display: flex; align-items: center; gap: 16px; padding: 0 16px; height: 44px; margin-bottom: 16px; }
+.hdr h1 { font: 500 20px/28px Roboto; margin: 0; flex: 1; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+.cbtn { width: 44px; height: 44px; border-radius: 296px; border: 0; background: #f7f7f7; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; padding: 0; }
+.cbtn:focus-visible { outline: 2px solid #1890ff; }
+.hdr .back { font-size: 26px; color: #595959; line-height: 1; }
+
+/* Icon danh mục: icon gốc từ Figma dùng làm mask để đổi màu theo BR-38 */
+.cic { border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.cic i { display: block; width: 60%; height: 60%; -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; }
+
+/* Tag trạng thái */
+.stag { display: inline-block; border-radius: 9999px; padding: 2px 8px; font: 600 10px/16px Roboto; box-shadow: inset 1px 2px 6px #ffffffb3; white-space: nowrap; }
+.stag.BINH_THUONG { background: #d9f7be; color: #237804; }
+.stag.SAP_VUOT, .stag.DA_VUOT { background: #ffccc7; color: #cf1322; }
+
+/* AI banner */
+.aib { display: flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 24px; margin: 0 16px; filter: drop-shadow(4px 6px 6px rgba(13,61,129,.15)); font: 12px/20px Roboto; }
+.aib img { width: 30px; height: 24px; object-fit: cover; object-position: bottom; flex: none; }
+.aib span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Thẻ ngân sách */
+.bcard { position: relative; display: flex; gap: 16px; align-items: flex-end; padding: 13px 17px; border: 1px solid #f0f0f0; border-radius: 16px; background: #fff; box-shadow: inset 1px 4px 4px rgba(219,231,236,.15); cursor: pointer; text-align: left; width: 100%; font: inherit; color: inherit; }
+.bcard .t1 { font: 500 16px/24px Roboto; }
+.bcard .row { display: flex; gap: 4px; align-items: center; font-size: 14px; line-height: 22px; white-space: nowrap; }
+.muted { color: #595959; }
+.v-ok { color: #096dd9; font: 500 16px/24px Roboto; }
+.v-bad { color: #cf1322; font: 500 16px/24px Roboto; }
+.more { position: absolute; right: 16px; top: 12px; width: 24px; height: 24px; border: 0; background: none; padding: 4px; cursor: pointer; }
+.flash { outline: 2px solid #1890ff; }
+
+/* Gợi ý AI */
+.ai-strip { padding: 16px 0 34px 16px; }
+.ai-strip .lbl { display: flex; gap: 8px; align-items: center; font: 14px/22px Roboto; color: #0f172a; margin-bottom: 16px; }
+.ai-strip .lbl img { width: 30px; height: 24px; object-fit: cover; object-position: bottom; }
+.hs { display: flex; gap: 16px; overflow-x: auto; padding: 0 16px 8px 0; scrollbar-width: none; }
+.aicard { background: #fff; border-radius: 16px; padding: 12px; width: 160px; flex: none; display: flex; flex-direction: column; gap: 12px; filter: drop-shadow(2px 4px 4px rgba(13,61,129,.1)); }
+.aicard .nm { color: #64748b; font-size: 14px; line-height: 22px; }
+.aicard .am { color: #0f172a; font: 700 14px/22px Roboto; }
+
+/* Lưới danh mục */
+.sec { padding: 12px 16px; }
+.sec h3 { font: 500 16px/24px Roboto; margin: 0 0 8px; }
+.grid4 { display: flex; flex-wrap: wrap; gap: 16px; }
+.citem { position: relative; width: 80px; background: #fff; border-radius: 16px; padding: 12px 8px 8px; display: flex; flex-direction: column; align-items: center; gap: 8px; border: 0; cursor: pointer; font: 12px/16px Roboto; color: #434343; }
+.citem span { max-width: 64px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.citem.sel { box-shadow: 0 2px 8px #0000001f; }
+.citem[aria-disabled=true] { cursor: not-allowed; color: #bfbfbf; }
+.citem[aria-disabled=true] .cic { filter: grayscale(1); opacity: .45; }
+.citem .xb { position: absolute; left: 58px; top: 2px; background: #f2f2f2; border-radius: 8px; padding: 2px; display: flex; border: 0; cursor: pointer; }
+.citem[draggable=true] { cursor: grab; }
+.tile { width: 80px; padding: 12px 4px 8px; font-size: 14px; line-height: 22px; color: #262626; height: 104px; }
+.tile span { max-width: 76px; }
+.tile.add { border: 1px dashed #bfbfbf; background: #f5f5f5; }
+
+/* Thẻ tổng quan chi tiết */
+.sum { display: flex; gap: 16px; align-items: center; padding: 13px 17px; border: 1px solid #f0f0f0; border-radius: 16px; margin: 0 16px; }
+.sum > div { flex: 1; display: flex; flex-direction: column; }
+.chart { position: relative; height: 160px; margin: 0 16px; }
+.bars { position: absolute; left: 0; right: 0; bottom: 26px; display: flex; gap: 4px; align-items: flex-end; height: 134px; border-bottom: 4px solid #f0f0f0; }
+.bars i { flex: 1; background: #597ef7; border-radius: 1px; }
+.xlab { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; color: #8c8c8c; font-size: 12px; line-height: 20px; }
+.avg { position: absolute; left: 0; right: 0; border-top: 2px dashed #73d13d; }
+.avg b { position: absolute; left: 0; top: -13px; background: #d9f7be; color: #389e0d; border-radius: 9999px; padding: 2px 8px; font: 500 14px/22px Roboto; }
+.legend { display: flex; gap: 16px; justify-content: center; font-size: 12px; line-height: 20px; color: #434343; margin-top: 16px; }
+.legend span { display: flex; gap: 4px; align-items: center; }
+
+/* Giao dịch */
+.txh { font: 500 16px/24px Roboto; margin: 16px 16px; }
+.txd { color: #595959; font-size: 14px; line-height: 22px; padding: 0 20px 8px; }
+.txc { display: flex; gap: 12px; align-items: center; background: #fff; border-radius: 16px; padding: 12px 16px; margin: 0 16px 16px; }
+.txc .n { font: 500 14px/22px Roboto; }
+.txc .a { font: 500 16px/24px Roboto; white-space: nowrap; }
+.ctag { display: inline-flex; gap: 4px; align-items: center; padding: 0 8px; border-radius: 24px; font-size: 12px; line-height: 20px; border: 0; cursor: pointer; color: #262626; }
+
+/* Form */
+.fcard { margin: 0 24px; padding: 24px; border-radius: 16px; background: #fff; box-shadow: 0 4px 16px rgba(13,61,129,.08); display: flex; flex-direction: column; gap: 24px; }
+.fl { font-size: 14px; line-height: 22px; margin-bottom: 8px; }
+.keypad { position: absolute; left: 0; right: 0; bottom: 0; background: #d1d3d9; border-radius: 32px 32px 0 0; padding: 8px 8px 42px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.keypad button { height: 46px; border: 0; border-radius: 8px; background: #fff; font: 400 25px/1 system-ui; cursor: pointer; box-shadow: 0 1px 0 #898a8d; }
+.keypad button.blank { background: none; box-shadow: none; cursor: default; }
+.keypad button.bs { background: none; box-shadow: none; font-size: 22px; }
+
+/* Sheet (antd Drawer) */
+.sheet-title { display: flex; align-items: center; justify-content: space-between; font: 500 20px/28px Roboto; }
+.stack { display: flex; flex-direction: column; gap: 16px; }
+
+/* Bảng điều khiển prototype (ngoài điện thoại) */
+.dev { width: 300px; background: #fff; border-radius: 16px; padding: 16px; font-size: 13px; position: sticky; top: 24px; }
+.dev h4 { margin: 12px 0 6px; }
+.dev .note { background: #fff7e6; border-radius: 8px; padding: 8px; color: #874d00; }

@@ -1,0 +1,27 @@
+# TN02 · Danh mục & ngân sách
+
+Repo chuẩn bị vibecode cho tính năng TN02 của đề DE02 (App theo dõi chi tiêu).
+
+| Thư mục | Ai dùng | Chứa gì |
+|---|---|---|
+| `CLAUDE.md` | AI | Bản đồ dự án |
+| `context/` | Mọi người | Tóm tắt sản phẩm, thuật ngữ, persona, sổ quyết định |
+| `doc/po/prd/` | PO | PRD |
+| `doc/ba/srs/` | BA | SRS (bản đầy đủ; nếu chuyển sang Confluence thì giữ stub + link) |
+| `design/prototype-react/` | Design, Dev | Handoff: token, component (DS / Snowflake / Template) bằng code và prototype theo flow, dựng theo Figma PX 19 |
+| `planning/` | Cả nhóm | Danh sách màn, tiến độ |
+| `sources/` | — | File gốc, không sửa |
+| `.claude/`, `scripts/` | AI | Quyền, script chuyển tài liệu |
+
+## Xem handoff + prototype
+
+Cần cài Node.js, rồi trong thư mục `design/prototype-react/` chạy:
+
+```bash
+npm install
+npm run dev
+```
+
+Mở trình duyệt vào **http://localhost:5174**. Không mở trực tiếp file `index.html` (sẽ ra trang trắng).
+
+Hướng dẫn từng bước, cách xử lý lỗi và cách gửi cho người khác: [design/prototype-react/README.md](design/prototype-react/README.md).
