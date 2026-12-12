@@ -1,4 +1,7 @@
-# TN02 · Danh mục & ngân sách
+# AID01---Vibe-code
+Rolly AI - app quản lý chi tiêu
+
+## TN02 · Danh mục & ngân sách
 
 Repo chuẩn bị vibecode cho tính năng TN02 của đề DE02 (App theo dõi chi tiêu).
 
