@@ -1,0 +1,22 @@
+{
+  "slug": "copilot-monthly-spending",
+  "app": "Copilot",
+  "flow": "Monthly spending",
+  "platform": "ios",
+  "query": "budgeting app over budget warning",
+  "url": "https://mobbin.com/flows/5bdef798-ae67-4486-b5c5-dbf4533af0d3",
+  "screen_count": 2,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Dashboard: \"$577 left out of $2,927 budgeted\", đường chi tiêu có nhãn \"$99 under\"; mục BUDGETS là các vòng tiến độ theo danh mục (đỏ = over, cam/xanh = left) kèm số \"$71.74 over\" / \"$1.52 left\"",
+      "image": "assets/mobbin/copilot-monthly-spending-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Monthly spending: \"$4,279.87\" spent, \"$1,353 over\" (chấm đỏ); biểu đồ cột theo tháng, cột vượt màu đỏ, đường hạn mức $2,927; Monthly metrics theo danh mục SPENT / BUDGET / OVER hoặc UNDER",
+      "image": "assets/mobbin/copilot-monthly-spending-2.jpg"
+    }
+  ]
+}

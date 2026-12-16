@@ -1,0 +1,418 @@
+{
+  "slug": "segmented-control",
+  "name": "Segmented control",
+  "aliases": [
+    "Toggle button group"
+  ],
+  "description": "A hybrid somewhere between a button group, radio buttons, and tabs; segmented controls are used to switch between different options or views.",
+  "url": "https://component.gallery/components/segmented-control/",
+  "examples": [
+    {
+      "name": "Segmented",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/segmented",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/IMgXY2lsfvW04-RboqHanjvsun7Dj8RnxcHpGm-oSyc_6Xo7w.webp"
+    },
+    {
+      "name": "Segmented Control",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/segmented-control/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/Ql_5pnHiseHxZi8YMghUBYYOJi_FZeLal7VBlsjE_80_Z1ty3NT.webp"
+    },
+    {
+      "name": "Segmented control",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/segmented-control",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/SzgYRmCO_O5pQrxeJuQblydYFCkUSDUZ_YvZnEMNir8_1JCjDR.webp"
+    },
+    {
+      "name": "Content switcher",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/content-switcher/usage",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/Cdp-BCNsYW2vwEHfrdZkpIOokIaRywPiIgmy_r4Pcyk_7lOb8.webp"
+    },
+    {
+      "name": "Toggle button",
+      "design_system": "Cedar",
+      "url": "https://cedar.rei.com/components/toggle-button",
+      "tech": [
+        "Vue",
+        "Sass",
+        "CSS Modules"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/n3saU91YrYA4vpdD060tv54qJhQ_gJdARqPWVD7mIOg_Z19hiAi.webp"
+    },
+    {
+      "name": "Segmented Control",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/segmented-control",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/6jU1UVVwCpJoEj-_pinw-CB1UErJziSj_EjMQqBWwE8_2umPDL.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/form-switch--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/E76YFgGnD51fm7atSpRIgd8JGV8_Rjjv9W2qqQnZXgQ_23yvl5.webp"
+    },
+    {
+      "name": "Segmented button",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/segmented-button",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/7iHicQE5Wzjm2RHcR134YrUdwJKh6GpJXyy7r1zwu8o_20WxEO.webp"
+    },
+    {
+      "name": "SelectGroup",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/70c277-selectgroup",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/iBK0qRVk7mQH_DmFMCXApBFG4Ii3hYd3wuC9fuIzZYg_m8YpA.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/switch",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/BObQ7qKTThV_VVoUj9ewpPClolswie_Oei8ynIxLdy0_Z1T2svh.webp"
+    },
+    {
+      "name": "SegmentedControl",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/segmentedcontrol",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/8lQLTUP6iwe26V16dJNcKQJRCyflKOxzqKWSc66ZwJw_12aI5V.webp"
+    },
+    {
+      "name": "Chunky buttons",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/form-inputs/chunky-buttons/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/XITali1pOStB_bJvuhJaSH657FBdJFp2pz78CNODVRI_3koa8.webp"
+    },
+    {
+      "name": "Segmented Button",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/segmented-button?version=1.0.0&tab=design",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/5PwR2jtgXtsEImJZr9VgURiWnZ7A4dqyi1zMdXvWCF8_wigWt.webp"
+    },
+    {
+      "name": "Radio Panel",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/600f53-radio-panel",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/AJHVRtVPCJ2HBde1jlfdjRXCxpr2OCPUjj52QBd9-n8_Z1maMLo.webp"
+    },
+    {
+      "name": "Segmented control",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/segmented-control",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/5JacXWEa8Xp7rsJNnwwd44o3UngxKaVB4nLY-A7iQxM_rWAvC.webp"
+    },
+    {
+      "name": "Toggle group",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/toggle-group",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/uiZRhbc-sT_GUIu3UHA9re16VibqtOV1LOy0-24MxNU_ZtdlsQ.webp"
+    },
+    {
+      "name": "Toggle button group",
+      "design_system": "Pharos",
+      "url": "https://pharos.jstor.org/components/toggle-button-group",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/g09OaHCgIa1oySRWcgDPH2ZuPVYkMM-kLEyhJsZOKVQ_Z1LuzIV.webp"
+    },
+    {
+      "name": "Segmented Control",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/segmented-control/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/PP0Skj4qoH_Sm4mSS0lMuyKr8t5qlYy-oE7YlqvhaD8_1eweGn.webp"
+    },
+    {
+      "name": "Segmented control",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/segmented-control",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/QzxynCw9MOsJLPiMzcXWdhtPPbI7GQdELyFcfhNZn7M_Z18gIY5.webp"
+    },
+    {
+      "name": "Button toggle",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/button-toggle",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/f49111-9d9kMIVDLVjRFM3aBnzTBpusVaI7YMw7EVCY_818Bp.webp"
+    },
+    {
+      "name": "Toggle group",
+      "design_system": "Radix Primitives",
+      "url": "https://radix-ui.com/primitives/docs/components/toggle-group",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/7lcvLlk9LrL8tsJ8lWGqGx6fZV_9krQ4KWkFZL8qKKY_Z1Lmu1d.webp"
+    },
+    {
+      "name": "Radio Button Group",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Forms/RadioButtonGroup",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/acDhsieUgTAQpgDGv72coSzjzDm_EZX9DOSsTIddM7k_17Ujcu.webp"
+    },
+    {
+      "name": "Toggle button",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/toggle-button/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/JfGx7Tctx5EiTbLlj-lsVf_S46k6_bqKtTte0Fqx2OE_DRMsm.webp"
+    },
+    {
+      "name": "Segmented control",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/segmented-control/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/jcdV9yZJK866lnDXYXhUo7xs1xmasLUXEWqDsC9jWaA_uPb9m.webp"
+    },
+    {
+      "name": "Segmented Control",
+      "design_system": "Seeds",
+      "url": "https://sproutsocial.com/seeds/components/segmented-control",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/gwwN-SWnzmAE_P0JzKdxbZf0tIC7KKoDI56Yw7OUFzs_11gzB0.webp"
+    },
+    {
+      "name": "Toggle button",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/toggle-button/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/TxfhRgccKIbM8-lilF0BY_Q7ldARMJmVQo7NoCdbnHs_NUsdB.webp"
+    },
+    {
+      "name": "Segmented options",
+      "design_system": "W3C design system",
+      "url": "https://design-system.w3.org/styles/forms.html#segmented-options",
+      "tech": [
+        "Sass",
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/AV6dhyNo9C4QrkQBUsg-4ODTOYvv5JeSicOD_-d9GSM_Z2u39AI.webp"
+    },
+    {
+      "name": "Segmented control",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/buttons/segmented-control",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/DZ8_H4YFr54Avhkryx2n_sWoYP-2R-1xIDtRL3M9D8U_BvuOT.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

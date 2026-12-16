@@ -1,0 +1,98 @@
+{
+  "slug": "category-management",
+  "flow": "Quản lý danh mục (TN02 · UC1)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "bless-new-category",
+    "rocket-money-delete-category"
+  ],
+  "summary": "Bless chụp phần thêm danh mục (lưới biểu tượng, SAVE chỉ sáng khi có tên, nhóm HIDDEN); Rocket Money chụp phần sửa/xoá (màu + icon, link xoá ở đáy, popup, toast, màn trống). Ghép hai bên phủ gần đủ SCR-05/06, nhưng xoá của Rocket Money trái BR-15: không cho chọn danh mục nhận, không cho Ẩn.",
+  "common_good": [
+    {
+      "text": "Tên là trường bắt buộc trước khi lưu.",
+      "ev": [
+        "bless-new-category:2",
+        "rocket-money-delete-category:2"
+      ]
+    },
+    {
+      "text": "Danh mục mới / sau xoá phản ánh ngay trong danh sách.",
+      "ev": [
+        "bless-new-category:7",
+        "rocket-money-delete-category:4"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không thấy loại Chi/Thu dạng segmented ở danh sách (SCR-05 #1).",
+      "ev": [
+        "bless-new-category:1",
+        "rocket-money-delete-category:1"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Xem trước khi chọn biểu tượng",
+      "better": "bless-new-category",
+      "text": "Bless đổi ô xem trước ngay khi chạm biểu tượng; Rocket Money chỉ có trường Icon, không thấy xem trước.",
+      "ev": [
+        "bless-new-category:4",
+        "rocket-money-delete-category:2"
+      ]
+    },
+    {
+      "aspect": "Màu",
+      "better": "rocket-money-delete-category",
+      "text": "Rocket Money có Category Color; Bless không có chọn màu (BR-13 cần 12 màu).",
+      "ev": [
+        "rocket-money-delete-category:2",
+        "bless-new-category:2"
+      ]
+    },
+    {
+      "aspect": "Ẩn",
+      "better": "bless-new-category",
+      "text": "Bless có nhóm HIDDEN; Rocket Money không thấy lựa chọn ẩn.",
+      "ev": [
+        "bless-new-category:6",
+        "rocket-money-delete-category:3"
+      ]
+    },
+    {
+      "aspect": "Phản hồi sau xoá",
+      "better": "rocket-money-delete-category",
+      "text": "Rocket Money: toast nêu tên + màn trống có nút tạo mới. Bless không chụp xoá.",
+      "ev": [
+        "rocket-money-delete-category:4"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Form SCR-06: tên (Lưu disabled khi rỗng) → lưới biểu tượng có xem trước → 12 màu → toggle Ẩn → link Xoá ở đáy.",
+      "ev": [
+        "bless-new-category:3",
+        "bless-new-category:4",
+        "rocket-money-delete-category:2"
+      ]
+    },
+    {
+      "text": "Popup xoá theo MSG-12: nêu số giao dịch, chọn danh mục nhận, nút \"Ẩn\", nút Huỷ rõ nghĩa (không \"Got it, thanks\").",
+      "ev": [
+        "rocket-money-delete-category:3",
+        "component:modal"
+      ]
+    },
+    {
+      "text": "Danh mục mặc định giải thích bằng banner như Rocket Money, nhưng chỉ khoá \"Khác\" (BR-16).",
+      "ev": [
+        "rocket-money-delete-category:1"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ hai report flow và SRS TN02, không phải từ nguồn.",
+  "not_covered": "Không flow nào chụp: kéo thả sắp xếp, lỗi trùng tên MSG-09, giới hạn 30 MSG-10, xoá khi có giao dịch kiểu MSG-12, sửa tên áp dụng cho giao dịch cũ."
+}

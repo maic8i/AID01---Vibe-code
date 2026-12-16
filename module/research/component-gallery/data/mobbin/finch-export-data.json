@@ -1,0 +1,27 @@
+{
+  "slug": "finch-export-data",
+  "app": "Finch",
+  "flow": "Export data",
+  "platform": "ios",
+  "query": "export data file save to files share sheet",
+  "url": "https://mobbin.com/flows/40789da4-b671-4d6e-b2f1-44d59b208fdb",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Your data: Cloud Backup (Off), Manual Backup, Export data, Data management tool, Delete data",
+      "image": "assets/mobbin/finch-export-data-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet \"Export your Finch data\" + cảnh báo \"Warning: This is not a backup file and cannot be used to restore your data.\" + nút xanh Export, nút ×",
+      "image": "assets/mobbin/finch-export-data-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Nút Export đổi thành vòng xoay (đang tạo file)",
+      "image": "assets/mobbin/finch-export-data-3.jpg"
+    }
+  ]
+}

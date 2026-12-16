@@ -1,0 +1,254 @@
+{
+  "slug": "bless-new-category",
+  "updated": "2026-11-25",
+  "purpose": "Thêm danh mục chi tiêu tuỳ chỉnh: đặt tên, chọn biểu tượng, lưu vào lưới danh mục.",
+  "summary": "Ô \"+\" cuối lưới mở form tên + lưới biểu tượng theo nhóm, SAVE mờ tới khi có tên, biểu tượng chọn xong hiện xem trước. Không thấy chọn màu (BR-13) và chọn loại Chi/Thu. Danh mục mới thêm vào cuối, khớp UC-04 bước 5.",
+  "steps": [
+    {
+      "step": "Mở lưới danh mục",
+      "screen": 1,
+      "note": "Ô \"+\" viền sáng là ô cuối lưới; icon sửa góc trái trên."
+    },
+    {
+      "step": "Form trống",
+      "screen": 2,
+      "note": "Ô xem trước \"?\", ô \"Category name\" kèm ví dụ bên dưới, lưới biểu tượng nhóm \"OBJECTS & HOUSEHOLD\"; SAVE mờ."
+    },
+    {
+      "step": "Gõ tên",
+      "screen": 3,
+      "note": "\"Body care\": SAVE chuyển sáng."
+    },
+    {
+      "step": "Chọn biểu tượng",
+      "screen": 4,
+      "note": "Biểu tượng chọn có nền sáng tròn; ô trên cùng đổi sang biểu tượng đó."
+    },
+    {
+      "step": "Cuộn lưới biểu tượng",
+      "screen": 5,
+      "note": "Nhóm thứ hai \"OFFICE & SCHOOL\"; header CANCEL/SAVE giữ cố định."
+    },
+    {
+      "step": "Chế độ sửa lưới",
+      "screen": 6,
+      "note": "\"Body care\" đã ở cuối; mỗi ô có nút \"⋯\"; nhãn \"HIDDEN\" ở đáy."
+    },
+    {
+      "step": "Lưới sau khi lưu",
+      "screen": 7,
+      "note": "\"Body care\" là danh mục cuối, trước ô \"+\"."
+    }
+  ],
+  "states": [
+    {
+      "state": "Lưới danh mục",
+      "value": "1"
+    },
+    {
+      "state": "Form trống, Lưu disabled",
+      "value": "2"
+    },
+    {
+      "state": "Đã có tên, Lưu enabled",
+      "value": "3"
+    },
+    {
+      "state": "Đã chọn biểu tượng + xem trước",
+      "value": "4"
+    },
+    {
+      "state": "Chế độ sửa / nhóm ẩn",
+      "value": "6"
+    },
+    {
+      "state": "Chọn màu",
+      "value": "—"
+    },
+    {
+      "state": "Chọn loại Chi/Thu",
+      "value": "—"
+    },
+    {
+      "state": "Lỗi tên trùng (MSG-09)",
+      "value": "?"
+    },
+    {
+      "state": "Đủ 30 danh mục (MSG-10)",
+      "value": "?"
+    },
+    {
+      "state": "Toast lưu thành công",
+      "value": "—"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Điểm vào thêm",
+      "value": "Ô \"+\" cuối lưới, cùng kích thước ô danh mục",
+      "ev": [
+        "bless-new-category:1",
+        "bless-new-category:7"
+      ]
+    },
+    {
+      "name": "Chọn biểu tượng",
+      "value": "Lưới icon chia nhóm có tiêu đề, cuộn dọc",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:5"
+      ]
+    },
+    {
+      "name": "Xem trước",
+      "value": "Ô lớn trên cùng: \"?\" khi chưa chọn, đổi theo icon chọn",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:4"
+      ]
+    },
+    {
+      "name": "Nút Lưu",
+      "value": "Chữ SAVE góc phải header, mờ khi tên rỗng",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:3",
+        "component:button"
+      ]
+    },
+    {
+      "name": "Thứ tự sau thêm",
+      "value": "Thêm vào cuối lưới",
+      "ev": [
+        "bless-new-category:7"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "SAVE mờ khi tên rỗng, sáng ngay khi có tên: khớp SCR-06 #7 \"Disabled khi tên rỗng\".",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:3",
+        "component:button"
+      ]
+    },
+    {
+      "text": "Dòng ví dụ dưới ô tên (\"Examples: Special occasion clothing, Collectibles, Make-up\") gợi cách đặt tên mà không chiếm chỗ của nhãn.",
+      "ev": [
+        "bless-new-category:2",
+        "component:text-input"
+      ]
+    },
+    {
+      "text": "Lưới biểu tượng chia nhóm có tiêu đề giúp dò nhanh trong bộ icon lớn (SCR-06 #2 \"Grid chọn 1\").",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:5"
+      ]
+    },
+    {
+      "text": "Ô xem trước đổi ngay khi chọn icon: người dùng thấy kết quả trước khi lưu (SCR-06 #4).",
+      "ev": [
+        "bless-new-category:4"
+      ]
+    },
+    {
+      "text": "Danh mục mới nằm cuối lưới, khớp UC-04 bước 5 \"thêm vào cuối danh sách\".",
+      "ev": [
+        "bless-new-category:7"
+      ]
+    },
+    {
+      "text": "Có nhóm \"HIDDEN\" ở đáy chế độ sửa, giống SCR-05 #3 nhóm \"Đã ẩn\" (BR-14).",
+      "ev": [
+        "bless-new-category:6"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Không thấy chọn màu trong form. BR-13 / SCR-06 #3 cần bảng 12 màu, mặc định màu chưa dùng.",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:5",
+        "component:color-picker"
+      ]
+    },
+    {
+      "text": "Không thấy chọn loại Chi/Thu, lưới cũng không chia tab. SCR-05 #1 cần segmented Chi/Thu; BR-13 loại không đổi sau khi tạo nên phải chọn rõ lúc tạo.",
+      "ev": [
+        "bless-new-category:1",
+        "bless-new-category:2",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "text": "Xem trước mặc định \"?\" và SAVE sáng khi chưa chọn icon (màn 3): có thể lưu danh mục không biểu tượng. SCR-06 #2 cần mặc định biểu tượng đầu tiên.",
+      "ev": [
+        "bless-new-category:3"
+      ]
+    },
+    {
+      "text": "Ô tên chỉ có placeholder \"Category name\", gõ vào là mất; xem trước chỉ hiện icon, không hiện tên. Gợi ý thêm nhãn cố định và chip xem trước có cả tên (không phải từ nguồn).",
+      "ev": [
+        "bless-new-category:3",
+        "component:text-input"
+      ]
+    },
+    {
+      "text": "Nút CANCEL/SAVE dạng chữ nhỏ trên header, SAVE mờ khó phân biệt với enabled trên nền tối.",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:3",
+        "component:button"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Màn danh mục",
+      "value": "CATEGORY"
+    },
+    {
+      "concept": "Ô tên",
+      "value": "Category name"
+    },
+    {
+      "concept": "Lưu / huỷ",
+      "value": "SAVE / CANCEL"
+    },
+    {
+      "concept": "Nhóm đã ẩn",
+      "value": "HIDDEN"
+    },
+    {
+      "concept": "Nhóm biểu tượng",
+      "value": "OBJECTS & HOUSEHOLD, OFFICE & SCHOOL"
+    }
+  ],
+  "naming_note": "",
+  "a11y": [
+    {
+      "text": "Mỗi biểu tượng trong lưới danh mục có nhãn chữ bên dưới, không chỉ dựa vào icon.",
+      "ev": [
+        "bless-new-category:1"
+      ]
+    },
+    {
+      "text": "Lưới chọn biểu tượng không có nhãn chữ, trạng thái chọn chỉ bằng nền sáng. Gợi ý có tên đọc cho screen reader và trạng thái selected (không phải từ nguồn).",
+      "ev": [
+        "bless-new-category:4"
+      ]
+    },
+    {
+      "text": "Nút \"⋯\" ở chế độ sửa rất nhỏ, chồng lên góc ô.",
+      "ev": [
+        "bless-new-category:6"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp: lỗi tên trùng (MSG-09), giới hạn 30 (MSG-10), giới hạn độ dài tên, menu \"⋯\" mở ra gì, cách ẩn / hiện lại, sửa / xoá danh mục, kéo thả sắp xếp. Màn 6 xuất hiện sau khi lưu nhưng chưa rõ bước chuyển giữa màn 5 và 6."
+}

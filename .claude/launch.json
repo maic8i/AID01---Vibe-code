@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "component-gallery",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "-e",
+        "const h=require('http'),f=require('fs'),p=require('path'),r=process.argv[1],t={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webp':'image/webp','.jpg':'image/jpeg'};h.createServer((q,s)=>{const u=decodeURIComponent(q.url.split('?')[0]),fp=p.join(r,u==='/'?'index.html':u);if(!fp.startsWith(r))return s.writeHead(403).end();f.readFile(fp,(e,d)=>e?s.writeHead(404).end():s.writeHead(200,{'Content-Type':t[p.extname(fp)]||'application/octet-stream'}).end(d))}).listen(process.env.PORT||8765,'127.0.0.1')",
+        "/Users/maic8i/Desktop/vibecode-prep/module/research/component-gallery"
+      ],
+      "port": 8765
+    },
+    {
+      "name": "tn02-react",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "/Users/maic8i/Desktop/vibecode-prep/platform",
+        "run",
+        "dev"
+      ],
+      "port": 5174
+    }
+  ]
+}

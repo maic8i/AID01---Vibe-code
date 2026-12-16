@@ -1,0 +1,114 @@
+{
+  "slug": "monarch-edit-transaction",
+  "updated": "2026-11-25",
+  "states_legend": "Số = màn thấy state đó · — = thấy màn nhưng không có · ? = flow không chụp tới",
+  "sources": {},
+  "purpose": "Chạm vào giao dịch để xem chi tiết và sửa từng trường.",
+  "summary": "Màn chi tiết dạng danh sách thuộc tính, mỗi dòng sửa trực tiếp (dropdown ▾), không có nút Lưu — mỗi thay đổi lưu ngay. Số tiền thu xanh kèm \"+\". Khác SCR-02 của TN01 (một form với Lưu); không thấy Xoá ở 2 màn này và không thấy MSG-08.",
+  "steps": [
+    {
+      "step": "Chạm giao dịch",
+      "screen": 1,
+      "note": "Sổ nhóm theo ngày + tổng ngày"
+    },
+    {
+      "step": "Màn chi tiết",
+      "screen": 2,
+      "note": "Từng dòng sửa trực tiếp"
+    },
+    {
+      "step": "Cuộn tiếp",
+      "screen": 3,
+      "note": "Hide, Needs review, đính kèm"
+    }
+  ],
+  "states": [
+    {
+      "state": "Chi tiết điền sẵn",
+      "value": "2"
+    },
+    {
+      "state": "Nút Lưu",
+      "value": "—"
+    },
+    {
+      "state": "Nút Xoá",
+      "value": "? (có thể trong menu ⋯)"
+    },
+    {
+      "state": "Đổi sang tháng khác (MSG-08)",
+      "value": "?"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Sửa inline từng dòng",
+      "value": "Dropdown ▾ trên mỗi trường, lưu ngay",
+      "ev": [
+        "monarch-edit-transaction:2"
+      ]
+    },
+    {
+      "name": "Tổng theo ngày",
+      "value": "Header ngày kèm tổng",
+      "ev": [
+        "monarch-edit-transaction:1"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Sổ nhóm theo ngày, header có tổng ngày — khớp SCR-03 #2.",
+      "ev": [
+        "monarch-edit-transaction:1"
+      ]
+    },
+    {
+      "text": "Thu: số lớn màu xanh kèm dấu \"+\" ở cả sổ và chi tiết.",
+      "ev": [
+        "monarch-edit-transaction:1",
+        "monarch-edit-transaction:2"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Không có nút Lưu / Huỷ: người dùng không biết thay đổi đã lưu chưa và không có cách bỏ thay đổi. TN01 dùng SCR-02 có nút Lưu.",
+      "ev": [
+        "monarch-edit-transaction:2",
+        "monarch-edit-transaction:3"
+      ]
+    },
+    {
+      "text": "Không thấy nút Xoá trên màn; SRS cần nút Xoá ở màn sửa (US3.2 AC01).",
+      "ev": [
+        "monarch-edit-transaction:3"
+      ]
+    },
+    {
+      "text": "Màn chi tiết khác hẳn form thêm: hai bố cục cho cùng dữ liệu, tốn công học.",
+      "ev": [
+        "monarch-edit-transaction:2"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Nơi chi tiêu",
+      "value": "Merchant"
+    },
+    {
+      "concept": "Ẩn",
+      "value": "Hide"
+    }
+  ],
+  "a11y": [
+    {
+      "text": "Mũi tên ▾ là dấu hiệu duy nhất cho biết trường sửa được.",
+      "ev": [
+        "monarch-edit-transaction:2"
+      ]
+    }
+  ],
+  "not_covered": "Không chụp: thao tác sửa một trường, phản hồi sau khi đổi, menu ⋯, xoá, đổi ngày sang tháng khác."
+}

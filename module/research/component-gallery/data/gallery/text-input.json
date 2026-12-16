@@ -1,0 +1,1061 @@
+{
+  "slug": "text-input",
+  "name": "Text input",
+  "aliases": [],
+  "description": "A form control that accepts a single line of text.",
+  "url": "https://component.gallery/components/text-input/",
+  "examples": [
+    {
+      "name": "TextBox",
+      "design_system": "98.css",
+      "url": "https://jdan.github.io/98.css/#text-box",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/wH4j5ndznoIBnIPme1Gw6747sYcB0jnXThp9kH1eqhs_Zar1q3.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/-rd93IWSR3ZDSyvrjOCFVqQojzVGAxLOSITmX7Ib4uo_Z9N2Dd.webp"
+    },
+    {
+      "name": "Text field",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/textfield/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/fxF5yVILo_URliPbGi9V8yyENKV3ymX5IdTC0nNlXlk_Z2vP9WT.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Auro",
+      "url": "https://auro.alaskaair.com/components/auro/input",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/eminpJnqaAQmf4EkxjIo0Fx--4BF_L2aB1gNKDY-a14_Z11GxHm.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/text-input/web-nRg9O75F",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/eaCymZ4jj9QOU7ImzZbi-Z-vf7-x0g9-ccSM1nR8mGM_Z1K1nSL.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/input/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/HfCDSbBdLJhBYqibMGEeu6Z7H43vbooPFO1vOabk_Bo_Z2wAlfX.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/text-input/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/yvvpUhH8e1WN6E1R1tMkPv_FVHYhmfPcMxo8rCZIPkQ_xFJP3.webp"
+    },
+    {
+      "name": "TextField",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/TextField",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/B6yvSkYk-DJHWaGvXNq0ehmiHQjv6-IUcuGbu63jvOs_2ew52d.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Cedar",
+      "url": "https://cedar.rei.com/components/input",
+      "tech": [
+        "Vue",
+        "Sass",
+        "CSS Modules"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/M76cPiMsaYnBUJvsTRlDuFim4s-kDRM293vHFc2ZCgw_2dULtr.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/input",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/7WiE_DRgcpnRWcF3palNFI1niX9I94UVe-MDQCsn4YQ_Z2oLRW.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/input",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/euBvQ6QMaM5keDZxLtstMR6vf1oOc5a_6m4mEmemXZ8_1knAOy.webp"
+    },
+    {
+      "name": "Input text",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/form-fields-text--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/HKXHMH0VWOswJsZOyon3H1784tbYqXR9LTcdWJShBqg_zEsIv.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/input/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/KsbIV7jnjFGTgc4jskPbUmuJoLNF2M6EcLuoHxnHA2Y_ZFfMSd.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/31121d-text-input/b/18ceeb",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/PImBDxE0BuoGUvKk4FoebfvU1nUAUarAte09Mu-dZPk_ZMrcR3.webp"
+    },
+    {
+      "name": "Text Input",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/text-input/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/EG5GaynUhENkGuOlfBzXHFu57QZJ3pRZtJWcE-mSLgo_ZfbSP3.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Duet Design System",
+      "url": "https://www.duetds.com/components/input/",
+      "tech": [
+        "Angular",
+        "Vue",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/5o-2reVKZlJV35bSI7pcR2YDB18S0jvyjWvwEvrSoZo_1DtzC9.webp"
+    },
+    {
+      "name": "Text field",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/text-field",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/v-HI3ZF3umP66BRkkm9g1xQRvnpSV2oWOtDXwesxlZo_ZCXPXw.webp"
+    },
+    {
+      "name": "Text field",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/forms/text/#text-field",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/tTPtjzwMrOu40qRkskx_AOUohbsZ0wm7WurouaJayRw_Z1VScrh.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/2530ac-input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/4e2IG1Xbftm-rWB-0tYNP1hVxh4P-DdvoydwRq73VQQ_2rGDMg.webp"
+    },
+    {
+      "name": "Text Input",
+      "design_system": "Evergreen",
+      "url": "https://evergreen.segment.com/components/text-input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/OqLXVbZdJqemVL5yHs3TRh4vyjs2fMNaBvGXbIu1VOs_Z13LAN1.webp"
+    },
+    {
+      "name": "Input field",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/forms/input-field/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/rlvqKbdugzLZJLx58bSs9wzQSjVKZQTjM_I7IdYyjAg_Zjqbnz.webp"
+    },
+    {
+      "name": "TextField",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/textfield",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/Rloz5nybDuTUeW2if5QqwevdfdQ-HiIUbrpmPj1-VKI_21ysAx.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/text-input",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/qLpRjgabZ1ogL_o6D2z1pXH58goAGHNodl1wBvNcOCI_1Ep7WY.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/nQwO5C4d3pfQwenpMuhlRMeBTDjjgIFW3XLu03YitQs_22pQYf.webp"
+    },
+    {
+      "name": "TextField",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/textfield",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/8i2z5-_5sD-VEVD7knUAymkQ7OfjAv3LqKd_HNjA80A_Z1NeMuD.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/form-inputs/text-input/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/IT9mVz0KjldZA3LpZmJkD7ERkAhGwR5_xE10W7fNXvM_18H1I6.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "GOLD Design System",
+      "url": "https://gold.designsystemau.org/components/text-inputs/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/PDlOdWXgmZ4Uc8FMBsu0j3nD4REqkBzIhN0uNy_x7FI_Z24hBDj.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "GOV.UK Design System",
+      "url": "https://design-system.service.gov.uk/components/text-input/",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Open source"
+      ],
+      "image": "assets/gallery/IvocasKLclGg60-OnAWdZnigvp5_xRhhDd0hSAZSwDo_Z1Cv9FQ.webp"
+    },
+    {
+      "name": "TextInput",
+      "design_system": "Grommet",
+      "url": "https://v2.grommet.io/textinput",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/DbY4eiJyJK5cz9d1079R-fkofB7nUC4IQn6n7txljKg_jFhMU.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Headless UI",
+      "url": "https://headlessui.com/react/input",
+      "tech": [
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/PLB8GfI9vy6e5udwggtzJSHJOIsarXYOC2vtNHkcip8_Zp9nx7.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Helios",
+      "url": "https://helios.hashicorp.design/components/form/text-input",
+      "tech": [
+        "Ember",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/qUi2BRQ_RwzylWyILWbH53Z3AKkELva40pdyPyDSJ2I_ZfozzV.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/input",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/JQJXX3K2Q_rBMDgkHbHDhBonm7BqZzEuN466rU-hC1U_Z1zb5wV.webp"
+    },
+    {
+      "name": "TextInput",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#TextInput",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/8oYVB21mbNa1BtoZC7-vovG-BByML_9h3bw0zrrx7kI_Z1krFeM.webp"
+    },
+    {
+      "name": "TextInput",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/textinput",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/awTQw_9Ym5FjlXXBI2i0oP0IdKVIQlifluvzUf8zt_0_ZxvG9z.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/input/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/Mqvbf37KZeJtg3Y6b52LHS16fBPSM0uoaG_fsk6hJMc_10pQuL.webp"
+    },
+    {
+      "name": "Text field",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/text-fields/overview",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/LfolM0gWWOSyqy3r2PCqyl9dAC3dKiASmmC7clYhG9s_ZWKSDN.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/input",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/kTr6rjJKQFb9i4GI58WaXXIOS_YdDhTyW2ttkMfo_rw_Z5QiH3.webp"
+    },
+    {
+      "name": "Input: Text",
+      "design_system": "Mozilla Protocol",
+      "url": "https://protocol.mozilla.org/components/detail/input--text.html",
+      "tech": [
+        "Handlebars",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/y1L7VI6rtPFvttGcqsZEtucoLeR7GB1-4518OSxAM5o_6vM17.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/42af7d-input-",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/vYgqtxlm9g2cJrwxPDtpUt1_DPYcZnHdzq27QVvr9eI_Z1KBGzi.webp"
+    },
+    {
+      "name": "Text Field",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/text-field/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/qqnUjkED_cmdb7EUzE-Rf_Gl95PyR8i6kRcGVmVpx3o_K1wwU.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "NHS Digital service manual",
+      "url": "https://service-manual.nhs.uk/design-system/components/text-input",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/_bd3wf_Zx-1WKmAJsqQY8ygkPYhShdlh4EkszqWiDD4_Z2av3Qj.webp"
+    },
+    {
+      "name": "Text box",
+      "design_system": "No Style Design System",
+      "url": "https://nostyle.onrender.com/components/text-box",
+      "tech": [
+        "Sass",
+        "jQuery"
+      ],
+      "features": [
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/uVmvSb_RTnSrKEAZ9nphdzyAzsRW32Oz-h6Fejbnz2Q_tts3n.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/input/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/9tsPKmYxXehwBnWV14hxdqeg-AIvOM5IXuxZX0uY8B8_ZSTbx5.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Nucleus Design System",
+      "url": "https://britishgas.design/docs/components/ns-inputter#text-input",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/Z-hg3XlBZGUx4tlDBT1cO-bX8VQKXWK-3L5cV6NtTfQ_GQnkJ.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "ONS Design System",
+      "url": "https://ons-design-system.netlify.app/components/input/",
+      "tech": [
+        "HTML",
+        "Nunjucks",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/tnt-lAwaYyFnfUMYFjpuT2nbipFuDVlTaDYjB8arn88_1hUen7.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Ontario Design System",
+      "url": "https://designsystem.ontario.ca/components/detail/text-inputs.html",
+      "tech": [
+        "HTML",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/T_TcUvtpRrHRaP7uexUJicKXNlQ3QLMO1AmzJMnPhXQ_Z2qC9qE.webp"
+    },
+    {
+      "name": "Input field",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/inputfield/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/3UzKx-wlxu84JkKlmLdfua_XqEGdDDzvlMO02aRrVdY_2w81Ci.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/text-input",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/dtKMzSl7LbqQ_RBdh5EWcUC5VGQl0R-xcyyIuzstWGw_Z22GiTD.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/forms/text-input",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/ZfVJUz6dHHEvgFexM-lcNtvUd6MLNfmxolJqIcGzbSk_Z48CLa.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Pharos",
+      "url": "https://pharos.jstor.org/components/text-input",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/YCuIycF4Hj57DQ9_Xsm35CYO9-cHn0dALeHimEFSNfk_Z1Ekbnr.webp"
+    },
+    {
+      "name": "Text field",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/forms/text-field",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/hQl83q3ay-qcaOksNVi2Bt7b3HzqMZeKScGjj0dphu4_Z2rtKk0.webp"
+    },
+    {
+      "name": "Text Field Wrapper",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/text-field-wrapper/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/heCYf8QEFxFtAlQ5r9vArRkMstU5RRUMmAMNlQfNH2Q_Z1uCikI.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/text-input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/00zQNMNME67Lltm0fECHHVRfGtIPj25Umhi47MqXfek_Z1QFacu.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Purple3",
+      "url": "https://design.herokai.com/purple3/docs/#inputs",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/wsuDQGuJQoMWTkb8fumYI5aCB7on-3ZJbg813vH7b7c_Z1QoTvs.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/input",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/PI2nj0bvSXiwnIxUan5UNsFofPzRKnz1WNT6p779fmI_Z2dA81s.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Forms/Input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/pJB1eK8OmDTt_WWIa-Zm_oOp5KZUid8xpfg7ypURPb0_Z1GkQrV.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/text-input/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/xe6GUwIbXHU5WywABvgaw9nl4VUOfNXceWqSyRb8G_A_1wTz42.webp"
+    },
+    {
+      "name": "Input field",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/forms/input/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/IXesKsmOl9X5sHEbigH167oKAxzrHt-hRM__JDZya00_fVDkX.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Seeds",
+      "url": "https://sproutsocial.com/seeds/components/input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/UXZCt6wJzOSyL-yycFllgCrj2_ucBOCmfhf7CeZeYVs_27hV11.webp"
+    },
+    {
+      "name": "Text Field",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/textfield",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/pxwIAPDamN8mm-Q-i-WGAibhvSLP5S-v-EU_lNX5TpY_1fdxJ4.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/input",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/LI7NhrAFhuQcXl9ioChZ2eMKCUwqomkxd9RAFxCQDe0_MMkal.webp"
+    },
+    {
+      "name": "Text field",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/text-field/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/3jGmuuzXMXyOceqBdhszJ4rIKXEUibpyoA7raIqNPMU_2wMSVR.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Stacks",
+      "url": "https://stackoverflow.design/product/components/inputs",
+      "tech": [
+        "Stimulus"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/ZAFzltlNnQ-seJst7P09PqZYiDQ0ZQdx9LjAH_yDieI_2h6pH8.webp"
+    },
+    {
+      "name": "Input field",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/input-field",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/ylE5il38lB18hpxB2Czo-bxSBr5WrTbdoCvdzjZ-1xg_1QfC9w.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "United States Web Design System",
+      "url": "https://designsystem.digital.gov/components/form-controls/#text-input",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": null
+    },
+    {
+      "name": "Input",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/forms.html#inputs",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/wcTO40APuKIOi8-B9KlS8wC_ICz0fq0rutqSjLGsAHw_1eFwFW.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/input/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/RCKo6coCyEKCfujIsSji1F2e6JDPxINzR0_8YJKol3Y_23zFPE.webp"
+    },
+    {
+      "name": "Textfield",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/inputs/textfield",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/oTQKe63j8pd8cxTJYttJag0SbxXTuDCDt5tz-bQi0HA_1tFcFg.webp"
+    },
+    {
+      "name": "Input",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/input/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/oXzLLvTVEdErsoD9YSIzrGs3ykLpkqmtetz_NdCMy3M_Z2bzDmg.webp"
+    },
+    {
+      "name": "Text Input",
+      "design_system": "West Midlands Network Design System",
+      "url": "https://designsystem.tfwm.org.uk/components/text-input/",
+      "tech": [
+        "HTML",
+        "Nunjucks",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/bMIPT1_L_qstfMUNZD3mASNQMxPMsRsQ0cJ-rY9Tw_w_1TOe8G.webp"
+    },
+    {
+      "name": "Text input",
+      "design_system": "Wise Design",
+      "url": "https://wise.design/components/text-input",
+      "tech": [
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/lZj3U1RtLo5a5mCSqkT2HgYdj7S8fx_OEj3xyyrjUHw_Z16yShI.webp"
+    },
+    {
+      "name": "Text Input",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/inputs/text-input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/Yhd6YIOZdSKvy9zOBQfGnhvgVonr4jk-JoNZ6ezMyLg_ZGBGmp.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

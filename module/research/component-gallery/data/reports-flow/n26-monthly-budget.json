@@ -1,0 +1,185 @@
+{
+  "slug": "n26-monthly-budget",
+  "updated": "2026-11-25",
+  "purpose": "Đặt một ngân sách chi tiêu tháng từ màn Insights.",
+  "summary": "Thẻ \"Monthly budget\" + nút \"Create new budget\" mở sheet nhập 1 số tổng, có dòng gợi ý trung bình 3 tháng và danh sách danh mục loại trừ. Là ngân sách tổng, không theo từng danh mục như BR-17; gợi ý khác công thức BR-20.",
+  "steps": [
+    {
+      "step": "Insights khi chưa có ngân sách",
+      "screen": 1,
+      "note": "Thẻ \"Monthly budget\": câu lợi ích + nút \"Create new budget\", nằm trên biểu đồ chi và danh sách Categories."
+    },
+    {
+      "step": "Đặt ngân sách",
+      "screen": 2,
+      "note": "Sheet \"Monthly budget\": Total → ô Amount (€20), dòng \"Average spending of last 3 months: €5.63\", \"Don't include\" với checkbox danh mục, nút \"Set budget\"."
+    }
+  ],
+  "states": [
+    {
+      "state": "Chưa có ngân sách (empty)",
+      "value": "1"
+    },
+    {
+      "state": "Sheet đặt, đã nhập số",
+      "value": "2"
+    },
+    {
+      "state": "Gợi ý hạn mức",
+      "value": "2"
+    },
+    {
+      "state": "Lưu disabled khi trống",
+      "value": "?"
+    },
+    {
+      "state": "Lỗi số không hợp lệ",
+      "value": "?"
+    },
+    {
+      "state": "Tiến độ sau khi đặt (SCR-07)",
+      "value": "?"
+    },
+    {
+      "state": "Sắp vượt / đã vượt (BR-18)",
+      "value": "?"
+    },
+    {
+      "state": "Sửa / xoá ngân sách",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Điểm vào",
+      "value": "Thẻ CTA trong Insights khi chưa có ngân sách",
+      "ev": [
+        "n26-monthly-budget:1",
+        "component:empty-state"
+      ]
+    },
+    {
+      "name": "Form",
+      "value": "Bottom sheet, 1 ô số + nút chính cố định dưới",
+      "ev": [
+        "n26-monthly-budget:2"
+      ]
+    },
+    {
+      "name": "Gợi ý",
+      "value": "Dòng chữ phụ có icon info dưới ô Amount: trung bình 3 tháng",
+      "ev": [
+        "n26-monthly-budget:2"
+      ]
+    },
+    {
+      "name": "Phạm vi",
+      "value": "Một hạn mức tổng; chọn danh mục để loại trừ bằng checkbox",
+      "ev": [
+        "n26-monthly-budget:2",
+        "component:list"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Trạng thái chưa có ngân sách là thẻ có câu lợi ích + 1 nút, đặt ngay chỗ xem chi tiêu. Giống ý MSG-13 (câu lợi ích + [Đặt ngân sách]).",
+      "ev": [
+        "n26-monthly-budget:1",
+        "component:empty-state"
+      ]
+    },
+    {
+      "text": "Gợi ý con số dựa trên chi tiêu thật đặt ngay dưới ô nhập, giúp người dùng chọn mức hợp lý (ý của BR-20 / SCR-08 #3).",
+      "ev": [
+        "n26-monthly-budget:2"
+      ]
+    },
+    {
+      "text": "Ô Amount có nhãn cố định trong khung và ký hiệu tiền tệ trong giá trị.",
+      "ev": [
+        "n26-monthly-budget:2",
+        "component:text-input"
+      ]
+    },
+    {
+      "text": "Form gọn: một ô, một nút chính rộng ngang màn.",
+      "ev": [
+        "n26-monthly-budget:2",
+        "component:button"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Chỉ có một ngân sách tổng; danh mục chỉ để loại trừ. BR-17 / SCR-08 #1 cần hạn mức riêng cho từng danh mục chi, chọn 1 danh mục chưa có ngân sách.",
+      "ev": [
+        "n26-monthly-budget:2"
+      ]
+    },
+    {
+      "text": "Gợi ý là trung bình 3 tháng và chỉ là chữ, không thấy chạm để điền. BR-20 = chi tháng trước làm tròn lên 50.000 ₫; SCR-08 #3 là chip chạm điền mức gợi ý.",
+      "ev": [
+        "n26-monthly-budget:2",
+        "component:badge"
+      ]
+    },
+    {
+      "text": "Không thấy câu \"Áp dụng hằng tháng cho tới khi bạn thay đổi\" (SCR-08 #4): người dùng không biết ngân sách có lặp lại không.",
+      "ev": [
+        "n26-monthly-budget:2"
+      ]
+    },
+    {
+      "text": "Đặt mức €20 cao hơn gợi ý €5.63 không có phản hồi gì; chưa thấy validate.",
+      "ev": [
+        "n26-monthly-budget:2"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Khu vực",
+      "value": "Insights"
+    },
+    {
+      "concept": "Ngân sách",
+      "value": "Monthly budget"
+    },
+    {
+      "concept": "Tạo",
+      "value": "Create new budget"
+    },
+    {
+      "concept": "Ô số",
+      "value": "Amount"
+    },
+    {
+      "concept": "Lưu",
+      "value": "Set budget"
+    },
+    {
+      "concept": "Loại trừ",
+      "value": "Don't include"
+    }
+  ],
+  "naming_note": "",
+  "a11y": [
+    {
+      "text": "Dòng gợi ý có icon info + chữ, không chỉ màu.",
+      "ev": [
+        "n26-monthly-budget:2"
+      ]
+    },
+    {
+      "text": "Checkbox loại trừ có tick rõ, nhãn danh mục kèm icon.",
+      "ev": [
+        "n26-monthly-budget:2",
+        "component:list"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Flow chỉ 2 màn: không chụp màn tiến độ sau khi đặt, trạng thái sắp vượt / đã vượt (BR-18, MSG-15/16), sửa / xoá ngân sách (MSG-14), nút Set budget khi ô trống, lỗi nhập, bàn phím số, chọn tháng."
+}

@@ -1,0 +1,206 @@
+{
+  "slug": "rocket-money-export-csv",
+  "updated": "2026-11-25",
+  "purpose": "Xuất giao dịch theo bộ lọc hiện tại; file CSV được gửi qua email.",
+  "summary": "Icon CSV trên header Transactions mở bottom sheet: dòng Filters \"N Applied\" và nút Export; xong hiện \"Export sent!\" và gửi link qua email. Khác hẳn PRD 4 (không tài khoản, không máy chủ, chọn nơi lưu bằng share sheet). Khi bộ lọc ra \"No transactions found\" nút Export vẫn bật: trái BR-35 / MSG-21. Không có số giao dịch xem trước.",
+  "steps": [
+    {
+      "step": "Danh sách giao dịch",
+      "screen": 1,
+      "note": "Icon CSV trên header Transactions."
+    },
+    {
+      "step": "Sheet xuất",
+      "screen": 2,
+      "note": "Gửi CSV tới email; Filters 0 Applied; nút Export."
+    },
+    {
+      "step": "Sheet xuất, có lọc",
+      "screen": 3,
+      "note": "Filters 7 Applied; nền \"No transactions found\"; Export vẫn bật."
+    },
+    {
+      "step": "Xác nhận",
+      "screen": 4,
+      "note": "\"Export sent!\", email sẽ có link; nút Got it, thanks."
+    }
+  ],
+  "states": [
+    {
+      "state": "CHON_DU_LIEU (theo bộ lọc)",
+      "value": "2, 3"
+    },
+    {
+      "state": "Xem trước \"Sẽ xuất {n} giao dịch\"",
+      "value": "—"
+    },
+    {
+      "state": "KHONG_CO_GIAO_DICH (MSG-21, nút disabled)",
+      "value": "—"
+    },
+    {
+      "state": "Thành công (tương đương MSG-25)",
+      "value": "4"
+    },
+    {
+      "state": "DANG_CHIA_SE (share sheet)",
+      "value": "—"
+    },
+    {
+      "state": "DANG_TAO_FILE",
+      "value": "?"
+    },
+    {
+      "state": "LOI (MSG-23/24)",
+      "value": "?"
+    },
+    {
+      "state": "Cảnh báo lần đầu MSG-26",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Lối vào",
+      "value": "Icon \"CSV\" trên header màn Transactions",
+      "ev": [
+        "rocket-money-export-csv:1"
+      ]
+    },
+    {
+      "name": "Chọn dữ liệu",
+      "value": "Dùng lại bộ lọc của danh sách; dòng \"Filters  N Applied ›\" trong sheet",
+      "ev": [
+        "rocket-money-export-csv:2",
+        "rocket-money-export-csv:3",
+        "component:list"
+      ]
+    },
+    {
+      "name": "Vỏ",
+      "value": "Bottom sheet có tay kéo, nền tối phía sau",
+      "ev": [
+        "rocket-money-export-csv:2",
+        "component:modal"
+      ]
+    },
+    {
+      "name": "Hành động chính",
+      "value": "Nút đen full-width Export",
+      "ev": [
+        "rocket-money-export-csv:2",
+        "rocket-money-export-csv:3",
+        "component:button"
+      ]
+    },
+    {
+      "name": "Phản hồi",
+      "value": "Sheet thành công: icon tích xanh, \"Export sent!\", nút Got it, thanks",
+      "ev": [
+        "rocket-money-export-csv:4"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Lối vào là icon CSV ngay trên danh sách giao dịch: gần cách mở SCR-11 từ màn đang xem dữ liệu (BR-29).",
+      "ev": [
+        "rocket-money-export-csv:1"
+      ]
+    },
+    {
+      "text": "Sheet nói rõ sẽ nhận gì và theo bộ lọc nào (\"based on the filters selected\", \"N Applied\"): khớp \"biết trước sẽ nhận gì\" (PRD 4).",
+      "ev": [
+        "rocket-money-export-csv:2",
+        "rocket-money-export-csv:3"
+      ]
+    },
+    {
+      "text": "Màn kết quả có câu xác nhận rõ ràng và một nút đóng: tương tự MSG-25 nhưng nên là toast nhẹ hơn theo SRS.",
+      "ev": [
+        "rocket-money-export-csv:4",
+        "component:toast"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Gửi file qua email, cần tài khoản và máy chủ, \"may take a few minutes\": trái PRD 4 (không tài khoản, không máy chủ, chọn nơi lưu) và US1.2 (Xuất → share sheet).",
+      "ev": [
+        "rocket-money-export-csv:2",
+        "rocket-money-export-csv:4"
+      ]
+    },
+    {
+      "text": "Bộ lọc ra \"No transactions found\" mà nút Export vẫn bật như thường; BR-35 / US1.1 cần nút disabled kèm lý do MSG-21.",
+      "ev": [
+        "rocket-money-export-csv:3",
+        "component:button",
+        "component:empty-state"
+      ]
+    },
+    {
+      "text": "Không có số giao dịch hay khoảng ngày trong sheet, chỉ \"N Applied\": người dùng không biết sẽ xuất bao nhiêu (SCR-11 \"Sẽ xuất {n} giao dịch, từ … đến …\").",
+      "ev": [
+        "rocket-money-export-csv:2",
+        "rocket-money-export-csv:3"
+      ]
+    },
+    {
+      "text": "Khoảng và loại bị giấu sau dòng Filters; không có chip lối tắt (BR-29) hay segmented loại (BR-30) ngay trên màn xuất.",
+      "ev": [
+        "rocket-money-export-csv:2",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "text": "Thành công là sheet chặn cần bấm \"Got it, thanks\"; SRS dùng toast MSG-25. Gợi ý giữ toast để không thêm chạm (không phải từ nguồn).",
+      "ev": [
+        "rocket-money-export-csv:4",
+        "component:toast"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Xuất giao dịch",
+      "value": "Export Transactions / Export"
+    },
+    {
+      "concept": "Bộ lọc",
+      "value": "Filters · N Applied"
+    },
+    {
+      "concept": "Đã xuất",
+      "value": "Export sent!"
+    },
+    {
+      "concept": "Không có giao dịch",
+      "value": "No transactions found"
+    }
+  ],
+  "naming_note": "\"Export sent!\" nghĩa là đã gửi yêu cầu, file chưa có trong tay; với share sheet thì nên là \"Đã xuất {n} giao dịch\" (MSG-25).",
+  "a11y": [
+    {
+      "text": "Sheet thành công có icon và chữ \"Export sent!\", không chỉ dựa vào màu.",
+      "ev": [
+        "rocket-money-export-csv:4"
+      ]
+    },
+    {
+      "text": "Nút Export không đổi trạng thái khi không có dữ liệu, nên trình đọc màn hình cũng không có lý do để đọc (SRS: nút disabled có lý do đọc được).",
+      "ev": [
+        "rocket-money-export-csv:3"
+      ]
+    },
+    {
+      "text": "Địa chỉ email tô đỏ trong sheet thành công: màu đỏ thường gợi lỗi, dễ hiểu nhầm.",
+      "ev": [
+        "rocket-money-export-csv:4"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp màn Filters (chọn khoảng, loại), trạng thái đang gửi, lỗi, nội dung email/file CSV (BR-31..34), cảnh báo MSG-26, toggle kèm danh mục/ngân sách (BR-37). Không rõ bấm Export ở màn 3 thì chuyện gì xảy ra."
+}

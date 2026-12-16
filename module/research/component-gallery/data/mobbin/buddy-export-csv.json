@@ -1,0 +1,27 @@
+{
+  "slug": "buddy-export-csv",
+  "app": "Buddy",
+  "flow": "Export data",
+  "platform": "ios",
+  "query": "export transactions to CSV file",
+  "url": "https://mobbin.com/flows/9d3a2325-8146-4114-b13a-fb85ab099029",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Tab Tools: lưới thẻ Export data (\"Export your transactions to .csv a file\"), Passcode, Recurring, Reset data, Contact, FAQ; tab bar Overview/Budget/Tools.",
+      "image": "assets/mobbin/buddy-export-csv-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Màn Export data: icon file CSV, mô tả \"use them in Excel, Numbers, Google Spreadsheets etc.\"; nhóm From 01 Dec 2023, To 31 Dec 2023, Budget \"Joshua's Monthly Budget\"; dòng \"FOUND 13 TRANSACTIONS\"; nút đen EXPORT.",
+      "image": "assets/mobbin/buddy-export-csv-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Share sheet iOS mở trên màn Export data: file \"buddy_export\", Text Document · 703 bytes; AirDrop, Mail, Discord, Notes; New Quick Note, Save to Files, Edit Actions…",
+      "image": "assets/mobbin/buddy-export-csv-3.jpg"
+    }
+  ]
+}

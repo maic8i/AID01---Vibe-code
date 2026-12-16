@@ -1,5 +1,7 @@
 {
   "permissions": {
-    "deny": ["Edit(/sources/**)", "Write(/sources/**)"]
+    "deny": [
+      "Edit(/product/tn02/sources/**)"
+    ]
   }
 }

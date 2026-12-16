@@ -1,0 +1,618 @@
+{
+  "slug": "tn02-danh-muc-ngan-sach",
+  "code": "TN02",
+  "name": "Danh mục ngân sách",
+  "status": "done",
+  "updated": "2026-11-25",
+  "docs": [
+    "docs/de02-theo-doi-chi-tieu-main/docs/TN02-danh-muc-ngan-sach/PRD.md",
+    "docs/de02-theo-doi-chi-tieu-main/docs/TN02-danh-muc-ngan-sach/SRS.md"
+  ],
+  "summary": "Danh mục: lấy form của Bless (SAVE chỉ sáng khi có tên, xem trước biểu tượng ngay, nhóm HIDDEN) cộng trường màu của Rocket Money. Ngân sách: lấy Rocket Money (chỉ liệt kê danh mục chưa có ngân sách, điền sẵn mức gợi ý, toast sau lưu, \"$X over\" bằng chữ + màu) và vòng tiến độ theo danh mục của Copilot. Cảnh báo (UC3): chỉ có màn cấu hình của Brex (mặc định 80%) và Vivid. Không app nào có: chọn danh mục nhận khi xoá (MSG-12), nhãn \"Sắp vượt\" 80%, banner cảnh báo sau khi lưu giao dịch (MSG-15/16), kéo thả sắp xếp.",
+  "goals": [
+    {
+      "text": "≥ 40% người dùng hoạt động đặt ít nhất 1 ngân sách.",
+      "src": "PRD 1.3"
+    },
+    {
+      "text": "Người dùng biết mình sắp vượt trước khi vượt.",
+      "src": "PRD 1.3"
+    },
+    {
+      "text": "Giao dịch rơi vào \"Khác\" ≤ 15%.",
+      "src": "PRD 1.3"
+    }
+  ],
+  "scope_in": "Bộ danh mục có sẵn; thêm, sửa, ẩn, xoá, sắp xếp danh mục (tên, biểu tượng, màu); ngân sách tháng theo danh mục chi, lặp hằng tháng; thanh tiến độ, cảnh báo 80% / 100%; gợi ý mức từ tháng trước. (PRD 3.1)",
+  "scope_out": "Danh mục con, ngân sách tổng hoặc theo tuần, chuyển phần dư, thông báo đẩy. (PRD 3.2)",
+  "stories": [
+    {
+      "id": "US1.1",
+      "text": "Thêm, sửa danh mục",
+      "ac": "Tên + biểu tượng + màu + loại; trùng tên báo lỗi; sửa áp dụng cho giao dịch cũ; kéo thả sắp xếp"
+    },
+    {
+      "id": "US1.2",
+      "text": "Ẩn, xoá danh mục",
+      "ac": "Ẩn giữ giao dịch; xoá chưa có giao dịch → xác nhận; có giao dịch → chọn danh mục nhận hoặc ẩn; \"Khác\" không xoá/ẩn"
+    },
+    {
+      "id": "US2.1",
+      "text": "Đặt ngân sách",
+      "ac": "Chỉ danh mục chi chưa có ngân sách; gợi ý \"Tháng trước bạn chi …\" chạm để dùng; lặp hằng tháng"
+    },
+    {
+      "id": "US2.2",
+      "text": "Theo dõi",
+      "ac": "Đã chi, hạn mức, còn lại, thanh tiến độ; nhãn \"Sắp vượt\" / \"Đã vượt\"; \"Vượt {số tiền}\"; \"Còn {n} ngày\""
+    },
+    {
+      "id": "US3.1",
+      "text": "Cảnh báo",
+      "ac": "Chạm 80% / vượt 100% sau khi lưu → báo; mỗi mốc 1 lần/tháng; không chặn lưu"
+    }
+  ],
+  "overview": [
+    "category-management",
+    "budget",
+    "budget-alert"
+  ],
+  "flows": [
+    "bless-new-category",
+    "rocket-money-delete-category",
+    "monarch-budget",
+    "n26-monthly-budget",
+    "rocket-money-add-budget",
+    "copilot-monthly-spending",
+    "brex-budget-alert",
+    "vivid-set-limit"
+  ],
+  "direction": [
+    {
+      "text": "Nút Lưu chỉ bật khi có tên: Bless làm mờ SAVE khi rỗng, sáng khi gõ tên. Đúng SCR-06 #7.",
+      "src": "SRS SCR-06 #7, BR-12",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:3"
+      ]
+    },
+    {
+      "text": "Chọn biểu tượng thì ô xem trước đổi ngay; SRS cần chip xem trước. Bless có biểu tượng nhưng thiếu màu; Rocket Money có cả Category Color lẫn Icon → ghép cả hai.",
+      "src": "SRS SCR-06 #2–#4, BR-13",
+      "ev": [
+        "bless-new-category:4",
+        "rocket-money-delete-category:2"
+      ]
+    },
+    {
+      "text": "Ẩn thay vì xoá: Bless gom danh mục ẩn vào nhóm HIDDEN cuối lưới, khớp nhóm \"Đã ẩn\" SCR-05.",
+      "src": "SRS SCR-05 #3, BR-14",
+      "ev": [
+        "bless-new-category:6"
+      ]
+    },
+    {
+      "text": "Xoá: lấy link \"Delete Category\" ở đáy màn sửa + toast nêu tên của Rocket Money, nhưng popup phải theo MSG-12 (chọn danh mục nhận / Ẩn), nút huỷ rõ nghĩa, nút xoá màu nguy hiểm.",
+      "src": "SRS BR-15, MSG-11, MSG-12",
+      "ev": [
+        "rocket-money-delete-category:2",
+        "rocket-money-delete-category:3",
+        "rocket-money-delete-category:4",
+        "component:modal"
+      ]
+    },
+    {
+      "text": "Đặt ngân sách: Rocket Money chỉ liệt kê danh mục chưa có ngân sách, mỗi dòng có mức trung bình, mở sheet là số đã điền sẵn. SRS muốn gợi ý là chip \"Tháng trước bạn chi …\" chạm để dùng, không tự điền.",
+      "src": "PRD US2.1, SRS BR-20, SCR-08 #3",
+      "ev": [
+        "rocket-money-add-budget:2",
+        "rocket-money-add-budget:3",
+        "n26-monthly-budget:2"
+      ]
+    },
+    {
+      "text": "Theo dõi: số + chữ \"over\" / \"left\" như Rocket Money và Copilot (không chỉ dựa màu), thẻ sắp theo tiến độ. SRS cần thêm nhãn \"Sắp vượt\" ở 80% — không app nào có.",
+      "src": "SRS BR-18, SCR-07, NFR a11y",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "copilot-monthly-spending:1",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "text": "\"Còn {n} ngày\": Rocket Money ghi \"$45/day for 10d\" trên thẻ tổng; dùng ý số ngày còn lại, bỏ phần /ngày.",
+      "src": "PRD US2.2",
+      "ev": [
+        "rocket-money-add-budget:5"
+      ]
+    },
+    {
+      "text": "UC3 cảnh báo: báo trước ở mốc 80% như Brex (\"Notify at 80%\"), nói rõ tại SCR-08 là sẽ có cảnh báo như Vivid. Nội dung MSG-15/16 tự thiết kế — không app nào chụp lúc cảnh báo bật.",
+      "src": "PRD US3.1, SRS UC-06",
+      "ev": [
+        "brex-budget-alert:7",
+        "vivid-set-limit:1",
+        "component:alert"
+      ]
+    }
+  ],
+  "skip": [
+    {
+      "text": "Ngân sách tổng một con số của N26 và \"Left to budget\" tổng của Monarch: ngoài phạm vi (PRD 3.2).",
+      "ev": [
+        "n26-monthly-budget:2",
+        "monarch-budget:2"
+      ]
+    },
+    {
+      "text": "Biểu đồ cột nhiều tháng + đường hạn mức kéo được (Rocket Money, Copilot): SRS không yêu cầu; TN03 báo cáo tháng xử lý.",
+      "ev": [
+        "rocket-money-add-budget:3",
+        "copilot-monthly-spending:2"
+      ]
+    },
+    {
+      "text": "Bills / Savings Target, Tax Deductible, Category Group: không có trong SRS.",
+      "ev": [
+        "rocket-money-add-budget:5",
+        "rocket-money-delete-category:2"
+      ]
+    },
+    {
+      "text": "Slider chỉnh % cảnh báo và nhắc hết hạn của Brex: TN02 mốc cố định 80/100, ngân sách lặp hằng tháng.",
+      "ev": [
+        "brex-budget-alert:4",
+        "brex-budget-alert:5"
+      ]
+    }
+  ],
+  "srs_map_cols": {
+    "category": [
+      "bless-new-category",
+      "rocket-money-delete-category"
+    ],
+    "budget": [
+      "monarch-budget",
+      "n26-monthly-budget",
+      "rocket-money-add-budget",
+      "copilot-monthly-spending"
+    ],
+    "alert": [
+      "brex-budget-alert",
+      "vivid-set-limit"
+    ]
+  },
+  "srs_map": [
+    {
+      "group": "category",
+      "req": "Segmented Chi/Thu",
+      "src": "SCR-05 #1",
+      "cells": [
+        "— (không thấy)",
+        "trường Category Group, màn 2"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Kéo thả sắp xếp",
+      "src": "US1.1",
+      "cells": [
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Nhóm \"Đã ẩn\"",
+      "src": "SCR-05 #3, BR-14",
+      "cells": [
+        "màn 6",
+        "?"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Lưu chỉ bật khi có tên",
+      "src": "SCR-06 #7",
+      "cells": [
+        "màn 2 → 3",
+        "Name* bắt buộc, màn 2"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Trùng tên MSG-09 / đủ 30 MSG-10",
+      "src": "BR-12",
+      "cells": [
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Lưới biểu tượng + xem trước",
+      "src": "SCR-06 #2, #4",
+      "cells": [
+        "màn 2, 4 (mặc định \"?\")",
+        "trường Icon, màn 2"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Bảng màu",
+      "src": "BR-13",
+      "cells": [
+        "— (không thấy)",
+        "Category Color, màn 2"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Mặc định không sửa / \"Khác\" khoá",
+      "src": "BR-16",
+      "cells": [
+        "?",
+        "banner, màn 1 (khoá mọi danh mục mặc định)"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Xoá chưa có giao dịch: xác nhận",
+      "src": "MSG-11",
+      "cells": [
+        "?",
+        "popup, màn 3"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Xoá có giao dịch: chọn danh mục nhận / Ẩn",
+      "src": "BR-15, MSG-12",
+      "cells": [
+        "?",
+        "— tự trả về danh mục gốc, màn 3"
+      ]
+    },
+    {
+      "group": "category",
+      "req": "Sau xoá: toast + màn trống",
+      "src": "MSG-13 (tương tự)",
+      "cells": [
+        "?",
+        "màn 4"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Hạn mức theo từng danh mục chi",
+      "src": "BR-17",
+      "cells": [
+        "ô nhập trên dòng, màn 3",
+        "— chỉ ngân sách tổng, màn 2",
+        "màn 2–4",
+        "vòng theo danh mục, màn 1"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Chỉ chọn danh mục chưa có ngân sách",
+      "src": "US2.1, UC-05 A3",
+      "cells": [
+        "\"Show 19 unbudgeted\", màn 3",
+        "—",
+        "màn 2",
+        "?"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Gợi ý mức từ quá khứ",
+      "src": "BR-20, SCR-08 #3",
+      "cells": [
+        "?",
+        "TB 3 tháng, dòng chữ, màn 2",
+        "TB điền sẵn, màn 2–3",
+        "?"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Ghi chú lặp hằng tháng",
+      "src": "SCR-08 #4",
+      "cells": [
+        "?",
+        "?",
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Đã chi / còn lại + thanh tiến độ",
+      "src": "US2.2, BR-18",
+      "cells": [
+        "màn 2",
+        "?",
+        "màn 5, 6",
+        "màn 1"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "\"Vượt {số tiền}\" bằng chữ + màu",
+      "src": "BR-18, NFR",
+      "cells": [
+        "?",
+        "?",
+        "\"$104 over\", màn 6",
+        "\"$71.74 over\", màn 1"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Nhãn \"Sắp vượt\" ở 80%",
+      "src": "BR-18",
+      "cells": [
+        "?",
+        "?",
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "\"Còn {n} ngày\"",
+      "src": "US2.2",
+      "cells": [
+        "?",
+        "?",
+        "\"for 10d\", màn 5",
+        "?"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Màn trống MSG-13",
+      "src": "SCR-07",
+      "cells": [
+        "checklist \"Create a budget\", màn 1",
+        "thẻ + nút tạo, màn 1",
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Toast / phản hồi sau khi lưu",
+      "src": "SCR-08",
+      "cells": [
+        "?",
+        "?",
+        "màn 5",
+        "?"
+      ]
+    },
+    {
+      "group": "budget",
+      "req": "Banner cảnh báo sau lưu giao dịch",
+      "src": "MSG-15, MSG-16, BR-19",
+      "cells": [
+        "?",
+        "?",
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "alert",
+      "req": "Cảnh báo ở 80% (MSG-15)",
+      "src": "US3.1 AC01, BR-18",
+      "cells": [
+        "cấu hình \"Notify at 80%\", màn 3, 7",
+        "— chỉ \"if exceeded\", màn 1"
+      ]
+    },
+    {
+      "group": "alert",
+      "req": "Cảnh báo vượt 100% (MSG-16)",
+      "src": "US3.1 AC02",
+      "cells": [
+        "— không có mốc 100%",
+        "hứa thông báo, màn 1"
+      ]
+    },
+    {
+      "group": "alert",
+      "req": "Nội dung cảnh báo thực tế",
+      "src": "MSG-15, MSG-16",
+      "cells": [
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "alert",
+      "req": "1 lần/mốc/tháng",
+      "src": "BR-19",
+      "cells": [
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "alert",
+      "req": "Không chặn lưu",
+      "src": "US3.1 AC04",
+      "cells": [
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "alert",
+      "req": "Nhãn chữ khi vượt",
+      "src": "NFR",
+      "cells": [
+        "?",
+        "— chỉ thanh đỏ, màn 7"
+      ]
+    }
+  ],
+  "srs_map_legend": "— = thấy màn nhưng không có · ? = flow không chụp tới. Bảng 1: danh mục (UC-04). Bảng 2: ngân sách (UC-05). Bảng 3: cảnh báo (UC-06).",
+  "components": [
+    {
+      "name": "SegmentedControl",
+      "use": "SCR-05 #1 Chi/Thu",
+      "states": "selected, unselected; 2 mục; đổi danh sách ngay",
+      "ev": [
+        "component:segmented-control"
+      ]
+    },
+    {
+      "name": "CategoryList",
+      "use": "SCR-05 #2, #3",
+      "states": "row default, pressed; drag handle + thao tác thay thế \"Di chuyển lên/xuống\"; nhóm \"Đã ẩn\"; \"Khác\" có khoá",
+      "ev": [
+        "bless-new-category:6",
+        "rocket-money-delete-category:1",
+        "component:list"
+      ]
+    },
+    {
+      "name": "TextInput",
+      "use": "SCR-06 #1 tên",
+      "states": "empty, filled, error (MSG-09); đếm 30 ký tự",
+      "ev": [
+        "bless-new-category:3",
+        "component:text-input"
+      ]
+    },
+    {
+      "name": "IconGrid",
+      "use": "SCR-06 #2",
+      "states": "selected, unselected; nhóm theo chủ đề; mặc định ô đầu",
+      "ev": [
+        "bless-new-category:2",
+        "bless-new-category:5"
+      ]
+    },
+    {
+      "name": "ColorPicker (swatch)",
+      "use": "SCR-06 #3, 12 màu",
+      "states": "selected (có dấu, không chỉ màu), unselected",
+      "ev": [
+        "rocket-money-delete-category:2",
+        "component:color-picker"
+      ]
+    },
+    {
+      "name": "Chip (xem trước / gợi ý)",
+      "use": "SCR-06 #4, SCR-08 #3",
+      "states": "preview tĩnh; gợi ý pressable \"Tháng trước bạn chi …\"",
+      "ev": [
+        "bless-new-category:4",
+        "n26-monthly-budget:2",
+        "vivid-set-limit:3",
+        "component:badge"
+      ]
+    },
+    {
+      "name": "Toggle",
+      "use": "SCR-06 #5 Ẩn",
+      "states": "on, off, disabled (\"Khác\")",
+      "ev": [
+        "component:toggle"
+      ]
+    },
+    {
+      "name": "Button",
+      "use": "Lưu, Thêm, Xoá (destructive dạng link)",
+      "states": "primary, disabled (MSG-10, tên rỗng), destructive",
+      "ev": [
+        "bless-new-category:2",
+        "rocket-money-delete-category:2",
+        "component:button"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "use": "MSG-11, MSG-12 (3 nút), MSG-14",
+      "states": "title, body có số giao dịch; destructive; huỷ rõ nghĩa",
+      "ev": [
+        "rocket-money-delete-category:3",
+        "component:modal"
+      ]
+    },
+    {
+      "name": "AmountInput",
+      "use": "SCR-08 #2 hạn mức",
+      "states": "empty, prefilled, error (≤ 0); ngăn nghìn; chip gợi ý \"Tháng trước bạn chi …\" chạm để điền",
+      "ev": [
+        "rocket-money-add-budget:3",
+        "rocket-money-add-budget:4",
+        "vivid-set-limit:3"
+      ]
+    },
+    {
+      "name": "BudgetCard + ProgressBar",
+      "use": "SCR-07 thẻ tiến độ",
+      "states": "BINH_THUONG, SAP_VUOT, DA_VUOT; nhãn chữ; đọc \"{x} phần trăm\"",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "copilot-monthly-spending:1",
+        "monarch-budget:2",
+        "vivid-set-limit:7",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "name": "Dòng ghi chú cảnh báo (SCR-08)",
+      "use": "Báo trước sẽ có cảnh báo 80% / 100% ngay lúc đặt hạn mức",
+      "states": "tĩnh, chữ phụ",
+      "ev": [
+        "brex-budget-alert:7",
+        "vivid-set-limit:1"
+      ]
+    },
+    {
+      "name": "Banner (Alert)",
+      "use": "MSG-15, MSG-16",
+      "states": "warning (80%), danger (vượt); nêu danh mục + số tiền bằng chữ; tự ẩn 5 giây; 1 nút \"Xem ngân sách\"; không chặn lưu",
+      "ev": [
+        "brex-budget-alert:7",
+        "vivid-set-limit:1",
+        "component:alert"
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "use": "MSG-13",
+      "states": "câu lợi ích + 1 CTA",
+      "ev": [
+        "n26-monthly-budget:1",
+        "rocket-money-delete-category:4",
+        "component:empty-state"
+      ]
+    },
+    {
+      "name": "MonthSwitcher",
+      "use": "SCR-07 chọn tháng + \"Còn {n} ngày\"",
+      "states": "tháng hiện tại, tháng qua (chỉ đọc), trước start_month",
+      "ev": [
+        "rocket-money-add-budget:5"
+      ]
+    },
+    {
+      "name": "Toast",
+      "use": "Sau lưu ngân sách / xoá danh mục",
+      "states": "success",
+      "ev": [
+        "rocket-money-add-budget:5",
+        "rocket-money-delete-category:4",
+        "component:toast"
+      ]
+    }
+  ],
+  "components_note": "Thứ tự build gợi ý (không phải từ nguồn): dùng lại SegmentedControl, TextInput, Button, Toast, Dialog, EmptyState của TN01 → IconGrid, ColorPicker, Toggle, CategoryList → AmountInput, ProgressBar, BudgetCard, Banner, MonthSwitcher.",
+  "not_covered": "Không thấy ở app nào: chọn danh mục nhận khi xoá (MSG-12), lỗi trùng tên (MSG-09), giới hạn 30 (MSG-10), kéo thả sắp xếp, nhãn \"Sắp vượt\" 80%, banner cảnh báo sau khi lưu giao dịch (MSG-15/16), ghi chú lặp hằng tháng, xoá ngân sách (MSG-14), tháng đã qua chỉ đọc. Không có flow sửa ngân sách."
+}

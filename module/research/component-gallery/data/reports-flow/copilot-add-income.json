@@ -1,0 +1,56 @@
+{
+  "slug": "copilot-add-income",
+  "updated": "2026-11-25",
+  "purpose": "Ghi tay một khoản thu (Income) vào sổ giao dịch.",
+  "summary": "Sheet nổi từ nút +: tab Regular / Income / Transfer ở đầu, ngày, tên, số tiền lớn ở giữa, keypad số riêng. Khoản thu tô xanh cả lúc nhập lẫn trong sổ. Nhưng mở sheet là gõ tên trước, và có 2 bộ chọn loại trùng nhau.",
+  "steps": [
+    { "step": "Sổ giao dịch", "screen": 1, "note": "Nhóm theo ngày (YESTERDAY, MON, AUGUST 17), mỗi dòng có chip danh mục; nút + nổi góc dưới phải." },
+    { "step": "Mở sheet, chọn Income", "screen": 2, "note": "Tab Regular / Income / Transfer; ngày \"Wednesday, Aug 19, 2026\"; placeholder \"Transaction name\" + $0.00; bàn phím chữ mở sẵn cho tên." },
+    { "step": "Nhập số tiền", "screen": 3, "note": "Tên \"Cash\"; \"$10\" màu xanh; keypad số 0–9, \".\", xoá lùi; toggle Expense / Income ngay trên keypad." },
+    { "step": "Sau khi lưu", "screen": 4, "note": "Về sổ, \"Cash $10.00\" màu xanh ở nhóm TODAY. Không thấy toast." }
+  ],
+  "states": [
+    { "state": "Form trống", "value": "2" },
+    { "state": "Đang nhập số tiền", "value": "3" },
+    { "state": "Chi / Thu", "value": "2, 3" },
+    { "state": "Khoản thu trong sổ", "value": "4" },
+    { "state": "Toast đã lưu", "value": "—" },
+    { "state": "Nút lưu disabled khi thiếu", "value": "—" },
+    { "state": "Lỗi validation", "value": "?" },
+    { "state": "Chọn danh mục / ngày", "value": "?" }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    { "name": "Loại giao dịch", "value": "Tab 3 lựa chọn (Regular / Income / Transfer) ở đầu sheet, thêm toggle Expense / Income trên keypad", "ev": ["copilot-add-income:2", "copilot-add-income:3"] },
+    { "name": "Số tiền", "value": "Số lớn giữa sheet, đổi màu xanh khi là thu; keypad số riêng", "ev": ["copilot-add-income:3"] },
+    { "name": "Ngày", "value": "Dòng chữ nhỏ trên tên, mặc định hôm nay", "ev": ["copilot-add-income:2"] },
+    { "name": "Nút lưu", "value": "SAVE chữ hoa, nút rộng nằm trên keypad", "ev": ["copilot-add-income:3"] },
+    { "name": "Sổ giao dịch", "value": "Nhóm theo ngày, thu màu xanh, chi màu đen", "ev": ["copilot-add-income:4"] }
+  ],
+  "learn": [
+    { "text": "Số tiền là phần to nhất của sheet, keypad số riêng nằm sát dưới: hợp PRD 4.1 \"số tiền trước tiên\".", "ev": ["copilot-add-income:3"] },
+    { "text": "Chọn Income thì số tiền đổi màu xanh ngay khi nhập: biết đang ghi thu trước khi lưu (SRS SCR-02 #1).", "ev": ["copilot-add-income:3", "component:segmented-control"] },
+    { "text": "Ngày mặc định hôm nay hiện dạng chữ đầy đủ, không chiếm ô riêng (PRD 4.2).", "ev": ["copilot-add-income:2"] },
+    { "text": "Lưu xong về sổ, khoản mới nằm đầu nhóm TODAY: thấy ngay kết quả.", "ev": ["copilot-add-income:4"] }
+  ],
+  "avoid": [
+    { "text": "Mở sheet là con trỏ ở tên + bàn phím chữ: thêm một bước trước khi gõ số tiền. Đặt focus vào số tiền.", "ev": ["copilot-add-income:2"] },
+    { "text": "Hai bộ chọn loại cùng lúc (tab Income ở trên và toggle Expense/Income ở dưới): dễ lệch nhau. Giữ một segmented Chi/Thu.", "ev": ["copilot-add-income:3"] },
+    { "text": "Thu chỉ phân biệt bằng màu xanh trong sổ, không có dấu \"+\": người mù màu khó nhận ra. Thêm \"+\".", "ev": ["copilot-add-income:4"] },
+    { "text": "Không thấy toast xác nhận sau lưu (MSG-02).", "ev": ["copilot-add-income:4", "component:toast"] },
+    { "text": "Keypad có \".\" nhưng không có \"000\"; với VNĐ cần \"000\" (SRS SCR-02 #6).", "ev": ["copilot-add-income:3"] }
+  ],
+  "naming": [
+    { "concept": "Loại", "value": "Regular / Income / Transfer · Expense / Income" },
+    { "concept": "Tên giao dịch", "value": "Transaction name" },
+    { "concept": "Nút lưu", "value": "SAVE" },
+    { "concept": "Nhóm ngày", "value": "TODAY / YESTERDAY / MON, AUGUST 17" }
+  ],
+  "naming_note": "App gọi khoản chi là \"Regular\" ở tab nhưng \"Expense\" ở toggle: hai tên cho một khái niệm.",
+  "a11y": [
+    { "text": "Thu/chi trong sổ chỉ khác màu (xanh/đen), không có ký hiệu.", "ev": ["copilot-add-income:4"] },
+    { "text": "Keypad có chữ phụ ABC/DEF trên phím, phím to, dễ bấm.", "ev": ["copilot-add-income:3"] }
+  ],
+  "sources": {},
+  "not_covered": "Flow không chụp: chọn danh mục, đổi ngày, lỗi validation, nút lưu khi trống, sửa/xoá."
+}

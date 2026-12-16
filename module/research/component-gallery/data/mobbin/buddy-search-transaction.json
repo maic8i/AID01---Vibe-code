@@ -1,0 +1,27 @@
+{
+  "slug": "buddy-search-transaction",
+  "app": "Buddy",
+  "flow": "Searching a transaction",
+  "platform": "ios",
+  "query": "expense tracker searching and filtering transactions",
+  "url": "https://mobbin.com/flows/0a1753c0-369a-4d36-84c8-84a156b5bb2f",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Tab List: MonthSwitcher \"December 2023 · 11 transactions\", ô Income/Expenses/Balance, nhóm Today với tổng −$500, FAB +",
+      "image": "assets/mobbin/buddy-search-transaction-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Bấm kính lúp: ô \"Search transactions\" thay MonthSwitcher, bàn phím mở",
+      "image": "assets/mobbin/buddy-search-transaction-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Gõ \"Gift\": \"4 transactions · −$415\", mỗi dòng thêm ngày (DEC 20…), nút xoá chữ trong ô",
+      "image": "assets/mobbin/buddy-search-transaction-3.jpg"
+    }
+  ]
+}

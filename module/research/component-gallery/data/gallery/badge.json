@@ -1,0 +1,1794 @@
+{
+  "slug": "badge",
+  "name": "Badge",
+  "aliases": [
+    "Tag",
+    "Label",
+    "Chip"
+  ],
+  "description": "A small label, generally appearing inside or in close proximity to another larger interface component, representing a status, property, or some other metadata.",
+  "url": "https://component.gallery/components/badge/",
+  "examples": [
+    {
+      "name": "Badge",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/badge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/Pn3IaJ-r41GqxT6yJRk1-_r-Fm4n4W4dJawYz_lKIV4_ZSxdyc.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/tag",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/o-FD1ePIJnnPeWNfoowSJnZFjHR9YeTFnL6jh9dXzzg_Z1M5q4.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/badge/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/hEezbSjKlCkDc_n_gfP6bzOMahje4BnT-7k9cE98jAs_pnJvJ.webp"
+    },
+    {
+      "name": "Lozenge",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/lozenge/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/zAz-XyLiDg04uim93sQwQNSxas7J-QW3YvbOmpmAang_211bOz.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/tag/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/napf5zUTTYW1eNBdzgVQGb6AGmA52EYeF_75HUr3FLY_18aIcg.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Auro",
+      "url": "https://auro.alaskaair.com/components/auro/badge",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/Q24KvRRvwSmQf8aERrsQtuX8yq_9GGcORVVUhbMmCio_Z1wQE1O.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Aurora",
+      "url": "https://design.gccollab.ca/component/badges",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/kwwrBxpuUe-dq2QVu8sqh-RyK3L6em-_x3DWE5reXw0_ZA81jC.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/badge/overview-SAeHUC0G",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/0TsQyXNdV4Hay7SjNFrf_giorz1gZZ8SGZRBKiB5uoU_ZuEXPY.webp"
+    },
+    {
+      "name": "Chip",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/chip/overview-vOGv6skV",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/QksnRZPYh7FZNoBlplHP6o0ehnZ7C-mtCOLzbI8s84s_whScp.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/tag/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/97joU4TpIZ4blVfwVjDN9JPvQS9hHzJLG4ItefaGqhU_Z2edDal.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/badge/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/pFoMaJD5uln2B7TLznGpYOOZnxLHLYUd566V1H7eWzY_TOcP8.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/tag",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/lA6jL_n7Dj9I312b-8soqYX45PTLZRydaKlk-mJ9yd0_Z1aDsrz.webp"
+    },
+    {
+      "name": "Compound tag",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/compound-tag",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/PFvutcs9WUoT-XvGS-AAsiVzZnX8uNAWbGcIU4bxgmM_1cusxI.webp"
+    },
+    {
+      "name": "Chip",
+      "design_system": "Bolt Design System",
+      "url": "https://boltdesignsystem.com/pattern-lab/?p=viewall-components-chip",
+      "tech": [
+        "Sass",
+        "Twig",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/0qfB_jB3glwIKbMBx5rhrkavAsrIO3eQboUY1FI_nQI_ZCrfjp.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Bootstrap",
+      "url": "https://getbootstrap.com/docs/4.3/components/badge/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/1ESnTSKaTKljStHoWDH_hFxUNWOXCuQDg4GUBGZPb20_ZlnYjm.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Bulma",
+      "url": "https://bulma.io/documentation/elements/tag/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/frOTYZXD-XfsLh6yXT4qdZLlxTzWXfcgGvn48I2K60s_Z1sU810.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/tag/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/6NYv0R5qKGzPhpCt6EYzPHXYW3m630oXUl77j-SN2ug_Z2c4wLr.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/Badge",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/AK7Qi_3Ndwo7Qdd6QCP-cjpNp_tHmjzqWsZHPIGyExE_9wnho.webp"
+    },
+    {
+      "name": "ImpactBadge",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/ImpactBadge",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/AmeqoKxI6CFRRVXXxbY8ICMIslUPBQ7ez453woRssi8_ZpNa7I.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/Tag",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/imAFStbdZgoWFh6MKcSCUhSgaRWLFqzssICNzTFLuYk_Z23dPkb.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/badge",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/FKkhcWYZwYyYAmvtU2unAlWbKgk9CVaHjRnvx3URKYU_2td71i.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/tag",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/ioxVCDGqCKtgLSz-Ly3qc2RK47WnvbuyQXwtiVFNSFM_Z1KxRWS.webp"
+    },
+    {
+      "name": "Status",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/status",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/1sRDqtkRHZAYkXSccoQoDgrfZMXkDE072FgOpFHJ7C4_Z26OLRg.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/badge",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/s68EcDxHtjIWb6yiqCLq0eNfMqAGBkjmyoSK582p-7g_241sKX.webp"
+    },
+    {
+      "name": "Label",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/label",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/1Jqi4WxlrvCCeHA3NMrzAo7HNXaXeISVJbkQoQHsXGc_Z1E2F4V.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/messaging-tag--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/I32Ba6PdtqGNuLVMD4B3z5c6vRptO-2aaL01NWNZc0c_1wX6Iv.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/messaging-badge--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/3-tPIEnRJU7v4gUbDx5ro6yAYImVA_9oIzm9F13mCmU_2rQnbq.webp"
+    },
+    {
+      "name": "Status",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/feedback-status--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/YUroJk-L0ABa7QhEDPz9W5-9ZcdhTrD01Twz9r7mblE_Z1tYxck.webp"
+    },
+    {
+      "name": "Label",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/label/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/xb4C2qhwDMrFfLjx6R8NxNpOnCNcPs_NzroSzTIQh70_Z1t2K8U.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/tag/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/JHrX4ATLbZE3AXYEA5V6DLdjXWdhgWLsWe9IWZhaZD0_Z2ebHI0.webp"
+    },
+    {
+      "name": "Pill",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/pill/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/GDBVIjh0PG0VNvg1N9br4IKA_9SPEmMeojnpiV5gkWo_1FYvyz.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/465f7c-badge/b/5496b9",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/-HbQuuv_SwkNZe2NJUOD8YSxQZsY-Vgn_QsMAOT-pDw_ZUxDVJ.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/129f57-tag/b/065880",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/I8fKjneEN9dRw8ag2-njGIPfLGs6E0zbRaox7HNg6Fk_GDQIh.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/badge/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/em6HpUKhcwBdIyAjp8J0aC6MHEebW_U1Y6FVn16t7mQ_ZUm9hK.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/tag/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/s6yvAIIVcc4IgLOe0aoyYYIESR3bv4rVMFEN2nuHU0A_KOe89.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/badge",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/YjszeQRqa-SjUYTgX9j-OlyLzvMY4D_A07JIot4PiD4_ZGaAUS.webp"
+    },
+    {
+      "name": "Signal",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/signal",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/Iam2ZIJLZXeCxZgGk_L9GgOMs-6U4XdfspIHzqPk7-I_Z25buXo.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/display/badge/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/2P1KWXERfcL2gnk-Jji2Mu8zZnIffSWBluUOwumSBcY_Z1QS8Vn.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/9356c3-badge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/sV-MZWsM_gynW9coSXeheUWEBJSvGeZEkqWAN3YUzVI_ZQIplz.webp"
+    },
+    {
+      "name": "Badge & Pill",
+      "design_system": "Evergreen",
+      "url": "https://evergreen.segment.com/components/badges",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/eRjIKhjNhxjDYD2aGR8-1_o9jNDTw-RwIeA7-7aaaTQ_ZMrhad.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/components/badge/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/PHkibTFvh1YlbqLa9B1F1RMmxqM59VSQF_U1VGaq-Oc_bJ4QL.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/badge",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/4M1DWhlCfq5O1cRAV8_Ad1KzICoEHci4yci6yw29X_0_1rEYqK.webp"
+    },
+    {
+      "name": "Entity status badge",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/entity-status-badge",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/sdNAdzBRiUuUT-8MCAkqzne_BstuslRDCK1h4MWtW9Q_1kWSrM.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/badge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/vgQpAHEnfzHO9FVNRAzKarYJ_-8pc-mLYQra34lHwnI_ZXc8Ra.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/badge",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/PCeB3DOZHcaZPEyUuNColOHx1a1k_IrDQw8HQM_4R90_2gsE1W.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/tag",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/dyE4PsOSV_suyP2pbMxpMkpU_UcLgoUvH-YCxNzpcrY_SejgJ.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "GOLD Design System",
+      "url": "https://gold.designsystemau.org/components/tags/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/uPWKuMMdbpSFpAK9k0NOVIjBeK_ImSDpzPczJwq5-nU_1Pw39f.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "GOV.UK Design System",
+      "url": "https://design-system.service.gov.uk/components/tag/",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Open source"
+      ],
+      "image": "assets/gallery/SUTPlHwrkjcQNDPGDRve6roslax7DKmkUsrVptUx4IQ_Z1SsFvv.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Helios",
+      "url": "https://helios.hashicorp.design/components/badge",
+      "tech": [
+        "Ember",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/JxtvT1EWUZ3bdQJ1yhfcnTqwxBYZWR_hHTgZXbYVLfw_ZfpHkd.webp"
+    },
+    {
+      "name": "Badge count",
+      "design_system": "Helios",
+      "url": "https://helios.hashicorp.design/components/badge-count",
+      "tech": [
+        "Ember",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/rDYq-K75mdPISrjWQcPZYEyDg7Z0f6YmzBqLb13xBP8_2x5D4U.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Helios",
+      "url": "https://helios.hashicorp.design/components/tag",
+      "tech": [
+        "Ember",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/zVTv9Mn5RQfTgMMf68bzjFX5miBgFtN-RB5ET50jwnk_Z1B0qkz.webp"
+    },
+    {
+      "name": "Status label",
+      "design_system": "Helsinki Design System",
+      "url": "https://hds.hel.fi/components/status-label",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/OMALQ88lljq4X-_3uQ1xamnJoxtwZG0Wuz9b255F95Q_ZuutJB.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Helsinki Design System",
+      "url": "https://hds.hel.fi/components/tag",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/tpIonzS3nse1ppwFTOEfWcPojx_Xo_9KB8brFqHmyVc_Zs2Aid.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/badge",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/-lYHgDseNHbkXXROLC7W3l2V2gA8pB_5cVc_8jUJbag_F53IR.webp"
+    },
+    {
+      "name": "Chip",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/chip",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/n9y2CfnZmUW2MRWVgsxKyNyG0O4B2lf1tELHdXo-AjI_6Gyni.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#Badge",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/SYlmUkFOEnwFWskFPYrJYhi0BSI30Cgch0vqp44gBWo_15fs02.webp"
+    },
+    {
+      "name": "Pill",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#Pill",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/PLUmXRD6Di945oXSk0A3foLj71LA2h2xRvSUJm_i52E_1LpWnW.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#Tag",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/n9MiNpz1mLKsgLadUiKamCGXSGLAKJwwDR7F_VQ-xSM_1PM3yI.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/tag",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/AUPfVEe0MCmePbGdqb2fJdZkhvfnOxqmS-x2nyNk4Xg_17DVwV.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/badges/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/GamwMuz5ElMs6UNoIKDG7A-E78eedWcnUtB-0egcMT0_Z18qA1X.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/badges/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/ubGWIEjooQKwgBNG0Uj3DmGfw5KjIYEwUucv_pVkjeI_aPOMA.webp"
+    },
+    {
+      "name": "Pill",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/pills/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/po5ZnS_cArfIXRrQEr8jhe2uZB1ET4rO-czHXxT4p-4_Z2Ilnj.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/badges/overview",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/bTaIg2slYVKFQQpToOaWJxHwQmJ3wZ_q2_EpDareJWY_ZxqV8P.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Momentum Design",
+      "url": "https://momentum.design/components/badge",
+      "tech": [
+        "React",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/5OCQZTiw4G9Q3NCz4zn5LelVOXYs7SrxcPMQNEu9EJU_1iSVmB.webp"
+    },
+    {
+      "name": "Chip",
+      "design_system": "Momentum Design",
+      "url": "https://momentum.design/components/chip",
+      "tech": [
+        "React",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/0k4WufYK6DxW0RIdhVUBnusVmHpU6y7cpDAQtBMd8LM_1mq6uw.webp"
+    },
+    {
+      "name": "Inline message",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/inline-message",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/QUWSHzMYpcqDPqukUPsYyKuVzDsCfTwjSq2jYFY_XGA_ba8VD.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/tag",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/nOhylXWSML2cw7OdIh8GO_MoCVrXoya9cEHxQmyYhTc_Zq6NvD.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/97c5c0-badge",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/KvR0LFz76mEMeSI1kIV_51Rv8e3wzxxI9t09jL0vpiQ_1SG3VS.webp"
+    },
+    {
+      "name": "Sticker",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/863c3b-sticker",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/PRuzsYdsm-DYOD75znkDaCIdzBMFXhl3iADORmFa2No_ZYoU9O.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/tag/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/7ujVpHBh-AV_zi3jH56m1VHHqTnjLWB0SWSc8dDW3-U_Z1FYP7N.webp"
+    },
+    {
+      "name": "Flag",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/flag/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/tUej719hXrHTsRtKy_3j4Cf2CdPI1W_R2HBksybcwrw_26fMJk.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "NHS Digital service manual",
+      "url": "https://service-manual.nhs.uk/design-system/components/tag",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/3iTj52dACVtsSfarozgs-AVzg9UGUNUUFaWePK-sXy4_2n37BJ.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/badge/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/0T7heobEJaOLgJ_yKUw14gV8TEJBj280wetoZYAzTR4_n7HeQ.webp"
+    },
+    {
+      "name": "Pill",
+      "design_system": "Nucleus Design System",
+      "url": "https://britishgas.design/docs/components/ns-pill",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/reiy7uQdRGgL6JFq6EpRT3-ZXpzCIwpsXfVjKMYIP_8_Z1T159e.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/badge/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/I-HQOCwMcoFrctt7GBkcpQzD3afIHfDKhIaRrLrSb1s_Z1us8DT.webp"
+    },
+    {
+      "name": "Notification badge",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/notificationbadge/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/JpHuYka7zPSS-cycdnjcgjfvwNK_vzOB-YlYrLHQp6U_Z1r2w21.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/tag/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/Z-OZptBHxvrTgG9GihMgu2HpHQgCV3h-eHwzE8OM38A_Z1Qya2Q.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/badge",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/vkntY1gpsQCsOzyQ1Npvj20kaZgBkEklgN6FWRSg7lE_Z25w08i.webp"
+    },
+    {
+      "name": "Label",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/label",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/5ZYoawptAW2m2TBFF4nC1nYHVLDCkXdrpRliBeqYLo0_1yO5hp.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/badge",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/b-qho6KTequSBR8OZkyhaY_-2fyQQwVQdYB8JBiJJZ4_2cHF2d.webp"
+    },
+    {
+      "name": "Label",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/label",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/5dlG5RCb6lJvhUXCh8kMKe-254X44xl3D2TIeW03lB0_ZlanJS.webp"
+    },
+    {
+      "name": "Notification badge",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/notification-badge",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/-OrYUPcji17E3R0HG48jCsbQ5P44gDyR0dz0KtWvuiA_2unv1U.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/feedback-and-status-indicators/badge",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/qBnUt55syAznVmHq4ErzHL9ivjT1eMkALEKXzwfee4A_zzqbC.webp"
+    },
+    {
+      "name": "Clickable chip",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/actions/clickable-chip",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/LBwuvAHSstvLdwa3bUxAwZEaXDDMzIa2Sj1QN9dYhHo_15imMe.webp"
+    },
+    {
+      "name": "Chip",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/typography-and-content/chip",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/fZqjUNwxs-qsbFMMn3JgNFdZNYayqcIyUIXSuthz_dM_xiEkR.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/tag/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/47w9xW9pE60EVpkT0zB2r-vkXmXXsLli0JZ1Ph_ZpgE_1hbUpT.webp"
+    },
+    {
+      "name": "Tag Dismissible",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/tag-dismissible/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/Fd5b2zzPtT5CniFM07BSy_8MmBvSXfNaurnbUW6aEUI_ibAem.webp"
+    },
+    {
+      "name": "Circle badge",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/circle-badge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/jOhv1Bv1-2Mp9h07kCekrC0MJ5V97emZKNXxFj0Acxo_2fDAwR.webp"
+    },
+    {
+      "name": "Counter label",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/counter-label",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/71jXH8yHkNQ8z9x5tuO1-sD9J-ThsPCKtdP6WuezJUc_1IlrT9.webp"
+    },
+    {
+      "name": "Label",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/label",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/7VNsr9F5E7aQ5x4vxaZHQXeB5EiyMeKLE04hywM1jYs_1E7uTP.webp"
+    },
+    {
+      "name": "State label",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/state-label",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/pmFaPbebs_yAJZ0-iTa2oDTpXk0KMzfAzCkJO4SA5B8_J0Gzs.webp"
+    },
+    {
+      "name": "Token",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/token",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/hA7atGweiPw74ccyLMQIv1LKO82HD0v0dIvGwdaiPEI_2sptMN.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Purple3",
+      "url": "https://design.herokai.com/purple3/docs/#badges",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/qOa3f0PpR6LHPp7Vk0FjJHwqWPaB4lmln8kEJyHlOrg_Z19cJIz.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/badge",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/kctxXdO6hsz_BZ9MsyUzwzU6KoW_sZ2kbh6wrTnv7Qw_Z21Rw7V.webp"
+    },
+    {
+      "name": "Chip",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/chip",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/gsOiFKDTTybaDYst1m_KdQoyG-GXd_EKkxwSspXmKz0_Z2gtJeo.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Red Hat design system",
+      "url": "https://ux.redhat.com/elements/badge/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/-548mcUaOba1WBekBzJas5IDoW0AjCBCAwU9p9V5QAg_DXU7a.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Red Hat design system",
+      "url": "https://ux.redhat.com/elements/tag/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/cvetfD2go-vanCW_-J_xo2Rf_4y5XSd3eGgD_yXe08s_1XNdk4.webp"
+    },
+    {
+      "name": "Bullet Badge",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Badges/BulletBadge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/lHTMlQSHc9Sz_y-ArvUQjCol5UbcqExlvSwjXbCsobc_ZifvdT.webp"
+    },
+    {
+      "name": "Status Badge",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Badges/StatusBadge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/PzNGPgOeOHMeLmuCM8QTZGIV4cpoSmI_FxjA_BzKcSw_Z1qF1kX.webp"
+    },
+    {
+      "name": "Counter Badge",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Badges/CounterBadge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/mO7bXG--KF55DetUFvHB-UozlDXMw641PqNsrYzkk3Q_2h2XVx.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/tag/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/dNEtoUzoYAHKrrVn7-9ZqGjj1G2FfpyIe2cylpc8Tuc_1KhpdD.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Seeds",
+      "url": "https://sproutsocial.com/seeds/components/badge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/VJHDiBB-CzcKNatMo5RFHTEH6-hEL0hVn5DR4i0NOjs_2kKmo0.webp"
+    },
+    {
+      "name": "Pill",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/pill",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/k3oKbpA3guYKAkb0FnnClTJ-p8Ulacia9nGdleABOWc_Ny77M.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/badge",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/nfrI59U7g7fbJLYrvozP3fRQFSnfyLGnXlMM-jBsBmE_1mKk0d.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/badge",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/9Ecri9RmDHtPnW9v0fX_6r0hgHxQ4R8AAndlD-42JOc_Z262X2.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/badge",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/jykNH2PEXx-88-d8XWnhFtl_RNKsiajVfYxCeYhMJmM_owCn2.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/tag",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/g0DgIWXaP9RcuxpsDFni7-wv0yc7zz_VvCLLUyDMZ5I_ZdlwBV.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/tag/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/TOYaPuQnbVklaQHyXj3XnDJ26Jo7-86b6tHdi9xex7Y_Z1lz32i.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/badge/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/HW5_ha3j9Sqzq1fpd7s8_J-Eevp8dA76CsixUFSGVps_Z2uduN2.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Stacks",
+      "url": "https://stackoverflow.design/product/components/badges",
+      "tech": [
+        "Stimulus"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/ElNEZcElCyjAebLuiBwTvQd8uOCocVRqxkO_6BusiZ4_54XWe.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Stacks",
+      "url": "https://stackoverflow.design/product/components/tags",
+      "tech": [
+        "Stimulus"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/_cjVkkWlL14Z3CWNs8yA3R02T9ugrspYQeVrdaRX5JA_26vJYJ.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/badge",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/Cb1LVXBiguS9m4GvYaMCUpIVuWl4dWwS2iDkVklVaPw_ZIfRCX.webp"
+    },
+    {
+      "name": "Chip",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/chip",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/ByuMxjPjUASYsJbBsXJv2PrE_mGRkDE3Nx9JSOFw9Ww_1IWc9b.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/tag",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/SG-Rwzn5G37wvuHLLP0kfPFJDvDDaoysDHyTZIMMvXQ_ezFg0.webp"
+    },
+    {
+      "name": "Pill",
+      "design_system": "Thumbprint",
+      "url": "https://thumbprint.design/components/pill/react/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/oVonprSe68IpYseWSQYlfG0t2ICPfjZqA7RAc0sqbag_Z2d4cfq.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "United States Web Design System",
+      "url": "https://designsystem.digital.gov/components/tag/",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/qlfq5NfGypvbfXSp3PTlr0xvHMItUScneXIcnrPIOrQ_ZgmGPM.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/badge/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/c_8tRs0SHnHPh7BJijJ4AXeZuV0mXwYnihMRUBZXjEI_ZPOWW0.webp"
+    },
+    {
+      "name": "Chips",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/chips/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/0kz4JUL6RQ5ihpyj6Bv2Frm3YDfcEfpomLN0I3VfPac_85tor.webp"
+    },
+    {
+      "name": "Chip",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/widgets/chip",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/nA1D-3SPhW8CYBAKl0gNTo7RXdGPqA6u60YqMO1BlEA_ZkAAO4.webp"
+    },
+    {
+      "name": "Badge",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/badge/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/SggqsTogA5jrNZTpfvUdJb6R9itHzoANE1lZpvtvDkQ_Z11WOhL.webp"
+    },
+    {
+      "name": "Tag",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/tag/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/p3_EX8GZqQ9qHApgxlxHevT_CkXem6n9g_IWcc-L6CU_15tnk8.webp"
+    },
+    {
+      "name": "Status Indicator",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/indicators/status-indicator/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/1PMZKBTNMnC0ZRoIVH6AiPoQZbH0aCrW8OIy1BvBLw8_Zj52FU.webp"
+    },
+    {
+      "name": "Pill",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/indicators/pill",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/T9DqH0I6xgpg1kGRo7uYicwI1_H7Cm-6YIL5izJQbTY_MYPA6.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

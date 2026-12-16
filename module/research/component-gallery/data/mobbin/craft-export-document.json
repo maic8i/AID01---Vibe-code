@@ -1,0 +1,27 @@
+{
+  "slug": "craft-export-document",
+  "app": "Craft",
+  "flow": "Exporting a document",
+  "platform": "ios",
+  "query": "export failed error try again",
+  "url": "https://mobbin.com/flows/21e80379-77e4-4124-bcc7-e9573946ffb2",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Menu ⋯ của thư mục Design: nhóm EXPORT / IMPORT có \"Export (Design)\" và Import",
+      "image": "assets/mobbin/craft-export-document-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Hộp \"Exporting…\" giữa màn: tên \"Design Showcase\", thanh tiến độ, \"Item 4 of Total 5\", nút × để huỷ",
+      "image": "assets/mobbin/craft-export-document-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Share sheet: thư mục \"Design\", Folder • 4 MB; gợi ý người nhận, AirDrop, Messages, Mail, Notes; Copy",
+      "image": "assets/mobbin/craft-export-document-3.jpg"
+    }
+  ]
+}

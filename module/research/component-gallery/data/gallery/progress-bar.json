@@ -1,0 +1,594 @@
+{
+  "slug": "progress-bar",
+  "name": "Progress bar",
+  "aliases": [
+    "Progress"
+  ],
+  "description": "A horizontal bar indicating the current completion status of a long-running task, usually updated continuously as the task progresses, instead of in discrete steps.",
+  "url": "https://component.gallery/components/progress-bar/",
+  "examples": [
+    {
+      "name": "Progress",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/progress",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/9HDbqB5zt4ro92S5Diad4G6wUTJ2zem05fY15B2rJYQ_2w3PTB.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/progress-bar/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/zamAOC8GBNQ6509vU0kH1Tiv34lSAIZMCuh2AU51OyM_ZwnQYO.webp"
+    },
+    {
+      "name": "Progress Bar",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/progress-bar/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/oNDRvMaucXdygrCELJPsiMKUb0tgrvubNwQQwhh6oJ8_Z2h9qD2.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/progress-bar",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/hqEtxGwSj416Y6epq36qgPKl_tGngGsgZicDBFqEJMY_ZwlLnQ.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Bolt Design System",
+      "url": "https://boltdesignsystem.com/pattern-lab/?p=viewall-components-progress-bar",
+      "tech": [
+        "Sass",
+        "Twig",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/_o8z-SMfYaZj-ui0AoMDIXE0fMnMnGxpxBCJB66YWbs_Z20LJmv.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "Bootstrap",
+      "url": "https://getbootstrap.com/docs/4.3/components/progress/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/APfZjFV1VOuBCw2Yrp9PYZ1M6cRFT8ONlOq51uchrac_13t7i1.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Bulma",
+      "url": "https://bulma.io/documentation/elements/progress/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/jHMwPC3rpAZ2P8YNl0_D18c41AbQu_4Gvg8MHw1j2SQ_ZOQmGW.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/progress-bar/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/cquAWdzhH_SvdqDeRx_iqGzo4ZQ5lNJWKmjLrDs3yBY_Z1mhhz.webp"
+    },
+    {
+      "name": "ProgressBar",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/ProgressBar",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/agK73nf260XP4IJj1zSHqrPtaJoSQWsNHLAIhCRQC-I_1epKrS.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/progress",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/08KfqGoRF6g0rhXaYJEGiA2ErPVe7grQn_2TmpWGejU_Z1plnBV.webp"
+    },
+    {
+      "name": "Progress Bar",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/progress",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/bxRM-OzGLM1eNGsV9UUjkupk40WwALerejPeBZ9tw2k_1rrhi9.webp"
+    },
+    {
+      "name": "Progress loader",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/progress-loader/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/cxNfsmCq7scgZbto6_EMYBfEpmOVmMPbfnFgbLywGJ8_Z1Ld60U.webp"
+    },
+    {
+      "name": "Progressbar",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/2388f2-progressbar/b/42a1a2",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/vo67K7Z4yGaDeMjs-CdDOE0nz25JWNJB6gMej7CpK1E_Z1VqEvH.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/progress-bar/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/fLI2rcoh-MeIy5fYyArIuUXBahUMGy60y6ZWQHilXqI_Z20NFPe.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/display/progress/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/0Jr5R0KPV8In_BFiMeAn7kgPhm_0pF3UgxDkvthGr2o_ZbKe1Y.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/159293-progressbar",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/Ovjy4bTVHENMqCRuvmxQNeh6c9TlAc0CxuusMV-N2wQ_Zo77ix.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/components/progress/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/A4X57o-nYOUvk3rHj3sx01MdaLtuemLVqDUcwxU73yM_1eNzWX.webp"
+    },
+    {
+      "name": "ProgressIndicator",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/progressindicator",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/q5b5fBqAKMSvp5SYIXDNPhwu1Vv2qIuocedYnEPmCCk_Z2soRCt.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/progress",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/_j3BPRk_VeUybEj7TwVY1HullQPwSbqiokm6bG0GF9w_acTd1.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/progress",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/aziKTanfy_kbRNfJFvGn5Wgp76Dee9uHSplPPKaQxNM_Z1tVrDW.webp"
+    },
+    {
+      "name": "Progress Bar",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/progress-bar/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/NdjBxHLFwc8_B_DgnSQuf-iALNqZNieJ8Mi2T8GzzRA_rGHzC.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Momentum Design",
+      "url": "https://momentum.design/components/progress_bar",
+      "tech": [
+        "React",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/317gYDKTfGGhzpcMvZIVHxlyDx1GASpr3h4skl3aG84_HkPqk.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/progress-bar/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/il4T2WTuDUCn4N-sDWA36uCx5Z23f0fRkGDW7WBJKcw_2sNWws.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/progress-bar",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/vh4j5E_1PVSyZ34__noibtuCDdMqrwFz7xQVva_uf3k_XIFmo.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/progress",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/X56lA_YdZiHZsdXkStF60jwmzICbnTT9_RvYGj7RQ50_2wfRdX.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Pharos",
+      "url": "https://pharos.jstor.org/components/progress-bar",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/8E16a2T7G2k3s3WYKE3PnayXZBOZ2hiS-crRthi5Hwk_Zw8gPb.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/progress-bar",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/fjLB5eqrwz1C3NmyWhDcpehUdqS1u2TYVnaFTbwZwdk_ZhE5Po.webp"
+    },
+    {
+      "name": "Linear progress",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/linear-progress",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/054pktNc94WCnp6whj7ZPg8o0PSnerXQ1KZwsTF9tWc_1eIcWI.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "Radix Primitives",
+      "url": "https://radix-ui.com/primitives/docs/components/progress",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/mSc7ItKnlGM65ybUgCaJ_OdM38NA6RNKCzzOY4zdmgg_Z1upcl3.webp"
+    },
+    {
+      "name": "Progress Bar",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Visual/ProgressBar",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/5QEBB2As35kdaGxxYjnIhs-PNpcm2CoR_l-CeyoNf7c_CmL1d.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/loaders/progress-bar/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/P8e7xmM_mZxDuZ8ghs8oZE60lNU9AS-PG38DEV2Vy8E_vdfo1.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/progress",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/oxou0li9deoZzbg0kG2XBa60Jw-d3BuqxXB1ilfTg34_2lgLia.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/progress-bar",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/J0Ihj7joyC7BTVjhmljFK2E8nbJc7h_MgqpZ9oMmvM0_z7VL.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/progress-bar/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/uXYDgR61S_vaKfK3G743ZGStGe9rBdgZiTXGNW0tLIY_kpXEl.webp"
+    },
+    {
+      "name": "Progress bar",
+      "design_system": "Stacks",
+      "url": "https://stackoverflow.design/product/components/progress-bars",
+      "tech": [
+        "Stimulus"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/1ohbaMpkhBrcYEko_LRPrqh77drgCwZPPi_3dJgG81k_vEwsm.webp"
+    },
+    {
+      "name": "Progress",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/progress/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/cmfsZttnaFVC8vnHnCOQhaHg7Rja6PqJjuSLkKkEKiI_ZA88ic.webp"
+    },
+    {
+      "name": "Circular progress",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/loading/circular-progress",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/VXjLNGZEgPBHDUvotacexYvaJ1bMDSSP9ng7CXT8pes_11buSq.webp"
+    },
+    {
+      "name": "Linear progress",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/loading/linear-progress",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/YKheqYWTBg4kNeE-FhTf8zLtoAWnboMG6lBjtU_wmqw_1HTpGv.webp"
+    },
+    {
+      "name": "Progress Bar",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/progress-bar/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/-XBUVbFxB5Hi0ZUqlqfowpPnk4PRLKIKr7VAtiz3scU_dMaPu.webp"
+    },
+    {
+      "name": "Progress ring",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/progress-ring/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/2ZFfEs20oL_pB6-RZo_I1pbMpFcSxSwtPPvNF9iryAg_1T56BK.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

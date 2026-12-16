@@ -1,0 +1,76 @@
+{
+  "slug": "skeleton",
+  "updated": "2026-11-25",
+  "summary": "Khối placeholder xám (thường có animation nhẹ) vẽ lại khung của nội dung sắp tới, đặt đúng chỗ nội dung sẽ hiện. Dùng khi đã biết hình dạng dữ liệu; chưa biết hình dạng, tải nền, hành động inline thì dùng spinner. Thuần hình ảnh, không focus, không tương tác.",
+  "use_when": [
+    { "text": "Khung trang đã tải nhưng dữ liệu chưa có; biết trước dữ liệu sẽ trông thế nào (kể cả khi kết quả là empty state).", "src": ["pf"] },
+    { "text": "Nhiều phần tử nội dung cùng tải; vùng tải nổi bật mà spinner không đủ rõ. Hợp với avatar, card, chart, list, table.", "src": ["pajamas"] },
+    { "text": "Tải từng phần: dashboard có card đã xong, card đang tải; trong card, table, data list.", "src": ["pf", "rh"] },
+    { "text": "Vùng lớn/quan trọng không render nhanh được, nếu không trang sẽ trống hoặc nhảy layout. SEB: vùng tải lâu hơn 2 giây.", "src": ["seb"] },
+    { "text": "Thời gian tải dưới 10 giây (Red Hat).", "src": ["rh"] },
+    { "text": "Mục tiêu là cải thiện cảm nhận tốc độ; đặt thay vào chỗ nội dung đang tải.", "src": ["paste", "nord"] }
+  ],
+  "dont_use": [
+    { "text": "Dữ liệu thường về nhanh: chỉ gây nhấp nháy (flicker).", "src": ["seb"] },
+    { "text": "Nội dung hiện ngay; nội dung tĩnh.", "src": ["pajamas", "nord"] },
+    { "text": "Không biết cấu trúc component sẽ ra sao.", "src": ["pf"] },
+    { "text": "Hành động/feedback inline, tiến trình nền, loading riêng một component, nội dung đã có sẵn: dùng spinner.", "src": ["pajamas"] },
+    { "text": "Nội dung lộ ra khi tương tác (toast, dropdown, modal): lẽ ra phải tải sẵn.", "src": ["pajamas"] },
+    { "text": "Ghép cùng spinner cho một vùng: chọn một cái phù hợp nhất.", "src": ["pajamas"] },
+    { "text": "Hiện placeholder tạm sau khi skeleton biến mất rồi lại đổi khi tải xong.", "src": ["nord"] }
+  ],
+  "vs": [
+    { "component": "Spinner", "diff": "Spinner: inline, nền, một component, chưa biết hình dạng dữ liệu (vd form), dễ thất bại/ra empty. Skeleton: nhiều phần tử, biết trước hình dạng. Paste: spinner trừu tượng, skeleton 'đóng khung' nội dung sắp tới.", "src": ["pajamas", "pf", "paste"] },
+    { "component": "Progress bar", "diff": "SEB: có thể kết hợp progress bar với skeleton để báo tải rõ hơn. Pajamas/PatternFly skeleton page không so sánh trực tiếp.", "src": ["seb"] },
+    { "component": "Inline loading / Loading (Carbon)", "diff": "Carbon khuyên skeleton cho tải toàn trang và nội dung hiện dần; inline loading cho hành động ngắn, loading overlay cho chờ > 3 giây.", "src": ["carbon-inline", "carbon-loading"] }
+  ],
+  "anatomy": [
+    { "part": "Shapes", "note": "Hình đơn giản thay cho loại nội dung: rect dài cho chữ, tròn cho avatar. Xám, bo góc kể cả rect.", "src": ["pajamas"] },
+    { "part": "Khớp layout thật", "note": "Phải khớp đúng cấu trúc phần tử đang tải; ghép nhiều skeleton để mô phỏng card, dòng chữ.", "src": ["pf", "nord"] },
+    { "part": "Kích thước mặc định", "note": "Paste: cao sizeIcon20, bo borderRadius20, rộng 100% = một dòng chữ.", "src": ["paste"] },
+    { "part": "Chữ ẩn cho screen reader", "note": "PatternFly: span visually-hidden (screenreaderText).", "src": ["pf-a11y"] }
+  ],
+  "states": [
+    { "state": "Loading (hiện skeleton)", "note": "Animation: pulsing ngang (Pajamas), đổi màu trái sang phải (Red Hat). Nord: effect none / sheen / pulse.", "src": ["pajamas", "rh", "nord"] },
+    { "state": "Loaded (thay bằng nội dung)", "note": "Nội dung thay ngay từng skeleton khi có; hoặc thay cả khối một lần. Thứ tự: nội dung nhẹ trước, rồi phụ.", "src": ["pajamas", "pf"] },
+    { "state": "Reduced motion", "note": "Paste tắt animation theo prefers-reduced-motion.", "src": ["paste"] },
+    { "state": "Show-delay / min-duration", "note": "Không DS nào trong nguồn nêu delay trước khi hiện hay thời gian hiện tối thiểu. Ngưỡng chỉ có: SEB > 2 s, Red Hat < 10 s.", "src": ["seb", "rh"] }
+  ],
+  "variants": [
+    { "name": "shape", "values": "circle / square / (rectangle = không set shape, dùng width/height)", "note": "PatternFly; kèm fontSize sm…4xl cho dòng chữ.", "src": ["pf"] },
+    { "name": "shape · size", "values": "body-copy (mặc định) / circle / square / rectangle · size md mặc định", "note": "size không áp cho circle/square/rectangle.", "src": ["rh"] },
+    { "name": "effect", "values": "none (mặc định) / sheen / pulse", "note": "", "src": ["nord"] },
+    { "name": "lines · equalWidthLines", "values": "lines mặc định 3", "note": "Pajamas; custom bằng SVG con.", "src": ["pajamas"] },
+    { "name": "width · height", "values": "px / % / token", "note": "", "src": ["pf", "paste", "pajamas"] }
+  ],
+  "naming_props": {
+    "columns": ["PatternFly", "Pajamas", "Paste", "Nord", "Red Hat"],
+    "rows": [
+      { "concept": "Tên component", "values": ["Skeleton", "GlSkeletonLoader", "SkeletonLoader", "nord-skeleton", "rh-skeleton"] },
+      { "concept": "Hình dạng", "values": ["shape (circle/square)", "SVG children", "— (ghép)", "— (CSS)", "shape"] },
+      { "concept": "Kích thước", "values": ["width · height · fontSize", "width · height · lines", "width · height", "CSS", "size"] },
+      { "concept": "Animation", "values": ["—", "(cố định, pulsing)", "(tắt theo reduced motion)", "effect", "(cố định)"] },
+      { "concept": "Chữ cho screen reader", "values": ["screenreaderText", "— (không cần live region)", "aria-busy=true mặc định", "aria-busy trên vùng + visually hidden", "—"] }
+    ],
+    "recommendation": "Gợi ý cho báo cáo tháng (TN03 DANG_TAI) (không phải từ nguồn): dùng skeleton vì biết trước layout báo cáo (tổng, chart, list) [pf, pajamas]. Đặt prop `shape` (text/rect/circle), `width`, `height`, `lines`; container báo cáo nhận `aria-busy` + một chữ ẩn duy nhất như 'Đang tải báo cáo tháng' [nord, pf-a11y]. Ngưỡng 300 ms là yêu cầu SRS, không DS nào trong nguồn quy định; hợp tinh thần SEB 'dữ liệu về nhanh thì skeleton gây nhấp nháy' [seb]. Gợi ý thêm (không phải từ nguồn): khi đã hiện thì giữ tối thiểu ~300 ms để tránh chớp."
+  },
+  "a11y": [
+    { "text": "Skeleton thuần hình ảnh, ẩn khỏi assistive tech; đặt aria-busy=\"true\" trên vùng đang tải, thêm chữ 'Loading' ẩn; tải xong thì bỏ skeleton và aria-busy (hoặc false).", "src": ["nord"] },
+    { "text": "Ít nhất một skeleton có chữ ẩn báo đang tải; mỗi chữ phải khác nhau ('Loading header content'); thường tối đa một cái mỗi vùng chính, quá nhiều thì rườm.", "src": ["pf-a11y"] },
+    { "text": "Tải ngắn, đoán trước được thì không cần live region hay báo trang bận.", "src": ["pajamas"] },
+    { "text": "Không nhận focus hay input bàn phím.", "src": ["rh"] },
+    { "text": "Paste đặt aria-busy=true mặc định và tắt animation theo prefers-reduced-motion.", "src": ["paste"] }
+  ],
+  "sources": {
+    "pf": { "name": "PatternFly — Skeleton (React + Design guidelines)", "url": "https://www.patternfly.org/components/skeleton/design-guidelines" },
+    "pf-a11y": { "name": "PatternFly — Skeleton accessibility", "url": "https://www.patternfly.org/components/skeleton/accessibility" },
+    "pajamas": { "name": "Pajamas (GitLab) — Skeleton loader", "url": "https://design.gitlab.com/components/skeleton-loader" },
+    "paste": { "name": "Paste (Twilio) — Skeleton loader docs (GitHub mdx)", "url": "https://github.com/twilio-labs/paste/blob/main/packages/paste-website/src/pages/components/skeleton-loader/index.mdx" },
+    "nord": { "name": "Nord Design System — Skeleton", "url": "https://nordhealth.design/components/skeleton/" },
+    "rh": { "name": "Red Hat Design System — Skeleton", "url": "https://ux.redhat.com/elements/skeleton/" },
+    "seb": { "name": "SEB Design Library — Skeleton loader", "url": "https://designlibrary.sebgroup.com/components/loaders/skeleton-loader/" },
+    "carbon-inline": { "name": "Carbon — Inline loading usage", "url": "https://carbondesignsystem.com/components/inline-loading/usage/" },
+    "carbon-loading": { "name": "Carbon — Loading usage", "url": "https://carbondesignsystem.com/components/loading/usage/" }
+  },
+  "not_covered": "Workday Canvas (403) và Fluent Shimmer (SPA rỗng) chưa đọc được. Paste trang chủ redirect, đã đọc bản mdx trên GitHub. Không DS nào nêu show-delay 300 ms hay thời gian hiện tối thiểu; Red Hat tab Accessibility/Style và Pajamas so sánh với progress bar chưa có."
+}

@@ -1,0 +1,430 @@
+{
+  "slug": "progress-bar",
+  "updated": "2026-11-25",
+  "summary": "Thanh ngang cho thấy một tiến trình hệ thống đã xong bao nhiêu (tải, lưu, xử lý). Các DS định nghĩa nó cho tiến trình hệ thống; đo mức sử dụng trong một khoảng có giới hạn (dung lượng, ngân sách) là việc của meter theo W3C APG và Spectrum. Với thanh ngân sách TN02, cấu trúc giống progress bar nhưng nghĩa gần meter hơn.",
+  "use_when": [
+    {
+      "text": "Tiến trình dài, đo được bằng phần trăm: tải lên/xuống, nạp dữ liệu, gửi form, lưu cập nhật.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "text": "Tiến trình phức tạp hoặc chờ lâu, biết được phần trăm hoàn thành.",
+      "src": [
+        "atl"
+      ]
+    },
+    {
+      "text": "Chuỗi tác vụ, tiến trình chạy nền dài; ưu tiên determinate bất cứ khi nào có thể.",
+      "src": [
+        "pf"
+      ]
+    },
+    {
+      "text": "Biểu đồ đơn giản cho thấy một thứ xong bao nhiêu, hoặc các phần hợp thành tổng (segments).",
+      "src": [
+        "primer"
+      ]
+    }
+  ],
+  "dont_use": [
+    {
+      "text": "Tiến độ do hành động người dùng quyết định (số bài hướng dẫn đã xong, dung lượng lưu trữ) chứ không phải hệ thống.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "text": "Chờ dưới 5 giây (Carbon) / dưới 4 giây (PatternFly): dùng loading/spinner. Không dùng progress bar và spinner cùng lúc.",
+      "src": [
+        "carbon",
+        "pf"
+      ]
+    },
+    {
+      "text": "Trực quan hoá dữ liệu (vd % khối lượng việc từng người trong bảng): dùng component tuỳ chỉnh.",
+      "src": [
+        "atl"
+      ]
+    },
+    {
+      "text": "Bước thủ công của người dùng: dùng progress indicator / stepper.",
+      "src": [
+        "carbon",
+        "pf"
+      ]
+    },
+    {
+      "text": "Nội dung mở rộng đang tải: dùng skeleton.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "vs": [
+    {
+      "component": "Meter",
+      "diff": "APG: meter là giá trị số trong một khoảng xác định (pin, xăng), phải có cận trên có nghĩa; không dùng cho tiến độ tải hay % hoàn thành task. Spectrum: meter thể hiện lượng/thành tích do hành động người dùng quyết định, không phải hệ thống; có variant informative/positive/warning/critical.",
+      "src": [
+        "apg-meter",
+        "rs-meter"
+      ]
+    },
+    {
+      "component": "<meter> vs <progress> (HTML)",
+      "diff": "<meter> có low/high/optimum, trình duyệt có thể tô màu khác nhau theo vùng; giá trị ngoài min–max bị kẹp về đầu gần nhất (150/100 hiển thị 100).",
+      "src": [
+        "mdn-meter"
+      ]
+    },
+    {
+      "component": "Loading / Spinner",
+      "diff": "Chờ ngắn (<5s Carbon, <4s PatternFly) hoặc không định lượng được thì dùng spinner.",
+      "src": [
+        "carbon",
+        "pf",
+        "atl"
+      ]
+    },
+    {
+      "component": "Progress indicator / Stepper",
+      "diff": "Vị trí người dùng trong quy trình nhiều bước; progress bar là tiến trình hệ thống.",
+      "src": [
+        "carbon",
+        "pf"
+      ]
+    },
+    {
+      "component": "Skeleton",
+      "diff": "Nội dung mở rộng đang tải; Carbon dành chuyển động qua lại cho skeleton.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "Label / title",
+      "note": "Bắt buộc có (được ẩn hình nhưng vẫn phải khai báo cho trình đọc màn hình). Ngắn, 1 dòng; không đổi trong lúc chạy (Carbon). PatternFly: 1–3 từ, không chấm câu.",
+      "src": [
+        "carbon",
+        "pf"
+      ]
+    },
+    {
+      "part": "Track + bar indicator",
+      "note": "Không viết chữ trong track (Carbon, PatternFly); PatternFly cho số nằm trong bar chỉ ở size large.",
+      "src": [
+        "carbon",
+        "pf"
+      ]
+    },
+    {
+      "part": "Giá trị (measure / value label)",
+      "note": "PatternFly: measureLocation top/outside/inside/none. Spectrum: valueLabel tuỳ ý (vd '54 of 60GB'), formatOptions theo Intl.NumberFormat, hỗ trợ currency. Primer: mặc định kèm chữ thể hiện giá trị.",
+      "src": [
+        "pf-react",
+        "rs-pb",
+        "rs-meter",
+        "primer"
+      ]
+    },
+    {
+      "part": "Helper text",
+      "note": "Tuỳ chọn, trừ lỗi/indeterminate thì bắt buộc (Carbon). Đặt dưới hoặc cạnh thanh. PatternFly có helperText, cần aria-describedby.",
+      "src": [
+        "carbon",
+        "carbon-a11y",
+        "pf-react"
+      ]
+    },
+    {
+      "part": "Status icon",
+      "note": "Success: tick; error: icon lỗi (Carbon, PatternFly). Icon aria-hidden vì helper text đã nói trạng thái.",
+      "src": [
+        "carbon",
+        "pf",
+        "carbon-a11y"
+      ]
+    },
+    {
+      "part": "Segments",
+      "note": "Primer: nhiều đoạn cho các phần của tổng, màu dễ phân biệt, có legend; tránh quá nhiều đoạn.",
+      "src": [
+        "primer"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "state": "Determinate",
+      "note": "Lấp từ 0 đến 100%, không giảm hay reset (Carbon). Dùng khi tính được so với mục tiêu (Spectrum).",
+      "src": [
+        "carbon",
+        "rs-pb"
+      ]
+    },
+    {
+      "state": "Indeterminate",
+      "note": "Không biết thời gian chờ; không hiện %. Có thể chuyển sang determinate khi đủ thông tin (Carbon). PatternFly khuyên tránh, dùng spinner.",
+      "src": [
+        "carbon",
+        "pf",
+        "rs-pb"
+      ]
+    },
+    {
+      "state": "Active / in progress",
+      "note": "Thanh màu brand.",
+      "src": [
+        "carbon",
+        "pf"
+      ]
+    },
+    {
+      "state": "Success",
+      "note": "Thanh đầy màu xanh lá + tick.",
+      "src": [
+        "carbon",
+        "pf"
+      ]
+    },
+    {
+      "state": "Error / danger",
+      "note": "Carbon: thanh full width màu đỏ, giữ hiển thị, helper text phải nói lỗi. PatternFly: variant danger + icon.",
+      "src": [
+        "carbon",
+        "pf",
+        "pf-react"
+      ]
+    },
+    {
+      "state": "Warning",
+      "note": "Carbon không có (chỉ active/success/error). PatternFly React có variant warning (ví dụ ở 90%). Spectrum Meter có variant warning; Spectrum ProgressBar không.",
+      "src": [
+        "carbon",
+        "pf-react",
+        "rs-meter",
+        "rs-pb"
+      ]
+    },
+    {
+      "state": "Giá trị vượt max",
+      "note": "Không DS nào trong các trang đã đọc nói cách hiển thị. Chỉ HTML <meter>: giá trị ngoài khoảng kẹp về max.",
+      "src": [
+        "mdn-meter"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "status / variant",
+      "values": "Carbon: active / success / error · PatternFly: (default) / success / warning / danger",
+      "note": "Trạng thái phải dùng màu + chữ + icon (PatternFly).",
+      "src": [
+        "carbon",
+        "pf",
+        "pf-react"
+      ]
+    },
+    {
+      "name": "variant (Spectrum Meter)",
+      "values": "informative / positive / warning / critical",
+      "note": "Mặc định informative.",
+      "src": [
+        "rs-meter"
+      ]
+    },
+    {
+      "name": "size",
+      "values": "Carbon: big 8px / small 4px · PatternFly: sm / default / lg · Spectrum: S / L · Primer: small / default / large",
+      "note": "Carbon: small cho card, bảng, side panel.",
+      "src": [
+        "carbon",
+        "pf",
+        "rs-pb",
+        "primer"
+      ]
+    },
+    {
+      "name": "labelPosition / measureLocation",
+      "values": "Spectrum: top / side · PatternFly: top / outside / inside / none",
+      "note": "",
+      "src": [
+        "rs-pb",
+        "pf-react"
+      ]
+    }
+  ],
+  "naming_props": {
+    "columns": [
+      "Carbon",
+      "PatternFly",
+      "Spectrum",
+      "Primer",
+      "Atlassian"
+    ],
+    "rows": [
+      {
+        "concept": "Tên component",
+        "values": [
+          "ProgressBar",
+          "Progress",
+          "ProgressBar · Meter",
+          "ProgressBar",
+          "Progress bar"
+        ]
+      },
+      {
+        "concept": "Giá trị",
+        "values": [
+          "value / max",
+          "value / min / max",
+          "value / minValue / maxValue",
+          "progress",
+          "not_covered"
+        ]
+      },
+      {
+        "concept": "Không xác định",
+        "values": [
+          "indeterminate (variant)",
+          "không khuyên dùng",
+          "isIndeterminate",
+          "not_covered",
+          "indeterminate"
+        ]
+      },
+      {
+        "concept": "Trạng thái màu",
+        "values": [
+          "status: active/success/error",
+          "variant: success/warning/danger",
+          "Meter variant: informative/positive/warning/critical",
+          "bg / màu từng Item",
+          "Success progress bar (trang riêng)"
+        ]
+      },
+      {
+        "concept": "Chữ giá trị",
+        "values": [
+          "helper text",
+          "measureLocation · valueText",
+          "valueLabel · formatOptions · showValueLabel",
+          "text kèm + aria-label",
+          "ariaLabel"
+        ]
+      }
+    ]
+  },
+  "a11y": [
+    {
+      "text": "role=\"progressbar\" với aria-valuenow, aria-valuemin, aria-valuemax; không nhận focus bàn phím.",
+      "src": [
+        "carbon-a11y",
+        "primer-a11y"
+      ]
+    },
+    {
+      "text": "aria-valuenow phải cập nhật theo tiến độ; nếu chỉ dùng % thì max = 100.",
+      "src": [
+        "pf-a11y"
+      ]
+    },
+    {
+      "text": "aria-valuetext chỉ dùng khi chữ trạng thái chứa thông tin quan trọng: một số trình đọc màn hình bỏ qua % từ aria-valuenow khi có aria-valuetext. PatternFly valueText đặt aria-valuetext.",
+      "src": [
+        "pf-a11y",
+        "pf-react"
+      ]
+    },
+    {
+      "text": "APG meter: trình hỗ trợ thường đọc aria-valuenow như %; thêm aria-valuetext khi % trơn không rõ, vd \"50% (6 hours) remaining\".",
+      "src": [
+        "apg-meter"
+      ]
+    },
+    {
+      "text": "Bắt buộc có tên: label / aria-label / aria-labelledby; helper text nối bằng aria-describedby.",
+      "src": [
+        "carbon-a11y",
+        "rs-pb",
+        "pf-a11y"
+      ]
+    },
+    {
+      "text": "ariaLabel mô tả trạng thái hiện tại: \"5 of 10 files uploaded\" chứ không \"Files uploading\".",
+      "src": [
+        "atl"
+      ]
+    },
+    {
+      "text": "Không nhân đôi text hiển thị và ARIA (đọc lặp). Nhãn tương phản 4.5:1; segment 3:1; không chỉ dựa vào màu.",
+      "src": [
+        "primer-a11y"
+      ]
+    },
+    {
+      "text": "Lỗi không báo được qua ARIA của progressbar: phải có helper text; container helper text đặt aria-live=\"polite\".",
+      "src": [
+        "carbon-a11y"
+      ]
+    },
+    {
+      "text": "Gợi ý cho TN02 (không phải từ nguồn): giá trị ngân sách vượt 100% nên giữ aria-valuenow ≤ max và đưa con số thật vào aria-valuetext \"{x} phần trăm, đã vượt\", vì ARIA yêu cầu now nằm giữa min–max. Cân nhắc role=\"meter\" thay progressbar vì ngân sách là mức sử dụng, không phải tiến trình hệ thống.",
+      "src": []
+    }
+  ],
+  "sources": {
+    "carbon": {
+      "name": "Carbon — Progress bar usage",
+      "url": "https://carbondesignsystem.com/components/progress-bar/usage/"
+    },
+    "carbon-a11y": {
+      "name": "Carbon — Progress bar accessibility",
+      "url": "https://carbondesignsystem.com/components/progress-bar/accessibility/"
+    },
+    "pf": {
+      "name": "PatternFly — Progress design guidelines",
+      "url": "https://www.patternfly.org/components/progress/design-guidelines"
+    },
+    "pf-react": {
+      "name": "PatternFly — Progress (React examples & props)",
+      "url": "https://www.patternfly.org/components/progress"
+    },
+    "pf-a11y": {
+      "name": "PatternFly — Progress accessibility",
+      "url": "https://www.patternfly.org/components/progress/accessibility"
+    },
+    "primer": {
+      "name": "Primer — ProgressBar",
+      "url": "https://primer.style/design/components/progress-bar"
+    },
+    "primer-a11y": {
+      "name": "Primer — ProgressBar accessibility",
+      "url": "https://primer.style/product/components/progress-bar/accessibility/"
+    },
+    "atl": {
+      "name": "Atlassian — Progress bar usage",
+      "url": "https://atlassian.design/components/progress-bar/usage"
+    },
+    "rs-pb": {
+      "name": "React Spectrum — ProgressBar",
+      "url": "https://react-spectrum.adobe.com/react-spectrum/ProgressBar.html"
+    },
+    "rs-meter": {
+      "name": "React Spectrum — Meter",
+      "url": "https://react-spectrum.adobe.com/react-spectrum/Meter.html"
+    },
+    "apg-meter": {
+      "name": "W3C ARIA APG — Meter pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/meter/"
+    },
+    "mdn-meter": {
+      "name": "MDN — <meter>",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meter"
+    }
+  },
+  "not_covered": "Spectrum design site (spectrum.adobe.com/page/progress-bar và /meter) 404, thay bằng React Spectrum. Polaris progress bar redirect sang shopify.dev/docs/api/polaris, chưa đọc. Không DS nào trong các trang đã đọc nói cách hiển thị giá trị vượt 100% (chỉ HTML <meter> kẹp về max). Carbon không có warning; PatternFly có variant warning nhưng không có guideline khi nào dùng. Atlassian: appearance và trang Success progress bar chưa đọc. Spectrum: aria-valuetext và hành vi clamp không ghi trên trang."
+}

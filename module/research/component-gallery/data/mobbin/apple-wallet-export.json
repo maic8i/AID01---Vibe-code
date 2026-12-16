@@ -1,0 +1,27 @@
+{
+  "slug": "apple-wallet-export",
+  "app": "Apple Wallet",
+  "flow": "Exporting transactions",
+  "platform": "ios",
+  "query": "export transactions to CSV file",
+  "url": "https://mobbin.com/flows/ed164634-7ff2-4f3a-b978-9efb8eab7cd7",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Màn sao kê \"January 2026\" (1 Jan – 31 Jan 2026, US$0.00): Previous Total Balance, New Spending, Interest Charges, Payments and Credits, Daily Cash; link Download PDF Statement và Export Transactions.",
+      "image": "assets/mobbin/apple-wallet-export-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Action sheet \"Select a file format\" phủ lên màn sao kê: Comma Separated Values (CSV), Open Financial Exchange (OFX), Quicken Financial Exchange (QFX), QuickBooks (QBO).",
+      "image": "assets/mobbin/apple-wallet-export-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Xem trước file \"Apple Card Transactions - Januar…\" toàn màn: chỉ có dòng tiêu đề Transaction Date, Clearing Date, Description, Merchant, Category, Type, Amount (USD), Purchased By, không có dòng dữ liệu; nút X đóng và nút chia sẻ góc dưới phải.",
+      "image": "assets/mobbin/apple-wallet-export-3.jpg"
+    }
+  ]
+}

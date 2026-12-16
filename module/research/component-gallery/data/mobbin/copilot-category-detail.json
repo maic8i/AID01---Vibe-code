@@ -1,0 +1,27 @@
+{
+  "slug": "copilot-category-detail",
+  "app": "Copilot",
+  "flow": "Transaction detail (category)",
+  "platform": "ios",
+  "query": "category spending detail with list of transactions in that category",
+  "url": "https://mobbin.com/flows/487aa120-1b3b-49dc-969e-7892b9749096",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Tab Categories (giữa Dashboard và Recurrings). Thẻ đầu: \"$2,383 spent in Aug\", donut nhỏ, \"$1,705 total budget\". Bảng cột SPENT / BUDGET: mỗi dòng icon màu + tên, số chi, thanh tiến độ (đỏ khi vượt, vàng, xanh), số hạn mức. Other $1,309/$151, Food & Drink $565/$892, Insurance $142/$207 … Utilities $0. Nhóm EXCLUDED bên dưới; nút sparkle và +.",
+      "image": "assets/mobbin/copilot-category-detail-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet CATEGORY \"Other\": icon, SPENT \"$1,309.40\" chấm đỏ, \"$1,159 over\". Biểu đồ cột theo tháng (M J J A S O N D J F M A M J J A), cột đỏ cao, đường mốc \"$150.50\". KEY METRICS 2026 ▾: Total spend this year $7,708.12, Average per month $914.82. RECURRINGS: Paid, thẻ Purchase 0801 $5.99, Public.com. TRANSACTIONS \"View all ›\", nhóm August: ngày, tên, icon, số tiền (Playstation $25.00 xanh).",
+      "image": "assets/mobbin/copilot-category-detail-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Cùng sheet \"Other\" khi chọn tháng khác: SPENT $1,183.35, \"$1,033 over\". Danh sách giao dịch nhóm theo tháng July, June: ngày, tên, icon danh mục, số tiền (Purchase 0701 $1,368.65, Amazon $265.99…).",
+      "image": "assets/mobbin/copilot-category-detail-3.jpg"
+    }
+  ]
+}

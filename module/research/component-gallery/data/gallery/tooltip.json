@@ -1,0 +1,1096 @@
+{
+  "slug": "tooltip",
+  "name": "Tooltip",
+  "aliases": [
+    "Toggletip"
+  ],
+  "description": "A means of displaying a description or extra information about an element, usually on hover, but can also be on click or tap.",
+  "url": "https://component.gallery/components/tooltip/",
+  "examples": [
+    {
+      "name": "Tooltip",
+      "design_system": "A11Y Style Guide",
+      "url": "https://a11y-style-guide.com/style-guide/section-forms.html#kssref-forms-tooltips",
+      "tech": [
+        "jQuery"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Unmaintained",
+        "Open source"
+      ],
+      "image": "assets/gallery/7SqexMLURva0ExFIa6FqY1PYClfraVzu9Ucvz1UsTqU_Z12TdM3.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/sxPigkyVPKepaNQWqytOhitAIOS6CBocwewS0vB9-YY_ZpAUGk.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Ariakit",
+      "url": "https://ariakit.org/components/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/fbvX9ypKkeOimXzlYljQ3640jenXaYyabmgWHszx4bs_27qDcF.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/tooltip/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/8lzwL7EyBT9Yhb7-7jdzYVet1IVoLEnzAXTX4ZFGe-8_1e7w2o.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Aurora",
+      "url": "https://design.gccollab.ca/component/tooltips",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": null
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/tooltip/web-drGKsdVv",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/RBFeyJmOpmnpUCrzsYUKoumy3amoCmzj-Lm5Yo_FdbQ_ZskJa6.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/tooltip/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/8EWWiyMipx0vbUmovejXwByPu7b9MzAWtu4Wt5N4LO0_2j1WEY.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/tooltip",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/ZBhtEdeai0DIeVPjpW4xS-KT5KZFP75hvNGYFY9iEE0_1yMpmg.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Bolt Design System",
+      "url": "https://boltdesignsystem.com/pattern-lab/?p=viewall-components-tooltip",
+      "tech": [
+        "Sass",
+        "Twig",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/9CoVJFXC40dcejbU_g30bOwqzYZCgfweWhA3NTci8us_1Cmqn9.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Bootstrap",
+      "url": "https://getbootstrap.com/docs/4.3/components/tooltips/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/_NX-gnEwUS0ylczH4nKfpUjVzu_-WbiF1r6xWPZsrMo_cOl8X.webp"
+    },
+    {
+      "name": "Tool tip",
+      "design_system": "Brighton & Hove City Council Website pattern library",
+      "url": "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=tool-tip",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/y_kbjk4ZxW9nbvXk93FxauSPTYtvk_7A-eT32Kbe02c_1uIie5.webp"
+    },
+    {
+      "name": "Toggletip",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/toggletip/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/VrMO7HPY-Ri7-34aScYJRdNvrOgRVmOiz9WWRfNA6YU_ZXfpLY.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/tooltip/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/Goi2s-yGJ3gaoFo5MRIhlWb4NyTvFTPfQUK0tbltgbo_1ff4lj.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/Tooltip",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/9lDcflaMKjP7wUNAAOIH7-DpJXhsmUJp4PBqdBpbwEI_1iUGud.webp"
+    },
+    {
+      "name": "TooltipTabstop",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/TooltipTabstop",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/tXicpUzG7Y_dTbdW7govY5yUeGTLcHCP0k2KI68Rsiw_142RIo.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Cedar",
+      "url": "https://cedar.rei.com/components/tooltip",
+      "tech": [
+        "Vue",
+        "Sass",
+        "CSS Modules"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/bAvm4Losmn4FmB5fLbpzaKJP0O4uU43kX3yTEirZtEg_22gEC7.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/tooltip",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/ZCm0EWAQ9iKAUbcahXom0WvXLTc3I23aohR_PswlljE_20AnVR.webp"
+    },
+    {
+      "name": "Hover Card",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/hover-card",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/DFqW-9YHvnCG5RHvv_NL9oSDzmZK76Duv93h4JAeG-o_1RN26c.webp"
+    },
+    {
+      "name": "Toggle tip",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/toggle-tip",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/P4T00Rrd5HwCQF6vU-zFcFNWSvD5eGu4JHjUs7Ah0tU_8JKbs.webp"
+    },
+    {
+      "name": "Signpost",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/signpost",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/ylrmkPEGeoa3ABA0FXPLhnWmXvnXYtnfE38LYj-zIgU_2PLBS.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/tooltip",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/hbgB0QP7FVziGJ2MwMbNyy8Y-UzKoziob4_yDivCE_E_ZJLUPQ.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/messaging-tooltip--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/shPw7k32Z0uTEWZ9oJSBXcXKPPkILyLRRqpYggohUxc_Fg36U.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/tooltip/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/XUKcJHnBM-gvoQawKHHkE8UuyDttudkuHVPy48Xd1_4_Z1tCNS1.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/595266-tooltip/b/97ce1d",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/ovBp819STA-Dlcy77oYKuoQJQ0aqzxFosqr9t5BoaVU_ZQEy1D.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/tooltip/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/-ovtnctul50FpntFl_rRJJMYMDnqTg_XGN_GDkOL1sk_Z1xIcWB.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Duet Design System",
+      "url": "https://www.duetds.com/components/tooltip/",
+      "tech": [
+        "Angular",
+        "Vue",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/iAVJu1jKuzmkl4f39FvO32rs9336TOikVoFMO0dQF0g_Z2bItNS.webp"
+    },
+    {
+      "name": "Infotip",
+      "design_system": "eBay MIND Patterns",
+      "url": "https://ebay.gitbook.io/mindpatterns/disclosure/infotip",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": null
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "eBay MIND Patterns",
+      "url": "https://ebay.gitbook.io/mindpatterns/disclosure/tooltip",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": null
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/tooltip",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/nDtnSx8YRsxCcBr660PzrpII6ytAQotFFsqdmZsoQIA_Zsu1st.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/display/tooltip/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/rOqAX2J1PeXQvonZBpvZKuNbuxNTzdoJUDRKsgCic0o_nMFQt.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/817e53-tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/Hqzsw_Ie9rp30bYd14wP-PE3jwpE4QSG1mKilhG45KE_2poneX.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Evergreen",
+      "url": "https://evergreen.segment.com/components/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/Y19SQBj5bk-MpMcs405mwLwRzATnZBp2elwtSceu6YY_2nb2NR.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/components/tooltips/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/cdyYpf82FffXZGeBa28H9r7GdIDYemzgaAiKfShGUm4_TmyOm.webp"
+    },
+    {
+      "name": "Callout",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/callout",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/63jcLzLdafGvy7Fh5-J6cc3Hg05EKctsFlzug7zGRxs_223zgQ.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/tooltip",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/Nwbt7MODf3V7U_X-Qaqko9ylXx0VmFonw6QsRymqeOk_1U0pWV.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/tooltip",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/vmwBZ-PjEQttPHmRK2xcAW3xF9F6hU2sYI_52hwxarc_QiYPE.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/h68sTDXN4nM3CIotN5H74FOhYqPy0i_ZMDCPihVPhK4_2hUm02.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/tooltip",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/Jc8mqS5fb4edYrOGgL-EAKoOgdxmFM2TbD2Gjs0nFLY_Zmf4PF.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Helsinki Design System",
+      "url": "https://hds.hel.fi/components/tooltip",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/DKd8GdqZxFYY9W0olTl7n3nnsfk8PKPRiG9gA9t0cX0_SJvHa.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/tooltip",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/FbYv_1v43R06b-7UHKQpPnK32gYfo8lka5goy6wYAhg_Z1ParrY.webp"
+    },
+    {
+      "name": "Tooltip, Toggletip",
+      "design_system": "Inclusive Components",
+      "url": "https://inclusive-components.design/tooltips-toggletips/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/MpaNyk2wZp1n46AvzW5N-fzcGHes5OUkwdTPEdXxj6w_ZpHWLC.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#Tooltip",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/94FJzPYYbraqPsZK799EsWliunpYv1uAZj-HCfi6w40_yt6VU.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/tooltips/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/LYwecVwaxTxpgnbhn-yIewj6uBUVdDL6Z5aCU0tmluo_Z2sUmIQ.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/tooltips/overview",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/8c_oSvPSzdXaDCISP1Cak43RCI2kkSr0pm6m4r_TO18_Z2azMR6.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/tooltip",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/phi6Bylax7oiVtE7ss4f1wjtRr9rmo08SMkJUtq9o3M_1ucjRU.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/744f20-tooltip",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/Bv0A2Vx5aLjzn75xVFoDMCy2DohumoIsQ7iB0lKg8dg_QanDU.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/tooltip/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/CwFrMak7MVEgWQ93P2n91PFpioFY7Pbj_24gz1W9hJs_1WsMFR.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/tooltip/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/Sk8phElDfEXj-4OOkULGbrldSWHFyNujY8lng9h9Gjg_29TjRe.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/tooltip/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/TdOJ2T41kQ1GXK2cpQHcGpyltWiAuvQEHZeDSLglQJc_Z2mjkMg.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/tooltip",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/vn76Uil25CrOYZwc7NOa9wMSGlL-N_LYkIzh7Raki5A_Z1Dw6Nf.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Paste",
+      "url": "https://paste.twilio.design/components/tooltip",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/kKH0bMb2stnZGlxsapAbdBQiPypcLCd_OvB7PWUkp_w_1nVgQn.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/tooltip",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/RoLd-CPCkgernaA791NHR_WavOOz35E5D8ob5fxpQIw_1dqbvt.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Pharos",
+      "url": "https://pharos.jstor.org/components/tooltip",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/yJBbMHFiuDsyQUVEn43JZ93pKRgIBHHFRCfyWurq_UI_1yjR08.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/typography-and-content/tooltip",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/wUHeDjvbemBt7ASNkQcmNVqRDBCusVrczSOOpZEzJew_Z1b6FSE.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/7uZsY6ov1wpGvdArYGZfKustUQURSUUPP0xHWn3R11k_Z2d5GbP.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/tooltip",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/JjzXa-2_3lB7Bw9HVPjDsa2p88l20zdb36yusxwWsxU_Zn0KQu.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Radix Primitives",
+      "url": "https://radix-ui.com/primitives/docs/components/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/IS-MI2qGt9i4-QtOR7ui4BVP1UlCHSvoNTHry4eg1ZE_1znHHH.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Reach UI",
+      "url": "https://reach.tech/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Accessibility",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/2IzllVfoafr3o5KC1QbmS6gAb8rEddxd00-AWt6Nclc_dn4wr.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Red Hat design system",
+      "url": "https://ux.redhat.com/elements/tooltip/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/P_PaLLP0gcvZys7YxhDyLgD22isoZJyvwdNPPT2z9Bk_Oxhiw.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Notifications/Tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/1nvfRGQU87KYrVgZXXeFqlZchxZZRefiiKTcV7iqcqY_1tJnHP.webp"
+    },
+    {
+      "name": "Toggletip",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/toggletip/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/19g_0TzAC4RJ2_9PXYbzQJESQetbpSEACXaqLYzVsPQ_Z55vWs.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/tooltip/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/inHrpoq3TpzW_nFkOs-fI8r7u3WnBqhWg-_DOqnqZ4s_Zaa5ob.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Seeds",
+      "url": "https://sproutsocial.com/seeds/components/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/HuxN50Fny5bffY-dhiLHpx-kvabS26wUylVf4tVa0wI_Z9EOkO.webp"
+    },
+    {
+      "name": "Hover card",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/hover-card",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/_LRVVmC1pKv_pOEri2vJArHzWABNppAy_zFvGWDiGSE_Z1LUgpz.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/tooltip",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/yYop2HD7Bi48y16sVU5qgTcDX402oY0-aLxhFPrfaNQ_Y8lBK.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/tooltip",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/sOjJ9_GQ3roMnBuNHfKsZJx4hzt2oLJ1bWA8_8NgB0o_Z2aFzbw.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/tooltip/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/MjsFb78saj9zqqEDoklINE56-nuxaDTDjPn73vYfqq0_Z2dhr69.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/tooltip",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/SakY8Eq9_FPIe6lHBcllRbC7lBvbHuIJGfor6VIcsAI_1dUnqg.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Thumbprint",
+      "url": "https://thumbprint.design/components/tooltip/usage/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/-jR6iB3-NCJrk3atSgovJ8vAp2icJfJBLMMzmKyp7E8_2su12g.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/javascript.html#tooltip",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/ts4aN6nFz3QFcrT7AY3YgPIOh1V_K68s9j5tUqgG47o_6JbdI.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/tooltip/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/ICjT1SQsQf9HIRybThvYi604Nqw20v0BO2_9ptLZE0Y_ZJpYFM.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/dialogs/tooltip",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/uv7I05AOcsfS5-rxoFOS9DO1dVt5p4UbOnrv6jZbncA_Z1UfrVa.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/tooltip/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/IXKkmqA2zxLIXGqkB0g5BWR62siV_GFOzrL5cUpt_mk_1f4XqJ.webp"
+    },
+    {
+      "name": "Tooltip",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/popups/tooltip",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/9Bjkv7YneWn-CHKQlgpwkaKU5OpZKKVqluB2P6K-SSY_ZNrsdd.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

@@ -1,0 +1,62 @@
+{
+  "slug": "origin-reports",
+  "app": "Origin",
+  "flow": "Reports",
+  "platform": "ios",
+  "query": "monthly spending report by category with donut chart",
+  "url": "https://mobbin.com/flows/5831babd-f1fb-4208-aa4d-c85941313b1e",
+  "screen_count": 10,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Header \"BREAKDOWN & BUDGET\" ▾ + icon lịch. Khối CATEGORY BREAKDOWN, tab Expenses/Budget/Income (Expenses đang chọn). Donut nhiều lát, giữa \"$760 Spent this month\"; \"View by Category\" ▾. Danh sách: Other 71% of expenses $539, Shopping 17.2% $131, Groceries 9% $69, Personal care 1.6% $13; nút SEE MORE.",
+      "image": "assets/mobbin/origin-reports-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Header \"REPORTS\" ▾, icon bookmark + lọc. Khối CASH FLOW \"Last 6 months (Nov 1 - May 12)\", 3 nút đổi kiểu biểu đồ (cột âm/dương đang chọn). Cột thu (xanh) trên 0, chi (cam) dưới 0, đường chấm net, trục $8K…-$8K, JAN–MAY. Thẻ: Total income $16,867, Total expenses $22,364, Net cash flow -$5,497, Avg cash flow / mo -$785; nút VIEW TRANSACTIONS. Bắt đầu khối EXPENSES.",
+      "image": "assets/mobbin/origin-reports-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Như màn 2 nhưng chọn kiểu cột ghép: cột xanh và cam cạnh nhau mỗi tháng, trục $0–$8K. Icon lọc có badge \"1\". Thẻ 4 số giữ nguyên.",
+      "image": "assets/mobbin/origin-reports-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "CASH FLOW kiểu Sankey: \"View by Category\", banner ⓘ \"For best view of Sankey, use desktop.\" Nhánh tới OTHER $13,064.58 (58.42%), SHOPPING $2,290.06 (10.24%), PERSONAL CARE $1,694.37 (7.58%), HOUSEHOLD (bị cắt).",
+      "image": "assets/mobbin/origin-reports-4.jpg"
+    },
+    {
+      "position": 5,
+      "caption": "Cuộn tiếp Sankey: Personal care, Household $1,599.73 (7.15%), Drinks & Dining $965.11 (4.32%), Entertainment $875.67 (3.92%), Taxes $770.00 (3.44%), Groceries $730.05 (3.26%), Travel & Vacation $342.99 (1.53%), Auto & Transport $31.57 (0.14%). Dưới là thẻ 4 số tổng.",
+      "image": "assets/mobbin/origin-reports-5.jpg"
+    },
+    {
+      "position": 6,
+      "caption": "Khối EXPENSES \"Last 6 months (Nov 1 - May 12)\", nút cột/donut (cột đang chọn), \"View by Category\". Cột chồng màu theo danh mục JAN–MAY, trục $0–$9K. Thẻ: Total expenses $22,364, Avg expenses / mo $3,195; VIEW TRANSACTIONS. Bắt đầu khối INCOME.",
+      "image": "assets/mobbin/origin-reports-6.jpg"
+    },
+    {
+      "position": 7,
+      "caption": "Khối EXPENSES chuyển sang donut: nhiều lát màu, giữa \"$22,364\", không chú thích tên lát. VIEW TRANSACTIONS.",
+      "image": "assets/mobbin/origin-reports-7.jpg"
+    },
+    {
+      "position": 8,
+      "caption": "Khối INCOME \"Last 6 months\", kiểu cột (xanh) JAN–MAY, trục $0–$6K. Thẻ: Total income $16,867, Avg income / mo $2,410; VIEW TRANSACTIONS. Bắt đầu khối TRANSFERS.",
+      "image": "assets/mobbin/origin-reports-8.jpg"
+    },
+    {
+      "position": 9,
+      "caption": "INCOME kiểu donut: gần như một màu xanh, 3 lát, giữa \"$16,867\". VIEW TRANSACTIONS.",
+      "image": "assets/mobbin/origin-reports-9.jpg"
+    },
+    {
+      "position": 10,
+      "caption": "Khối TRANSFERS \"Last 6 months\": cột trên/dưới 0 (đen/xám), trục $13K…-$13K. Thẻ: Total transfer in $35,449, Total transfer out $23,430; VIEW TRANSACTIONS.",
+      "image": "assets/mobbin/origin-reports-10.jpg"
+    }
+  ]
+}

@@ -1,0 +1,973 @@
+{
+  "slug": "spinner",
+  "name": "Spinner",
+  "aliases": [
+    "Loader",
+    "Loading"
+  ],
+  "description": "A visual indicator that a process is happening in the background but the interface is not yet ready for interaction.",
+  "url": "https://component.gallery/components/spinner/",
+  "examples": [
+    {
+      "name": "Spin",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/spin",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/oC2XHOEmFqUtJha1w9TJt_huXVA6it2qHWpAXcPW5UA_ZyLKdP.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/spinner/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/2F1OGIA9caa17afQsINXoRoJZO6dXzsN4Aj9RXNt-Vw_ZTm8Ju.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Auro",
+      "url": "https://auro.alaskaair.com/components/auro/loader",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/kitsFSd7jvGEzJzYfCpofDZFuKi6aVc1QyLM3o41hBo_Z8u8L0.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/spinner/web-4rLnGgUT",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/rJSMOYstcJ7JcQYNxymo9T6zjb51_oHiMGlEjNSgw28_Z1SP51s.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/spinner/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/fA1r6Kdw8JWr1L5zxeGBksre2hM-OnQtr381TGlhZ0g_Z1AWMPx.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/spinner",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/kWiT-P05OhXwYR2sqUSs7MmaSFq5yaGUSZh2p1K6Qx8_ZG1KxK.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Bootstrap",
+      "url": "https://getbootstrap.com/docs/4.3/components/spinners/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/4CtCOKsTWA9hskq9Ohk68qFi8l-BIRlhWR4nCMWlTc8_Z1AsoKV.webp"
+    },
+    {
+      "name": "Inline loading",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/inline-loading/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/9OR6-iNEFPHqJ4UD3ha6iRlAqlYTVTz8_P-lt0GlXdk_cIIQf.webp"
+    },
+    {
+      "name": "Loading",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/loading/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/aRrf5oO2OP7K6_jdDWfR50G-mLO47V00pJnVGvdca8o_2tNjYT.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/Loader",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/mAubJ5w9Oss2KQREpqf7bYQEit4StG4PFcK6psyfzk0_1XyzwI.webp"
+    },
+    {
+      "name": "LoaderOverlay",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/LoaderOverlay",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/_nNuE_2EBVl1gpqBZ0eGnutrSttUuLwWfQMaf29yY_g_Z1XY4vi.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/spinner",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/mNf7fsseqCzGAcG77_HOU2PF7Io98SRRRJEEbXstWjg_1xBL7x.webp"
+    },
+    {
+      "name": "Progress Circle",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/progress-circle",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/Cxq-XntcNXMo79nE-wef1wjMpHbmCwxmWbs7BjYOmxg_gwj9f.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/spinner",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/gx9G_RTiTRnYdS4J3ZWosBIrWWBdueqEad7BPgXadHQ_Z6aJIh.webp"
+    },
+    {
+      "name": "Loading",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/feedback-loading--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/P04foaUnqVzH6o8gXy4p4-OcomAMV0S5AeW28gYW5Z8_1s4QEj.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/spinner/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/kq6r39KDQWgtgFaJw2VHIDnf5HkfOjU6qDxexB1_8_M_X2nGB.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/09b561-loader/b/32cf1b",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/OBFGjpLvFI7DQ68mv7AFpa0LUB-wkVNn1r_Y_YVL-t4_Z1Od8jR.webp"
+    },
+    {
+      "name": "Loading indicator",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/loading-indicator/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/x2w6h0LAvcO_sZt9PBR8thEQu-xQas3uNkcyadp5eKw_Z4JLaQ.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Duet Design System",
+      "url": "https://www.duetds.com/components/spinner/",
+      "tech": [
+        "Angular",
+        "Vue",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/0Qu-xMgJUPiF6tDGcyHTr8RP3A65i0sGsgpBqZLDRPw_5H4q8.webp"
+    },
+    {
+      "name": "Loading",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/display/loading/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/2vnGUQpZnYjs_0hnI_DLSD3x6l5U3u9dYlvzABeDweQ_Z1TmcVN.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/51201d-loader",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/Na1wkDZqxD2qHycrYz7VRWCtPi_EnDwEVNS_t20xS5c_YoFY9.webp"
+    },
+    {
+      "name": "LoadingSpinner",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/582024-loadingspinner",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/RyART_fNPJWgAOPin3xksUpWkniQPqiE2KisgUHgCOk_RhOwp.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Evergreen",
+      "url": "https://evergreen.segment.com/components/spinner",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/xgnMwrZOVYf1HwiwHIlRjN8G3wV92ly7jVy15vV5Bpg_ZWVrVy.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/components/spinner/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/Gj7FdyoRanhQebplu4SvCSx3KXUHifryYvsnK1Btqh4_Z1AhhOM.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/spinner",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/kAHCGBBsm-TJ0PSgWG23AxhsnrcroPE-LvWB_h71v0k_ZxTNS4.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/spinner",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/dgdtDkmRvXJpX-hrlzDjDGFlaefkqz52x7op6LkyMj4_PEMX3.webp"
+    },
+    {
+      "name": "Loading dots",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/loading-dots",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/aWoXNQlLpJA_8ANHNY-U-ytG6BuJB-eeXYsIQcok-ms_Z27aYJP.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/spinner",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/a2_D7pzSQ5zKhOFPeOzBlZ7VS6F49LW5ttKzxyoVZhw_ZVlCFD.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/spinner",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/nU7ZwZUsuH8zfj49bRbpCAUSxLrPRhVwE3v7JMPcCWw_Z1rQEcO.webp"
+    },
+    {
+      "name": "Loading icon",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/loading-icon/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/4ZBLligSDcTiQpYuWOPCeSBpwUbMVLOyrymLDSG440w_18dI7W.webp"
+    },
+    {
+      "name": "Circular progress",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/circular-progress",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/7VdlghCOfR4b-J3vHGihh5gt5zXc1b6VCmZWVY5_JtQ_ZGvdwN.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/spinner",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/uss8Xp7oTNe48boK9N4pyQgWdC9paaUnAKAq0QJ_HtI_QX18g.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#Spinner",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/rCTLV_jRjZwyWcmMYa4VtfxeWIwJJvMT-c1w4P_bWgs_Z2vrXsG.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/loader",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/PbbrMit2TubxSlOk7AikHROUbNsQRYjdnONBTLjD8-Q_Z1AwGw0.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/spinners/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/MlFBHeI2dArRQneIVQ4gUeC_Lh0Qfk0LKXZDjJ3p-Qw_cgOev.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Momentum Design",
+      "url": "https://momentum.design/components/spinner",
+      "tech": [
+        "React",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/BKghNOpQ6yZRvWvKUuxtf_wJX0yxKaQYkC4-0srmwxg_Z1Yn7c5.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/loader",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/KrRf75CKlw9Ve27uo4lxkXUiW-o8tBC8BUmuF435qbY_ZutPf4.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/83fdb1-loader",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/tiSUWzqXjqsN5CoEIbC6zTUkwf1jQe2C7KIzSlCG6wU_Z1wETeR.webp"
+    },
+    {
+      "name": "Progress indicator",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/progress-indicator/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/sypkZC0AoDWBaNYrd2PKkrRZIfXRiuITWtCD9Ss9u2w_1fadDH.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/spinner/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/In7kFFJQXJBvnOj3XEAF6QT8HedXfvk7bBwNiWEKiLU_ZcNCKc.webp"
+    },
+    {
+      "name": "Loading",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/loading/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/c6yQ2tKRp1jthEuGiqT3W05DE7XzSpxChM75XGMbsew_1Jg550.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/spinner",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/l6DxBAyCdl91Wbl-Gx1SlpPj5vKXbPaLzl1rrn8otaY_QkYSD.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Paste",
+      "url": "https://paste.twilio.design/components/spinner",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/X1ht8STcAzLOPFpWtsmey2SyIIi7HZ-yzm7Y2uxSA1w_Z2kl1M9.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/spinner",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/qZAA7L21NSpLirNicGLaUwtQyNIjwc4PFKy9E3xZRRY_mmXpI.webp"
+    },
+    {
+      "name": "Loading spinner",
+      "design_system": "Pharos",
+      "url": "https://pharos.jstor.org/components/loading-spinner",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/aO4PCX4VMhhCWNDzYvTPTZOBQnCn5XvxBj3wFJP-wHU_Z215dvv.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/feedback-and-status-indicators/spinner",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/SnA8XCZgyx9HXFD77l7eFiKQOo139nj0ttL9tGHIpBw_ZVEJEH.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/spinner/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/6SbdRtDpA-cGwih_AsG9nwySQB1gzVpDUzXghxpCyLI_xgVsx.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/spinner",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/L468EbqRamEYNwfkZOjVE6oBFrxJTOFOagFRcrSGhVQ_ZHgCR0.webp"
+    },
+    {
+      "name": "Circular Progress",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/circular-progress",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/HHm_MaiNXvaIXGIYofn1w9HSwWQopESO0s_DEJKF9Gw_1B5Nbq.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/spinners",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/HTe9lPJa6oIv7ItWfd0omqdX4x-VGz4HM_su9iOzSYU_1uI3t6.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Red Hat design system",
+      "url": "https://ux.redhat.com/elements/spinner/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/AD34uXNCrBLwINHTbiLA0lKtJeRPx_Ophju0k3RvBNM_AWXQR.webp"
+    },
+    {
+      "name": "Splash Animation",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Visual/SplashAnimation",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/usX6zTYIpH7SJzSxkRaux-wOmkD1XqaylT8FBAUVoO8_sVTiz.webp"
+    },
+    {
+      "name": "Progress Radial",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Visual/ProgressRadial",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/y9Nsp-R_1aBF4pUmjkcprTomFYoGzRwmpF-ExpjowQY_ZwpBFA.webp"
+    },
+    {
+      "name": "Loading indiator",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/loading-indicator/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/anqWBcYbX1SWJ5UIAlp8Jrueg2Q6Ntg_sAIMgh-2Zn8_967H9.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/loaders/spinner/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/0niGbrn4kBagCBO26wEk47CXei-lA7Rx1uhBmmivfas_Z6EhfL.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Seeds",
+      "url": "https://sproutsocial.com/seeds/components/loader",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/wH_zHOp6FqubsghebNGW3BU3FVqLOt5iGAMRoz5F98Q_IEXkP.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/loader",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/bcvGKA58x9tFDspvgSlrW3dyXCiZb481pnBUvSE11XY_D8UwW.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/spinner",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/tHz70Y8_O83HjmJHScNdLzwCpMyPeI6MoUg9-8M5wDw_Z2aBxmY.webp"
+    },
+    {
+      "name": "Progress circle",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/progress-circle/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/Pgvvr3osqOhJ4p4dasPc07VJlcHkFcW1nDGNNCElNH0_EpYSh.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Stacks",
+      "url": "https://stackoverflow.design/product/components/spinner",
+      "tech": [
+        "Stimulus"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/bJV5eI_v1qcnnixjR7fRaSwM5On5geIV6DTmHTGLLYo_Z1E8j5L.webp"
+    },
+    {
+      "name": "Loader dots",
+      "design_system": "Thumbprint",
+      "url": "https://thumbprint.design/components/loader-dots/react/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/LQyvUyfUczA-os9cKKfUMXodFsd5otMxdUgXqWkAGvk_1nnyKS.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/components.html#loader",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/Pw_VVRiQC03CGTlQL4L8WnkXbcvzJDtXY1E-GtFUPow_ZfIMgB.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/loading/spinner",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/fywVkpViRnmqT10FY0fdtTsgd8DSU90s292z3baN6IU_ZPYWuk.webp"
+    },
+    {
+      "name": "Spinner",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/spinner/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/cqPIS7ctpOn_9roSMdNVnAceYmLPBiCFAJtaC9fXtO4_157DMS.webp"
+    },
+    {
+      "name": "Loader",
+      "design_system": "West Midlands Network Design System",
+      "url": "https://designsystem.tfwm.org.uk/components/loader/",
+      "tech": [
+        "HTML",
+        "Nunjucks",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/ttGcPFhzcj5Q2hb9ks9Wds4FSEMLhHOjcMy2QpgNMhY_JGvCw.webp"
+    },
+    {
+      "name": "Loading Animation",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/indicators/loading-animation",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/Z8YqSbhgO5OxqVGQuMhgY4u6I8qPoqFZl_5G7qtxN5A_ZcOEoy.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

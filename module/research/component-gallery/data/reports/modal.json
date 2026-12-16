@@ -1,0 +1,441 @@
+{
+ "slug": "modal",
+ "updated": "2026-11-25",
+ "summary": "Lớp phủ chặn trang bên dưới, buộc người dùng trả lời trước khi làm tiếp: xác nhận quyết định, báo lỗi khẩn, nhiệm vụ ngắn. Gây gián đoạn nên dùng ít. Trên iOS: alert (tối đa 3 nút) cho vấn đề/xác nhận; action sheet cho lựa chọn liên quan hành động người dùng chủ động làm (vd huỷ bản nháp); sheet cho nhiệm vụ có nội dung riêng.",
+ "use_when": [
+  {
+   "text": "Cần phản hồi ngay, chặn tiến trình do người dùng khởi tạo; thông tin khẩn về việc đang làm (lỗi hệ thống, hậu quả hành động).",
+   "src": [
+    "carbon",
+    "atlassian"
+   ]
+  },
+  {
+   "text": "Xác nhận quyết định; hành động phá huỷ/không thể hoàn tác dùng biến thể danger.",
+   "src": [
+    "carbon",
+    "polaris"
+   ]
+  },
+  {
+   "text": "Nhiệm vụ ngắn, ít gặp, không muốn rời trang.",
+   "src": [
+    "carbon",
+    "atlassian",
+    "polaris"
+   ]
+  },
+  {
+   "text": "Tránh mất dữ liệu khi đóng view có nội dung người dùng nhập: xác nhận trước khi đóng (iOS: action sheet có lựa chọn lưu).",
+   "src": [
+    "hig-modality",
+    "hig-sheets"
+   ]
+  },
+  {
+   "text": "Hành động phá huỷ hiếm gặp và không hoàn tác được: hiện alert phòng bấm nhầm.",
+   "src": [
+    "hig-alerts"
+   ]
+  }
+ ],
+ "dont_use": [
+  {
+   "text": "Hành động phá huỷ thường gặp và hoàn tác được (xoá email, file): không cần alert.",
+   "src": [
+    "hig-alerts"
+   ]
+  },
+  {
+   "text": "Chỉ để báo thông tin, không cần hành động: dùng toast / inline notification / indicator trong ngữ cảnh.",
+   "src": [
+    "hig-alerts",
+    "carbon"
+   ]
+  },
+  {
+   "text": "Tác vụ lặp lại: làm trực tiếp trên trang. Luồng phức tạp nhiều lựa chọn, bảng lớn, nhiều bước: dùng trang riêng.",
+   "src": [
+    "carbon",
+    "atlassian",
+    "polaris"
+   ]
+  },
+  {
+   "text": "Modal mở modal khác: chỉ một modal mỗi lúc; không bao giờ hai alert cùng lúc.",
+   "src": [
+    "atlassian",
+    "polaris",
+    "hig-modality"
+   ]
+  },
+  {
+   "text": "Hiện alert khi mở app.",
+   "src": [
+    "hig-alerts"
+   ]
+  },
+  {
+   "text": "Cuộn ngang; alert iOS không nên phải cuộn.",
+   "src": [
+    "carbon",
+    "atlassian",
+    "hig-alerts"
+   ]
+  }
+ ],
+ "vs": [
+  {
+   "component": "Alert vs Action sheet (iOS)",
+   "diff": "Alert thường bất ngờ, báo vấn đề, chỉ cho xác nhận/huỷ. Action sheet cho lựa chọn liên quan hành động người dùng chủ động làm; ví dụ Mail: huỷ thư đang soạn → xoá nháp / lưu nháp. Action sheet tối đa 4 nút gồm Cancel, Cancel ở đáy, nút destructive ở đỉnh.",
+   "src": [
+    "hig-alerts",
+    "hig-action-sheets"
+   ]
+  },
+  {
+   "component": "Sheet (iOS) / bottom sheet",
+   "diff": "Sheet chỉ khi cần tiêu đề hoặc nội dung tuỳ biến; thông tin quan trọng hoặc tập lựa chọn thì dùng alert/action sheet. Sheet vuốt xuống để đóng; nếu còn thay đổi chưa lưu thì hiện action sheet xác nhận. Primer: Dialog có position narrow='bottom' thành bottom sheet trên màn hẹp.",
+   "src": [
+    "hig-sheets",
+    "primer"
+   ]
+  },
+  {
+   "component": "Toast / inline notification",
+   "diff": "Thông báo không quan trọng dùng toast/inline thay modal.",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "component": "Popup / Inline message / Spotlight (Atlassian)",
+   "diff": "Popup: thông tin nhỏ + control. Inline message: thông tin quan trọng hoặc yêu cầu hành động. Spotlight: onboarding, tính năng mới.",
+   "src": [
+    "atlassian"
+   ]
+  },
+  {
+   "component": "Full page",
+   "diff": "Nội dung vượt size large hoặc luồng phức tạp.",
+   "src": [
+    "carbon"
+   ]
+  }
+ ],
+ "anatomy": [
+  {
+   "part": "Header / Title",
+   "note": "Bắt buộc (Atlassian, h1). Cụm động từ ngắn, lặp đúng nhãn của nút mở. HIG: mô tả rõ tình huống, không dùng 'Error' trống rỗng, không quá 2 dòng.",
+   "src": [
+    "carbon",
+    "atlassian",
+    "hig-alerts"
+   ]
+  },
+  {
+   "part": "Close (x)",
+   "note": "Đóng không gửi dữ liệu. Atlassian: bắt buộc trừ ngoại lệ rất hiếm. Alert iOS không có x.",
+   "src": [
+    "carbon",
+    "atlassian"
+   ]
+  },
+  {
+   "part": "Body / message",
+   "note": "Chỉ khi thêm giá trị. Carbon: có thể đưa cả thông điệp vào title, bỏ body. Không giải thích nút nếu nhãn đã rõ (HIG).",
+   "src": [
+    "carbon",
+    "atlassian",
+    "hig-alerts"
+   ]
+  },
+  {
+   "part": "Footer / actions",
+   "note": "Hành động chính + Cancel. Alert iOS tối đa 3 nút. HIG: style destructive chỉ cho nút phá huỷ mà người dùng không chủ động chọn; có nút phá huỷ thì phải có Cancel, Cancel không làm nút mặc định.",
+   "src": [
+    "carbon",
+    "atlassian",
+    "hig-alerts",
+    "hig-alerts"
+   ]
+  },
+  {
+   "part": "Thứ tự nút",
+   "note": "Thứ tự: primary bên phải, Cancel/secondary bên trái (Carbon, Atlassian, HIG hàng ngang); xếp dọc thì nút mặc định ở trên, Cancel ở dưới (HIG).",
+   "src": [
+    "carbon",
+    "atlassian",
+    "hig-alerts"
+   ]
+  },
+  {
+   "part": "Nhãn nút",
+   "note": "Nhãn: động từ cụ thể ('Delete', 'Save', 'Erase'), tránh 'Yes/No', 'OK', 'Submit'. HIG: 'OK' chỉ cho alert thuần thông tin; nút huỷ luôn tên 'Cancel'; alert 1 nút mặc định dùng 'Done'.",
+   "src": [
+    "polaris",
+    "carbon",
+    "hig-alerts"
+   ]
+  },
+  {
+   "part": "Overlay / scrim",
+   "note": "Che trang bên dưới; Atlassian/Material: bấm scrim để đóng.",
+   "src": [
+    "carbon",
+    "atlassian",
+    "material"
+   ]
+  }
+ ],
+ "states": [
+  {
+   "state": "Open / Closed",
+   "note": "Material events: open → opened, close → closed; cancel khi bấm scrim hoặc Escape. Polaris: show, hide, aftershow, afterhide.",
+   "src": [
+    "material",
+    "polaris"
+   ]
+  },
+  {
+   "state": "Loading",
+   "note": "Load lâu: spinner + overlay trên body, primary disabled. Load ngắn: inline loading trên nút primary. Polaris: loading trên nút, hideOverlay() khi thành công.",
+   "src": [
+    "carbon",
+    "polaris"
+   ]
+  },
+  {
+   "state": "Error (validation / server)",
+   "note": "Nhập sai: modal vẫn mở, field ở error state + message inline. Lỗi server: inline notification trong modal.",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "state": "Scrolling body",
+   "note": "Header/footer cố định, body cuộn, fade ở đáy; quá nhiều thì tăng size.",
+   "src": [
+    "carbon",
+    "primer"
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "name": "variant (Carbon)",
+   "values": "passive / transactional / danger / acknowledgment / progress",
+   "note": "Acknowledgment 1 nút (thường OK). Danger: transactional với nút danger thay primary.",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "name": "size (Carbon)",
+   "values": "extra small / small / medium / large",
+   "note": "Mỗi size có max height.",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "name": "size (Polaris)",
+   "values": "small-100 / small / base / large / large-100",
+   "note": "Luôn ở giữa, không đổi vị trí.",
+   "src": [
+    "polaris"
+   ]
+  },
+  {
+   "name": "width · height · position (Primer)",
+   "values": "small / medium / large / xlarge · small / large / auto · center / left / right / bottom / fullscreen (responsive narrow/regular/wide)",
+   "note": "",
+   "src": [
+    "primer"
+   ]
+  },
+  {
+   "name": "type (Material)",
+   "values": "alert (duy nhất được ghi)",
+   "note": "Cho thông điệp quan trọng cần phản hồi: xác nhận lỗi, xác nhận hành động.",
+   "src": [
+    "material"
+   ]
+  },
+  {
+   "name": "Thành phần iOS",
+   "values": "alert / action sheet (confirmationDialog) / sheet (detent medium · large) / full-screen",
+   "note": "",
+   "src": [
+    "hig-modality",
+    "hig-sheets",
+    "hig-action-sheets"
+   ]
+  }
+ ],
+ "naming_props": {
+  "columns": [
+   "Carbon",
+   "Atlassian",
+   "Polaris",
+   "Primer",
+   "Material"
+  ],
+  "rows": [
+   {
+    "concept": "Tên component",
+    "values": [
+     "Modal",
+     "Modal dialog",
+     "s-modal",
+     "Dialog · ConfirmationDialog",
+     "md-dialog"
+    ]
+   },
+   {
+    "concept": "Tiêu đề",
+    "values": [
+     "title",
+     "Modal title · label",
+     "heading",
+     "title · subtitle",
+     "slot headline"
+    ]
+   },
+   {
+    "concept": "Nút hành động",
+    "values": [
+     "footer",
+     "Modal footer",
+     "slot primary-action · secondary-actions",
+     "footerButtons (buttonType default/primary/danger)",
+     "slot actions"
+    ]
+   },
+   {
+    "concept": "Kích thước",
+    "values": [
+     "size",
+     "width",
+     "size",
+     "width · height",
+     "CSS width/height"
+    ]
+   },
+   {
+    "concept": "Vị trí",
+    "values": [
+     "—",
+     "—",
+     "— (luôn giữa)",
+     "position",
+     "—"
+    ]
+   },
+   {
+    "concept": "Role cảnh báo",
+    "values": [
+     "danger",
+     "—",
+     "tone=critical trên nút",
+     "role=alertdialog",
+     "type=alert"
+    ]
+   },
+   {
+    "concept": "Đóng",
+    "values": [
+     "x · Esc",
+     "onClose",
+     "hideOverlay() · command=--hide",
+     "onClose(gesture)",
+     "close() · cancel"
+    ]
+   }
+  ]
+ },
+ "a11y": [
+  {
+   "text": "Chỉ mở do người dùng thao tác, không tự mở (Carbon, Polaris).",
+   "src": [
+    "carbon",
+    "polaris"
+   ]
+  },
+  {
+   "text": "Focus đầu tiên: ô nhập đầu tiên; không có ô nhập thì nút primary (Carbon). Atlassian: nút close header → nội dung → secondary → primary; đóng thì trả focus về nút mở.",
+   "src": [
+    "carbon",
+    "atlassian"
+   ]
+  },
+  {
+   "text": "Bẫy focus trong modal tới khi đóng; Material khuyên không tắt focus trap.",
+   "src": [
+    "carbon",
+    "material"
+   ]
+  },
+  {
+   "text": "Tên truy cập lấy từ title/headline; không có thì aria-label. Primer: subtitle làm aria-describedby; role alertdialog cho cảnh báo.",
+   "src": [
+    "atlassian",
+    "primer",
+    "material",
+    "polaris"
+   ]
+  },
+  {
+   "text": "Không dùng màu đơn lẻ báo mức nghiêm trọng; icon cảnh báo có label.",
+   "src": [
+    "atlassian"
+   ]
+  },
+  {
+   "text": "iOS: có cách huỷ khác ngoài nút Cancel (Esc / Command-. trên bàn phím); sheet vuốt xuống để đóng.",
+   "src": [
+    "hig-alerts",
+    "hig-sheets"
+   ]
+  }
+ ],
+ "sources": {
+  "carbon": {
+   "name": "Carbon Design System — Modal usage",
+   "url": "https://carbondesignsystem.com/components/modal/usage/"
+  },
+  "atlassian": {
+   "name": "Atlassian — Modal dialog usage",
+   "url": "https://atlassian.design/components/modal-dialog/usage"
+  },
+  "polaris": {
+   "name": "Polaris (App Home) — Modal",
+   "url": "https://shopify.dev/docs/api/app-home/web-components/overlays/modal"
+  },
+  "primer": {
+   "name": "Primer — Dialog",
+   "url": "https://primer.style/design/components/dialog"
+  },
+  "material": {
+   "name": "Material Web — Dialog docs",
+   "url": "https://github.com/material-components/material-web/blob/main/docs/components/dialog.md"
+  },
+  "hig-alerts": {
+   "name": "Apple HIG — Alerts",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+  },
+  "hig-action-sheets": {
+   "name": "Apple HIG — Action sheets",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets"
+  },
+  "hig-sheets": {
+   "name": "Apple HIG — Sheets",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+  },
+  "hig-modality": {
+   "name": "Apple HIG — Modality",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/modality"
+  }
+ },
+ "not_covered": "Không DS nào nói trực tiếp 'dùng undo snackbar thay confirm'; chỉ có HIG nói không cần alert cho xoá thường gặp và hoàn tác được. Atlassian: sizes, appearance warning/danger nằm ở tab Examples/Code chưa đọc. Primer: tab Guidelines/Accessibility (khi nào dùng, thứ tự nút, ConfirmationDialog) chưa đọc. Material m3.material.io (SPA) và Fluent chưa lấy. GOV.UK không có component modal. Gợi ý áp vào app (không phải từ nguồn): MSG-03 theo HIG nên là action sheet hoặc alert 2 nút, [Tiếp tục nhập] = cancel/an toàn, [Bỏ] = destructive (đỏ, vì người dùng chưa chủ động chọn xoá); MSG-04 là alert 1 nút, tên nút nên cụ thể thay vì 'OK'; xoá giao dịch dùng undo snackbar khớp HIG 'không cần alert cho xoá hoàn tác được'."
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "color-picker",
+  "updated": "2026-11-25",
+  "summary": "Control để chọn màu. Có hai kiểu khác hẳn nhau: picker tự do (vùng gradient + thanh hue + ô nhập hex) và swatch picker (chọn 1 trong bộ màu định sẵn). Chọn 1 trong 12 màu cố định cho danh mục là swatch picker: Fluent gọi là SwatchPicker, Spectrum là ColorSwatchPicker, Elastic là mode=\"swatch\", Lightning là biến thể swatches-only.",
+  "use_when": [
+    { "text": "Chọn màu cho brand/theme, màu biến thể sản phẩm, style UI tuỳ biến, màu biểu đồ/báo cáo.", "src": ["polaris-picker"] },
+    { "text": "Chọn 1 màu trong bộ màu cố định: ColorSwatchPicker 'hiển thị danh sách swatch và cho chọn một'; chỉ chọn đơn.", "src": ["spectrum-swatch"] },
+    { "text": "Chọn màu, ảnh hoặc pattern trong editor; dùng độc lập hoặc trong popover. Layout row tối đa 8 swatch; grid khi trên 4, tối đa 64 (8x8).", "src": ["fluent"] },
+    { "text": "Chỉ muốn đưa vài lựa chọn gợi ý: prop `swatches`, hoặc `mode=\"swatch\"` để chỉ hiện swatch, không có gradient.", "src": ["eui"] },
+    { "text": "Chỉ cần bộ màu định sẵn trong menu: biến thể Swatches Only (không summary, không popover, không tabset).", "src": ["slds"] }
+  ],
+  "dont_use": [
+    { "text": "Cần nhập hex chính xác, nhập bằng bàn phím: dùng Color field (picker + ô text có validation) thay cho color picker chỉ có palette.", "src": ["polaris-field", "polaris-picker"] },
+    { "text": "Picker gradient không dùng được với bàn phím (chỉ tới được thanh hue/alpha) và chạm kém chính xác vì ngón tay che điểm chọn.", "src": ["polaris-picker"] },
+    { "text": "Chọn bảng màu cho data-viz: dùng EuiColorPalettePicker, không dùng color picker đơn.", "src": ["eui"] },
+    { "text": "Quá nhiều swatch disabled: nên ẩn đi thay vì disable.", "src": ["fluent"] },
+    { "text": "Swatch trùng màu (kể cả khác không gian màu, vd #f00 và hsl(0,100%,50%)): làm hỏng việc chọn.", "src": ["spectrum-swatch"] }
+  ],
+  "vs": [
+    { "component": "Color field (Polaris)", "diff": "Color picker chỉ chọn trực quan; Color field ghép picker với ô nhập text có validation. Polaris khuyên dùng cặp đôi: picker cho trực giác, field cho hex chính xác.", "src": ["polaris-picker", "polaris-field"] },
+    { "component": "Color swatch (Chakra)", "diff": "ColorSwatch chỉ để xem trước màu, không phải input, không có selected.", "src": ["chakra-swatch"] },
+    { "component": "Color palette picker (Elastic)", "diff": "Chọn cả một bảng màu cho data-viz; EuiColorPaletteDisplay để hiển thị bảng màu đang dùng.", "src": ["eui"] },
+    { "component": "Radio group", "diff": "Fluent SwatchPicker layout row dùng đúng ngữ nghĩa radiogroup/radio + aria-checked: về bản chất là radio group hiển thị bằng màu.", "src": ["fluent"] },
+    { "component": "Picker tự do (Lightning Custom Only)", "diff": "Vùng HSB + thanh hue + ô Hex/R/G/B; phân biệt 'current color' (đã chọn, đã validate) và 'working color' (đang chỉnh, chưa submit).", "src": ["slds"] }
+  ],
+  "anatomy": [
+    { "part": "Container (SwatchPicker / swatch group)", "note": "Render swatch thành row hoặc grid. Cần aria-label/aria-labelledby; Spectrum mặc định 'Color swatches', nên đổi thành nhãn cụ thể (vd 'Fill color').", "src": ["fluent", "spectrum-swatch"] },
+    { "part": "Row (grid)", "note": "SwatchPickerRow role=\"row\", bắt buộc khi layout grid.", "src": ["fluent"] },
+    { "part": "Swatch", "note": "ColorSwatch: màu đặc, gradient, icon hoặc symbol; slot root (button), icon, disabledIcon. Có thêm ImageSwatch, EmptySwatch.", "src": ["fluent"] },
+    { "part": "Tooltip", "note": "Hover hiện tooltip tên màu.", "src": ["fluent"] },
+    { "part": "Summary button + input (tuỳ chọn)", "note": "Lightning base: nút swatch hiện màu hiện tại + ô hex nhập tay, mở popover; không có ở swatches-only.", "src": ["slds"] },
+    { "part": "Gradient area / hue slider / alpha slider", "note": "Chỉ ở picker tự do; không cần cho bộ 12 màu cố định.", "src": ["polaris-picker", "slds"] }
+  ],
+  "states": [
+    { "state": "rest · hover · pressed · focused", "note": "Tên state của Fluent swatch.", "src": ["fluent"] },
+    { "state": "selected · selected hover · selected pressed", "note": "Fluent liệt kê nhưng không mô tả bằng chữ selected trông thế nào (viền hay icon).", "src": ["fluent"] },
+    { "state": "disabled", "note": "Fluent swatch có `disabled` + slot disabledIcon; dùng ít. Elastic có `disabled`, `readOnly`.", "src": ["fluent", "eui"] },
+    { "state": "empty", "note": "EmptySwatch: ô trống trong grid.", "src": ["fluent"] },
+    { "state": "error / isInvalid", "note": "Chỉ có ở loại có ô nhập: Elastic `isInvalid`, Polaris color field `error`, Lightning summary error.", "src": ["eui", "polaris-field", "slds"] },
+    { "state": "Không có disabled/error", "note": "Spectrum ColorSwatchPicker và Polaris color picker không ghi disabled/invalid/read-only.", "src": ["spectrum-swatch", "polaris-picker"] }
+  ],
+  "variants": [
+    { "name": "layout", "values": "row / grid", "note": "Row ≤ 8 swatch; grid > 4, tối đa 8x8.", "src": ["fluent"] },
+    { "name": "shape", "values": "square / circular / rounded", "note": "Mặc định square.", "src": ["fluent"] },
+    { "name": "size", "values": "extraSmall 20px / small 24px / medium 28px / large 32px", "note": "Mặc định medium.", "src": ["fluent"] },
+    { "name": "spacing", "values": "small 2px / medium 4px", "note": "", "src": ["fluent"] },
+    { "name": "size · density · rounding", "values": "XS/S/M/L · compact/regular/spacious · none/default/full", "note": "Chỉ dùng rounding khi chỉ có một hàng.", "src": ["spectrum-swatch"] },
+    { "name": "mode", "values": "default / swatch / picker", "note": "swatch = chỉ swatch; Elastic mặc định là 10 màu an toàn cho người mù màu.", "src": ["eui"] },
+    { "name": "Biến thể Lightning", "values": "Base / Custom Only / Predefined Only / Swatches Only", "note": "", "src": ["slds"] }
+  ],
+  "naming_props": {
+    "columns": ["Fluent v9", "Spectrum", "Elastic", "Polaris", "Lightning"],
+    "rows": [
+      { "concept": "Tên component", "values": ["SwatchPicker · ColorSwatch", "ColorSwatchPicker · ColorSwatch", "EuiColorPicker (mode=swatch)", "s-color-picker · s-color-field", "slds-color-picker (swatches-only)"] },
+      { "concept": "Giá trị đang chọn", "values": ["selectedValue / defaultSelectedValue", "value / defaultValue", "color", "value / defaultValue", "current color"] },
+      { "concept": "Sự kiện đổi", "values": ["onSelectionChange", "onChange", "onChange", "change · input", "—"] },
+      { "concept": "Danh sách màu", "values": ["children ColorSwatch (color, value)", "children ColorSwatch (color)", "swatches", "—", "—"] },
+      { "concept": "Kích thước", "values": ["size", "size", "compressed", "—", "—"] },
+      { "concept": "Hình dạng / bo góc", "values": ["shape", "rounding", "—", "—", "—"] },
+      { "concept": "Disabled", "values": ["disabled (từng swatch)", "—", "disabled · readOnly", "— (picker) · disabled (field)", "—"] },
+      { "concept": "Nhãn a11y", "values": ["aria-label (picker + từng swatch)", "aria-label", "aria-label", "label (field)", "role=listbox/option"] }
+    ],
+    "recommendation": "Gợi ý cho TN02 BR-13 (không phải từ nguồn): làm CategoryColorPicker kiểu swatch picker, không dùng picker gradient (nguồn cho thấy gradient kém với bàn phím/chạm [polaris-picker]). Đặt prop theo Fluent: `value`/`onChange` (hoặc `selectedValue`/`onSelectionChange`), `layout` grid (12 màu nằm trong giới hạn 64 [fluent]), `shape`, `size`. Mỗi swatch có `aria-label` tên màu và nhóm có role radiogroup/radio + aria-checked [fluent]. Trạng thái selected không dựa vào màu: thêm dấu tick và viền/vòng ngoài tương phản; điều này là ý riêng vì không DS nào trong nguồn mô tả bằng chữ cách hiển thị selected."
+  },
+  "a11y": [
+    { "text": "Row: picker role=\"radiogroup\", swatch role=\"radio\" + aria-checked. Grid: role=\"grid\"/\"row\"/\"gridcell\" + aria-selected. Picker cần aria-label/aria-labelledby; mỗi swatch cần aria-label mô tả màu.", "src": ["fluent"] },
+    { "text": "Bàn phím: mũi tên chỉ di chuyển focus (row: lên/phải tiến, xuống/trái lùi; grid: 2 chiều), Space/Enter để chọn, Home/PgUp về đầu, End/PgDn về cuối, Esc thoát/đóng popup, Tab chuyển giữa các bộ màu.", "src": ["fluent"] },
+    { "text": "Lightning: swatch mũi tên trái/lên = trước, phải/xuống = sau, quay vòng; khung swatches role=\"listbox\", nút swatch role=\"option\".", "src": ["slds"] },
+    { "text": "Nhãn picker phải cụ thể (vd 'Fill color') và được bản địa hoá.", "src": ["spectrum-swatch"] },
+    { "text": "Đặt nhãn theo thứ màu tác động (vd 'Button background color'), không ghi chung chung 'Color'; khi sửa thì điền sẵn màu hiện tại.", "src": ["polaris-field", "polaris-picker"] },
+    { "text": "Elastic: bộ swatch mặc định là màu an toàn cho người mù màu; custom button phải có markup button và aria-label.", "src": ["eui"] },
+    { "text": "Không nguồn nào nói cách báo selected không dựa vào màu (tick, viền). Fluent chỉ có aria-label + tooltip là tín hiệu ngoài màu.", "src": ["fluent", "slds"] }
+  ],
+  "sources": {
+    "fluent": { "name": "Fluent UI v9 — SwatchPicker spec (GitHub)", "url": "https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-swatch-picker/library/docs/Spec.md" },
+    "spectrum-swatch": { "name": "React Spectrum — ColorSwatchPicker", "url": "https://react-spectrum.adobe.com/react-spectrum/ColorSwatchPicker.html" },
+    "eui": { "name": "Elastic UI — Color picker", "url": "https://eui.elastic.co/docs/components/forms/other/color-picker/" },
+    "polaris-picker": { "name": "Polaris (App Home) — Color picker", "url": "https://shopify.dev/docs/api/app-home/web-components/forms/color-picker" },
+    "polaris-field": { "name": "Polaris (App Home) — Color field", "url": "https://shopify.dev/docs/api/app-home/web-components/forms/color-field" },
+    "slds": { "name": "Lightning Design System — Color picker docs.mdx (GitHub)", "url": "https://raw.githubusercontent.com/salesforce-ux/design-system/master/ui/components/color-picker/docs.mdx" },
+    "chakra-swatch": { "name": "Chakra UI — Color Swatch", "url": "https://chakra-ui.com/docs/components/color-swatch" }
+  },
+  "not_covered": "Không đọc được: Visa Color selector và Sainsbury's Colour Swatch (trang rỗng), Workday Canvas Color Input (403), Lightning site và Fluent developer.microsoft.com (SPA rỗng; đã thay bằng GitHub), Spectrum swatch/swatch-group (404; đã thay bằng React Spectrum). Không DS nào mô tả bằng chữ cách hiển thị swatch selected (tick, viền, tương phản); Spectrum không nói role/bàn phím. Lightning swatches-only dùng role=\"option\" trong role=\"menu\" là ARIA không hợp lệ."
+}

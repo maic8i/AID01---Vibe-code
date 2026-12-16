@@ -1,0 +1,450 @@
+{
+  "slug": "search-input",
+  "name": "Search input",
+  "aliases": [
+    "Search"
+  ],
+  "description": "Search inputs allow users to find content by entering a search term.",
+  "url": "https://component.gallery/components/search-input/",
+  "examples": [
+    {
+      "name": "Search",
+      "design_system": "A11Y Style Guide",
+      "url": "https://a11y-style-guide.com/style-guide/section-forms.html#kssref-forms-search",
+      "tech": [
+        "jQuery"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Unmaintained",
+        "Open source"
+      ],
+      "image": "assets/gallery/C4t3jbtj4bkE4-41OKbnzJIpucVoAX1XOiPImEMb0vs_Z1yXOUQ.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "Aurora",
+      "url": "https://design.gccollab.ca/component/search",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/bYhgka_wRMuxHf5UvsBuX0sZ9vHV8iL9hFiTCPLOohY_Z2a0ah1.webp"
+    },
+    {
+      "name": "Global search",
+      "design_system": "BBC Global Experience Language",
+      "url": "https://www.bbc.co.uk/gel/guidelines/global-search",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility",
+        "Usage guidelines",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/8eKQAM7cytCuYxC5y2eHTnrAcmHeEs1f7fj-b1cLK4o_ZMTBrx.webp"
+    },
+    {
+      "name": "Local search",
+      "design_system": "BBC Global Experience Language",
+      "url": "https://www.bbc.co.uk/gel/guidelines/local-search",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility",
+        "Usage guidelines",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/fgMRdILi5ztibszu5u1FZ0WJihgiapHc2p5Jfa0ycLo_ZvbEes.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/search/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/zin5sb5AO31YQprYzKNAwNuyKVwpmd5lPiGt6GXOffs_2cYM9v.webp"
+    },
+    {
+      "name": "SearchField",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/SearchField",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/uH7kSgKH1qk70GF7mu7Gn6t-MS_YyeEat87oqhCJGlw_2kO8LY.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/form-fields-search--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/zve_KPIRYDGWHyQCvXGJRhKXztOkqtytPEeZea8_yBM_Z194lPf.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/666649-search/b/711780",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/qEw5oEgjfnlwscw6YvXcxfOJfOv7w9f4RWkIevOfQpQ_ZT4nG3.webp"
+    },
+    {
+      "name": "Search bar",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/search-bar",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/yYjB_OVBZ0C7a_t0AaU7_t_Utg_xMg0P8hCK0gKT8Zc_Z1Xa73x.webp"
+    },
+    {
+      "name": "Basic search field",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/forms/search-and-filter/search/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/l7BB9rivY07lKToKzg3PwsslEa5_OmbXEYT-9XIS0g8_cOW6W.webp"
+    },
+    {
+      "name": "Search bar",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/forms/search-and-filter/search-bar/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/nWbaiUtBnmI6C6KRi6LmLApDg-RwhKiBWQH60o3PEF8_ZmGXsr.webp"
+    },
+    {
+      "name": "Search Input",
+      "design_system": "Evergreen",
+      "url": "https://evergreen.segment.com/components/search-input",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/cUxP-AkE2ORUljGzTwIYfogs6gb626jMNnCfK4jrU1Q_1gzykY.webp"
+    },
+    {
+      "name": "Search input",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/forms/search-input/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/v5SZ80qG7XTBYFA50tmC4BSWiAKPHh9EVhGgNg6Zcig_ZifHP4.webp"
+    },
+    {
+      "name": "SearchBox",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/searchbox",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/ASntlGO-bxlZiAUvI5wzZSP52Smv18aJXaneXD9kNVs_ZskqHN.webp"
+    },
+    {
+      "name": "SearchField",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/searchfield",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/i76iASVQ2Ouxu_Ka1k3scm91d8p-UaFBIvrULRUStuc_1CNhNo.webp"
+    },
+    {
+      "name": "Search input",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/search/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/kBDNLNYOHAcFggdlTuh3IoReSoo5_Rf5B7I8JhWqSZ8_14yXgz.webp"
+    },
+    {
+      "name": "Input field with button",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/form-inputs/input-with-button/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/tcSk1Pk5cPQb7SAmzs53djmGXq_hv7a7g2KTQCamMTw_ZaAmA.webp"
+    },
+    {
+      "name": "Search box",
+      "design_system": "GOLD Design System",
+      "url": "https://gold.designsystemau.org/components/searchbox/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/TwQM0yE9Z0bkCFFrvx5gPKBPz5lefa7rHqBQuxw7ZhY_Z1lczU9.webp"
+    },
+    {
+      "name": "Search input",
+      "design_system": "Helsinki Design System",
+      "url": "https://hds.hel.fi/components/search-input",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/01p3BWPZIBjjad-qPIAM9YuCbmvmGYIfPlwspTNR7Rw_sATot.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#Search",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/lDWMF6apsm06z_CoseKYfrC4Uk4MmnlhlPhOvU2YhxE_ZkG4Ns.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/search/overview",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/7GOWw1VFHhibOWY4c2OdSrIU3CEDK4eZpQYRY1sG7_I_fV6iK.webp"
+    },
+    {
+      "name": "Search field",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/search-field",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/po3iru4QtKPfYpFhmd83gdrcRHwfMTVlyqAwMTdPULU_15zkIE.webp"
+    },
+    {
+      "name": "Input: Search",
+      "design_system": "Mozilla Protocol",
+      "url": "https://protocol.mozilla.org/components/detail/input--search.html",
+      "tech": [
+        "Handlebars",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/LXgx0uzfY4E_61jSBruHNf5Dxw9HcZstgf8CkBbZFVY_Z23IroG.webp"
+    },
+    {
+      "name": "Search Input",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/702012-search-input",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/-b6MyprPu9Af565wN38-NtxzU_A7WFm6IrWoKSrQ3lc_WvMUR.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/search",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/D_5sLexA83crXLd4C3FAXarpjMV7wDG1T178Jqwtbn4_Z32Qwu.webp"
+    },
+    {
+      "name": "Search input",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/search-input",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/zuVFgXMWlA8TbN9Kimtm6s7_rcV7iXLkaAmCw_ZzXmk_Z1elffB.webp"
+    },
+    {
+      "name": "Search field",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/forms/search-field",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/zHPUOAVn7YzsGtuk1AXFPvopZWYLB0jz05jNCk-mlj8_2wBCjw.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/search",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/COz1dz1Ag9rm_AgD-2EaltvCmfDXh0XTVKbgpdjm9g8_uSz34.webp"
+    },
+    {
+      "name": "Search",
+      "design_system": "United States Web Design System",
+      "url": "https://designsystem.digital.gov/components/search/",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/kgVRH9fDtJ0Xifr7IcXNXfu6Gb63TaMe9LT5kqQop6w_2kezvN.webp"
+    },
+    {
+      "name": "Search input",
+      "design_system": "Wise Design",
+      "url": "https://wise.design/components/search-input",
+      "tech": [
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/EIEY5epmuI7QCA_5DWlV3tDfI-ooyfWdxbPrReT6b8Y_ZRjQoF.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

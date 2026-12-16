@@ -1,0 +1,22 @@
+{
+  "slug": "monarch-delete-transaction",
+  "app": "Monarch",
+  "flow": "Deleting a transaction",
+  "platform": "ios",
+  "query": "expense tracker deleting a transaction with undo",
+  "url": "https://mobbin.com/flows/c17353e4-5f17-46f9-87f7-b70f2adb5b5a",
+  "screen_count": 2,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Chi tiết giao dịch Salary, menu \"…\" mở: Split, Edit merchant, Mark recurring, Create rule, Duplicate, Delete transaction (chữ đỏ + icon thùng rác, cuối menu)",
+      "image": "assets/mobbin/monarch-delete-transaction-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sau khi xoá: về Transactions, chỉ còn \"Burger king $5.00\" ngày July 9, 2025; không thấy toast hay Hoàn tác",
+      "image": "assets/mobbin/monarch-delete-transaction-2.jpg"
+    }
+  ]
+}

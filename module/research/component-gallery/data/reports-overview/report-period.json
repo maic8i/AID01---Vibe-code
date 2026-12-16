@@ -1,0 +1,30 @@
+{
+  "slug": "report-period",
+  "flow": "Chuyển kỳ báo cáo (TN03 · UC3)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "lloyds-date-range"
+  ],
+  "summary": "Chỉ một flow: Lloyds dùng ‹ kỳ › ở header, nút sau mờ ở kỳ hiện tại, chip so với kỳ trước bằng mũi tên + chữ. Kiểu kỳ (7/30 ngày, chu kỳ) ngoài phạm vi TN03.",
+  "common_good": [],
+  "common_bad": [],
+  "differences": [],
+  "recommendations": [
+    {
+      "text": "SCR-09 #1: ‹ Tháng m/yyyy ›, nút sau disabled ở tháng hiện tại; không cần sheet chọn kiểu kỳ.",
+      "ev": [
+        "lloyds-date-range:1",
+        "lloyds-date-range:4"
+      ]
+    },
+    {
+      "text": "Chip so sánh kiểu Lloyds nhưng thêm % (BR-23) và MSG-20 cho tháng đang diễn ra.",
+      "ev": [
+        "lloyds-date-range:1"
+      ]
+    }
+  ],
+  "recommendations_note": "Chỉ 1 flow nên không có phần chung/khác. Tổng hợp của mình; không phải từ nguồn.",
+  "not_covered": "Không có ví dụ: tháng trống MSG-18, lùi tới tháng đầu tiên có giao dịch (BR-21)."
+}

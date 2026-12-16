@@ -1,0 +1,104 @@
+{
+  "slug": "finch-export-data",
+  "updated": "2026-11-25",
+  "states_legend": "Số = màn thấy state đó · — = thấy màn nhưng không có · ? = flow không chụp tới",
+  "sources": {},
+  "purpose": "Xuất dữ liệu, kèm cảnh báo trước khi xuất.",
+  "summary": "Sheet xác nhận có câu cảnh báo về file (\"not a backup file…\") trước nút Export — cùng kiểu với MSG-26 (nhắc trước khi xuất). Bấm Export thì nút đổi thành vòng xoay. Không chụp share sheet hay lỗi.",
+  "steps": [
+    {
+      "step": "Your data → Export data",
+      "screen": 1,
+      "note": ""
+    },
+    {
+      "step": "Sheet cảnh báo + Export",
+      "screen": 2,
+      "note": ""
+    },
+    {
+      "step": "Đang tạo",
+      "screen": 3,
+      "note": "Nút thành spinner"
+    }
+  ],
+  "states": [
+    {
+      "state": "Cảnh báo trước khi xuất",
+      "value": "2"
+    },
+    {
+      "state": "Đang tạo file",
+      "value": "3"
+    },
+    {
+      "state": "Share sheet",
+      "value": "?"
+    },
+    {
+      "state": "Lỗi",
+      "value": "?"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Cảnh báo trước khi xuất",
+      "value": "Câu \"Warning: …\" trên nút Export",
+      "ev": [
+        "finch-export-data:2",
+        "component:alert"
+      ]
+    },
+    {
+      "name": "Loading",
+      "value": "Nút thành vòng xoay",
+      "ev": [
+        "finch-export-data:3",
+        "component:spinner"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Nói rõ giới hạn của file ngay trước khi xuất — cùng mục đích MSG-26 (nhắc dữ liệu nhạy cảm, lần đầu).",
+      "ev": [
+        "finch-export-data:2"
+      ]
+    },
+    {
+      "text": "Nút chuyển sang loading tại chỗ, không mở màn mới.",
+      "ev": [
+        "finch-export-data:3"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Nút thu lại chỉ còn vòng xoay, mất chữ; không thấy khoá nút × hay báo tiến trình bằng chữ.",
+      "ev": [
+        "finch-export-data:3"
+      ]
+    },
+    {
+      "text": "Cảnh báo hiện mọi lần (không thấy dấu \"chỉ lần đầu\"); MSG-26 chỉ hiện một lần.",
+      "ev": [
+        "finch-export-data:2"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Cảnh báo",
+      "value": "Warning: This is not a backup file…"
+    }
+  ],
+  "a11y": [
+    {
+      "text": "Nút loading không còn nhãn chữ.",
+      "ev": [
+        "finch-export-data:3"
+      ]
+    }
+  ],
+  "not_covered": "Không chụp: share sheet, lỗi, kết quả sau xuất."
+}

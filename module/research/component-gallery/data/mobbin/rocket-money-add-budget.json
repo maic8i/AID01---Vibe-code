@@ -1,0 +1,42 @@
+{
+  "slug": "rocket-money-add-budget",
+  "app": "Rocket Money",
+  "flow": "Adding a budget",
+  "platform": "ios",
+  "query": "budgeting app over budget warning",
+  "url": "https://mobbin.com/flows/191dce99-d2af-4c33-98a1-8f3d157ba922",
+  "screen_count": 6,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Budget: thẻ \"Everything Else\" $91 over (vòng tiến độ + chấm cam cảnh báo) mở ra danh sách danh mục; link \"Add Budget\"",
+      "image": "assets/mobbin/rocket-money-add-budget-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet \"Add a Category Budget\": nhóm Recommended (Auto & Transport $382 Average, Dining & Drinks $697 Average) rồi Other Categories, mỗi dòng có mức trung bình",
+      "image": "assets/mobbin/rocket-money-add-budget-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Sheet đặt hạn mức Dining & Drinks: số lớn $697 điền sẵn từ mức trung bình, nút −/+; Bills/Spending/Savings Target; biểu đồ cột Jul–Sep có đường hạn mức kéo được; nút Save",
+      "image": "assets/mobbin/rocket-money-add-budget-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Đã chỉnh lên $800 bằng nút +; đường hạn mức trên biểu đồ dịch theo",
+      "image": "assets/mobbin/rocket-money-add-budget-4.jpg"
+    },
+    {
+      "position": 5,
+      "caption": "Về Budget: toast \"Successfully created budget.\"; thẻ Spending \"$455 left to spend\" + thanh tiến độ, nhãn \"$45/day for 10d\"; Savings Target \"At Risk\"",
+      "image": "assets/mobbin/rocket-money-add-budget-5.jpg"
+    },
+    {
+      "position": 6,
+      "caption": "Cuộn xuống Category Budgets: Dining & Drinks $241, \"$559 left to spend\" (vòng tiến độ xanh dương), Everything Else $799, \"$104 over\" có chấm cam",
+      "image": "assets/mobbin/rocket-money-add-budget-6.jpg"
+    }
+  ]
+}

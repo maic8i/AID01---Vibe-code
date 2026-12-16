@@ -1,0 +1,644 @@
+{
+  "slug": "datepicker",
+  "name": "Datepicker",
+  "aliases": [
+    "Calendar",
+    "Datetime picker"
+  ],
+  "description": "A visual way to choose a date using a calendar view.",
+  "url": "https://component.gallery/components/datepicker/",
+  "examples": [
+    {
+      "name": "Date picker",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/date-picker",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/6WHljIAYcB30KzHmsvYsqlgncrpa5P8eltqL31s4aPA_ZoweTi.webp"
+    },
+    {
+      "name": "Date time picker",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/datetime-picker/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/ySP-MOT4xATE-jWPjj-b8_DYeSE_XfmZR1N9pkPLNVo_Z1FvNR0.webp"
+    },
+    {
+      "name": "Calendar",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/calendar/web-DDIY8XIe",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/Rnfr-R1Y4zKi3C6svk-bmC13fs1JwyNJmFfrq8lY8Sg_1eUr1I.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/datepicker/web-QqbdTkly",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/Cxgyc_gjLDKafrAbzbDOhqxEESCUr7uSs2MjOpBZJLc_Z1TIGYg.webp"
+    },
+    {
+      "name": "Scrollable calendar",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/scrollable-calendar/web-d4kJ1LSd",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/pSmcoQnRFg7ohCz0SiML2u9II9bsXBo4TQAP_Hu1-aY_2a8gq4.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/datepicker/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/xnIlaNwPBsu22Fk5PxzpNWHw5_i-0BEuKFU9HObyp50_AkKX9.webp"
+    },
+    {
+      "name": "DatePicker3",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#datetime2/date-picker3",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/xzdCLBoIodLHCztfy2UInqkA8fHtPQNsNfv8qevpL_A_20Lu6N.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/date-picker/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/oo1zJ-25Q44w8xOhHkE_5NkuvGiogLVWQ6sP5ZDu5hs_ZWXN50.webp"
+    },
+    {
+      "name": "Date Picker",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/datepicker",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/MqWy2rsVLiUuhiIH7y10U9hh37MnmF9XGTQ7faA0sIQ_Z27rpC1.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/datepicker/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/_zCoKZVIpbeA7JsCVabL6G8yHE4oHwHrGYd5jR0tziE_Z2b6JeJ.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/date-picker/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/-6YBl2SoGx5Mc6HD1vJkSes3RqEBETVb-J4b8qIcF7c_1lE8U9.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/date-picker",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/rTLcCoMxg7XMpcYNJ8DFc7y0eEw5FqJcv3vQkF5UB2E_Z2tNLS0.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/forms/date-and-time/date-picker/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/H3GgJaNSEuSlUpQ-l3HuxWH3jmAWJweXWtAxuu6-Yt4_Z8Dn0z.webp"
+    },
+    {
+      "name": "Date picker range",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/forms/date-and-time/date-picker-range/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/6KFidwWSrBjZR_n7YfQtBYNanFMYpPhnyB_3whD3qxk_6qQte.webp"
+    },
+    {
+      "name": "Super date picker",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/forms/date-and-time/super-date-picker/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/hXm6_AVH-IRK60T6c7QJg9Rj2sBCtc4JeRX9koFhHHM_ZwdAi.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/185f64-datepicker",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/K67lRa1Cwp7QTj-heio4l4Zng3TErx5MSjW9m1Mubt4_2qPITL.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/components/datepicker/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/Kb6OpyTdcd--R3g2zVDAchTq52-PHLDXIIBVu-IOYYU_23Md4L.webp"
+    },
+    {
+      "name": "DatePicker",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/datepicker",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/kts_2GqnEPAqFs7ygpuZiVuLmyN2q9a0YwwzNH4Yk6I_x937e.webp"
+    },
+    {
+      "name": "Calendar",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/calendar",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/o7N_uHgqdI80SxX_e2gJfEqf5jTcEz-zXcbWlELBAkE_1PGb8L.webp"
+    },
+    {
+      "name": "DatePicker",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/datepicker",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/QVdDjqJYE_GSuY1u37iUZNEg3zVOE8e5hFs3v22bUw0_ZyOBD4.webp"
+    },
+    {
+      "name": "DateRange",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/daterange",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/2n0lditYYYR6qWaBnrOJbe6ISk0B-T4I0w22blU4WE4_2eIeYx.webp"
+    },
+    {
+      "name": "Calendar",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/calendar",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/OW1G5GygULn9SIjz5OL_lsr1zI2HYyMXp0yHoJE7TF4_ZlEPGs.webp"
+    },
+    {
+      "name": "Range Calendar",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/range-calendar",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/89JRlmSG1hLi3Hl-nX-zhd_ZELGEKQXa-AFDyBjqH2g_Z1gs01O.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/datepicker",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/B_g2J9nqwwJR9YpHkulPwOy_F09iDZ0R67wUcFoQ4uU_ZNG3wS.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/datepickers/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/gZ0k69oelyGC63txWpjujA42HZi1O6w1iHfKbW1QiQA_2etJlt.webp"
+    },
+    {
+      "name": "Datetime Picker",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/datetime-picker/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/hv6URzsVAMxcx-QnxCC9g0g9k9YeDNZ5ToVJKx5gCXo_Z2aqiPY.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/date-pickers/overview",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/UlQ4_7dgxbkBTPuOqsNO3eSNptF4XGBJ47BiJIcyZ7g_ziqLd.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/date-picker",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/i4IXwDvcrlRnKexcUsp8UlsibpLMPXoD9yowqeCNVXw_RUx8N.webp"
+    },
+    {
+      "name": "Datepicker Input",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/30e5a5-datepicker-input",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/QYomTBAiZEkfPCtm8BQtkpw2oePe3rZlcxQcWMCTN7o_Z1FLRf2.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "No Style Design System",
+      "url": "https://nostyle.onrender.com/components/date-picker",
+      "tech": [
+        "Sass",
+        "jQuery"
+      ],
+      "features": [
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/q-frbJOXYiZbAyuFupA1KcITBOS39EquZqkhuBc9W1s_ZYuPzJ.webp"
+    },
+    {
+      "name": "Calendar",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/calendar/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/lTAKDiyLDxEthow1U7akPGLh0Lti3LmST9TfT4QIkMI_Z4CSyd.webp"
+    },
+    {
+      "name": "Appointment picker",
+      "design_system": "Nucleus Design System",
+      "url": "https://britishgas.design/docs/components/ns-appointment-picker",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/wdTxakCPPViePN_HOADXfAJAs3jqzAi-XriPtz7K3Cc_fLS9C.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "Nucleus Design System",
+      "url": "https://britishgas.design/docs/components/ns-datepicker",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/KQZ5Ilm-0OMUiGEqdDMqdRWYTAYwNIMZjPkPbndHAzI_Zlvzop.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/date-picker",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/G2xhxAeHliSXnDsCMq8P9gwlCIFHfFlb5p0I_JIIN14_Z1aJJk3.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/date-and-time/date-picker",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/dBftf7XT6l5_JOgBU9x162y0E9O5C8Y7Ca8mqDOrdw0_17xWdm.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/forms/date-picker",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/A5si424C0T2XX3W_3-yBLL6S40t5I5VNcyHqFof1u7M_Z1VYDU9.webp"
+    },
+    {
+      "name": "Date",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/date",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/g6lWFYwSnRpuaoRZucIsv8ZQ2V94OkN0JvXLbzX6Ql4_vJ7VB.webp"
+    },
+    {
+      "name": "Date Picker",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Interactive/DatePicker",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/dSBwc65aJGPFQEGQVsDmtq_HJXKyqaAvyd5dPDnlHpQ_ZVLwwM.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/date-picker/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/k3ydcP077uIbqrELbVXeFt6S_gDuqIhhCDD8W6MrHiU_Zi0OdM.webp"
+    },
+    {
+      "name": "Date picker",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/date-picker/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/Vix4FsRebdJ4a_rHwrV4x0RG1BJHtmrfb7KuYXjBQeU_1rQCJB.webp"
+    },
+    {
+      "name": "Month Picker",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/monthpicker",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/ILt1z_m_wLsENMJZKmX32MM0dlxLns5mb6uMbchFZaY_ZWfQ25.webp"
+    },
+    {
+      "name": "Calendar",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/calendar",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/gVV775Q9gpJnU7yoYoYvGkjagrauMNNqB4jb81vknok_ZbSOs8.webp"
+    },
+    {
+      "name": "Datepicker",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/date-picker",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/5CfV6OD_bfex0f92AHDKGUECEvVfUdBg31X-jpPJCrU_Z2rBsK8.webp"
+    },
+    {
+      "name": "Date selector",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/date-selector/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/jYCRkKLsww9XwuD1lu300cHqAs7OpqaMNx5FVtu0tfY_afoJQ.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "rocket-money-add-transaction",
+  "app": "Rocket Money",
+  "flow": "Adding a transaction",
+  "platform": "ios",
+  "query": "expense tracker app adding an expense",
+  "url": "https://mobbin.com/flows/4a244717-e90d-49db-87ae-c3a92e21a6df",
+  "screen_count": 4,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Sổ giao dịch: search bar, nhóm theo tháng kèm tổng chi; thu có dấu \"+\"",
+      "image": "assets/mobbin/rocket-money-add-transaction-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Form trống: Spend/Income segmented, Name*, Date* (mặc định hôm nay), Amount*, Category (dropdown)",
+      "image": "assets/mobbin/rocket-money-add-transaction-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Form đã điền: Name, Date, Amount $42, Category có icon; các ô có nút xoá (x)",
+      "image": "assets/mobbin/rocket-money-add-transaction-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Quay về sổ: toast \"Created Venmo - Shoo Shoo · 2025-10-01: $42.00\"",
+      "image": "assets/mobbin/rocket-money-add-transaction-4.jpg"
+    }
+  ]
+}

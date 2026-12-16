@@ -1,0 +1,250 @@
+{
+  "slug": "rocket-money-delete-category",
+  "updated": "2026-11-25",
+  "purpose": "Xoá một danh mục tuỳ chỉnh từ màn sửa danh mục.",
+  "summary": "Link \"Delete Category\" ở đáy màn sửa mở popup \"cannot be undone\"; giao dịch tự trả về danh mục gốc thay vì cho chọn danh mục nhận hoặc ẩn (trái BR-15 / MSG-12). Xoá xong có toast nêu tên và empty state có nút tạo mới.",
+  "steps": [
+    {
+      "step": "Danh sách danh mục tuỳ chỉnh",
+      "screen": 1,
+      "note": "Tab Categories chỉ có \"Holiday Gifts\" + nút \"New Category\"; banner: danh mục mặc định không sửa được."
+    },
+    {
+      "step": "Mở Edit Category",
+      "screen": 2,
+      "note": "Name*, Category Color, Icon, Category Group*, checkbox Tax Deductible; \"Save Updates\" + link \"Delete Category\" ở đáy."
+    },
+    {
+      "step": "Xác nhận xoá",
+      "screen": 3,
+      "note": "Popup \"Delete Holiday Gifts Category\", nút \"Yes, Delete\" và \"Got it, thanks\", nút X góc."
+    },
+    {
+      "step": "Sau khi xoá",
+      "screen": 4,
+      "note": "Về danh sách: empty state + nút New Category; toast xanh \"Successfully deleted the category, Holiday Gifts\"."
+    }
+  ],
+  "states": [
+    {
+      "state": "Danh sách có danh mục",
+      "value": "1"
+    },
+    {
+      "state": "Form sửa",
+      "value": "2"
+    },
+    {
+      "state": "Popup xác nhận",
+      "value": "3"
+    },
+    {
+      "state": "Toast thành công",
+      "value": "4"
+    },
+    {
+      "state": "Empty state danh sách",
+      "value": "4"
+    },
+    {
+      "state": "Chọn danh mục nhận giao dịch (MSG-12)",
+      "value": "—"
+    },
+    {
+      "state": "Ẩn thay vì xoá",
+      "value": "—"
+    },
+    {
+      "state": "Hoàn tác",
+      "value": "—"
+    },
+    {
+      "state": "Lỗi xoá",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Vị trí nút xoá",
+      "value": "Link chữ gạch chân dưới nút Save, chỉ có ở màn sửa",
+      "ev": [
+        "rocket-money-delete-category:2"
+      ]
+    },
+    {
+      "name": "Xác nhận",
+      "value": "Popup giữa màn, tiêu đề có tên danh mục, nêu \"cannot be undone\" và hệ quả với giao dịch",
+      "ev": [
+        "rocket-money-delete-category:3",
+        "component:modal"
+      ]
+    },
+    {
+      "name": "Giao dịch của danh mục bị xoá",
+      "value": "Tự trả về danh mục gốc",
+      "ev": [
+        "rocket-money-delete-category:3"
+      ]
+    },
+    {
+      "name": "Phản hồi sau xoá",
+      "value": "Toast nền xanh có icon tick, nêu tên danh mục",
+      "ev": [
+        "rocket-money-delete-category:4",
+        "component:toast"
+      ]
+    },
+    {
+      "name": "Danh mục mặc định",
+      "value": "Không hiện trong danh sách sửa, có banner giải thích",
+      "ev": [
+        "rocket-money-delete-category:1",
+        "component:alert"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Xoá là link chữ ở đáy màn sửa, tách khỏi nút chính: khớp SCR-06 #6 \"Button text, chỉ có khi sửa\".",
+      "ev": [
+        "rocket-money-delete-category:2",
+        "component:button"
+      ]
+    },
+    {
+      "text": "Popup nêu tên danh mục và nói rõ chuyện gì xảy ra với giao dịch. MSG-11 / MSG-12 cũng nêu \"{tên}\"; nên giữ câu hệ quả.",
+      "ev": [
+        "rocket-money-delete-category:3",
+        "component:modal"
+      ]
+    },
+    {
+      "text": "Toast thành công nhắc lại tên danh mục vừa xoá, có icon tick.",
+      "ev": [
+        "rocket-money-delete-category:4",
+        "component:toast"
+      ]
+    },
+    {
+      "text": "Xoá hết thì hiện empty state có minh hoạ, câu giải thích và nút \"New Category\", không để màn trắng.",
+      "ev": [
+        "rocket-money-delete-category:4",
+        "component:empty-state"
+      ]
+    },
+    {
+      "text": "Banner giải thích vì sao danh mục mặc định không có ở đây. Tương tự BR-16 (\"Khác\" không xoá) nên có lời giải thích chỗ thiếu nút Xoá.",
+      "ev": [
+        "rocket-money-delete-category:1",
+        "component:alert"
+      ]
+    },
+    {
+      "text": "Màu danh mục hiện cả swatch lẫn tên màu (\"Fig Jam\"); trường bắt buộc có dấu *.",
+      "ev": [
+        "rocket-money-delete-category:2",
+        "component:text-input"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Giao dịch tự \"reset to their original category\", người dùng không chọn được nơi nhận và không có lựa chọn ẩn. BR-15 / MSG-12 cần [Chọn danh mục nhận] [Ẩn thay vì xoá] [Huỷ] khi danh mục đã có giao dịch.",
+      "ev": [
+        "rocket-money-delete-category:3"
+      ]
+    },
+    {
+      "text": "Popup không nói số giao dịch bị ảnh hưởng. MSG-12 cần \"đang có {n} giao dịch\".",
+      "ev": [
+        "rocket-money-delete-category:3"
+      ]
+    },
+    {
+      "text": "Nút huỷ ghi \"Got it, thanks\": đọc như đồng ý, không rõ là huỷ. MSG-11 dùng [Huỷ] [Xoá].",
+      "ev": [
+        "rocket-money-delete-category:3",
+        "component:modal",
+        "component:button"
+      ]
+    },
+    {
+      "text": "\"Yes, Delete\" là nút đen đặc, nổi nhất popup, không đánh dấu nguy hiểm. Gợi ý nút Xoá dùng màu destructive, Huỷ là nút phụ (không phải từ nguồn).",
+      "ev": [
+        "rocket-money-delete-category:3",
+        "component:button"
+      ]
+    },
+    {
+      "text": "Không có Hoàn tác trên toast trong khi popup nói \"cannot be undone\": bấm nhầm là mất.",
+      "ev": [
+        "rocket-money-delete-category:3",
+        "rocket-money-delete-category:4",
+        "component:toast"
+      ]
+    },
+    {
+      "text": "Toast đè lên banner info ở đáy màn 4, hai thông báo chồng nhau.",
+      "ev": [
+        "rocket-money-delete-category:4",
+        "component:toast"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Màn quản lý",
+      "value": "Categories, Tags & Rules"
+    },
+    {
+      "concept": "Thêm",
+      "value": "New Category"
+    },
+    {
+      "concept": "Màn sửa",
+      "value": "Edit Category"
+    },
+    {
+      "concept": "Lưu",
+      "value": "Save Updates"
+    },
+    {
+      "concept": "Xoá",
+      "value": "Delete Category"
+    },
+    {
+      "concept": "Xác nhận / huỷ",
+      "value": "Yes, Delete / Got it, thanks"
+    },
+    {
+      "concept": "Nhóm loại",
+      "value": "Category Group (Expenses)"
+    }
+  ],
+  "naming_note": "\"Category Group\" (Expenses) tương ứng loại Chi/Thu của SRS; ở đây là trường sửa được, còn BR-13 không cho đổi loại sau khi tạo.",
+  "a11y": [
+    {
+      "text": "Toast có icon tick ngoài màu xanh.",
+      "ev": [
+        "rocket-money-delete-category:4",
+        "component:toast"
+      ]
+    },
+    {
+      "text": "Popup có nút X đóng ngoài 2 nút.",
+      "ev": [
+        "rocket-money-delete-category:3",
+        "component:modal"
+      ]
+    },
+    {
+      "text": "Màu danh mục có tên chữ, không chỉ swatch.",
+      "ev": [
+        "rocket-money-delete-category:2"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp: danh mục chưa có giao dịch vs đã có (popup có đổi không), số giao dịch, lỗi khi xoá, toast tự tắt sau bao lâu, xoá danh mục mặc định. Category Group có đổi được sau khi tạo hay không chưa thấy (chỉ thấy dropdown)."
+}

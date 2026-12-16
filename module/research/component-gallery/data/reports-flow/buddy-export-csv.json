@@ -1,0 +1,197 @@
+{
+  "slug": "buddy-export-csv",
+  "updated": "2026-11-25",
+  "purpose": "Xuất giao dịch trong một khoảng ngày ra file .csv rồi chia sẻ qua share sheet iOS.",
+  "summary": "Gần SCR-11 nhất: màn riêng có From/To, dòng đếm \"FOUND 13 TRANSACTIONS\", một nút EXPORT mở thẳng share sheet hệ điều hành. 3 chạm từ Tools (PRD 1.3). Không thấy lối tắt khoảng (BR-29), chọn loại chi/thu (BR-30), tên file theo khoảng (BR-34), trạng thái 0 giao dịch / đang tạo / lỗi.",
+  "steps": [
+    {
+      "step": "Vào Tools",
+      "screen": 1,
+      "note": "Thẻ Export data trong lưới Tools, mô tả \"Export your transactions to .csv\"."
+    },
+    {
+      "step": "Chọn khoảng và xem trước",
+      "screen": 2,
+      "note": "From 01 Dec 2023, To 31 Dec 2023, Budget; \"FOUND 13 TRANSACTIONS\"; nút EXPORT."
+    },
+    {
+      "step": "Chia sẻ file",
+      "screen": 3,
+      "note": "Share sheet: buddy_export, Text Document · 703 bytes; AirDrop, Mail, Save to Files…"
+    }
+  ],
+  "states": [
+    {
+      "state": "CHON_DU_LIEU (có số giao dịch)",
+      "value": "2"
+    },
+    {
+      "state": "Lối tắt khoảng Tháng này/Tháng trước/Năm nay/Tất cả (BR-29)",
+      "value": "—"
+    },
+    {
+      "state": "Chọn loại Tất cả/Chỉ chi/Chỉ thu (BR-30)",
+      "value": "—"
+    },
+    {
+      "state": "DANG_CHIA_SE (share sheet)",
+      "value": "3"
+    },
+    {
+      "state": "KHONG_CO_GIAO_DICH (MSG-21, nút disabled)",
+      "value": "?"
+    },
+    {
+      "state": "DANG_TAO_FILE (\"Đang tạo file…\")",
+      "value": "?"
+    },
+    {
+      "state": "LOI (MSG-23/24)",
+      "value": "?"
+    },
+    {
+      "state": "Từ > đến (MSG-22)",
+      "value": "?"
+    },
+    {
+      "state": "Toast MSG-25 sau xuất",
+      "value": "?"
+    },
+    {
+      "state": "Cảnh báo lần đầu MSG-26",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Lối vào",
+      "value": "Thẻ Export data trong tab Tools (cùng Passcode, Reset data)",
+      "ev": [
+        "buddy-export-csv:1"
+      ]
+    },
+    {
+      "name": "Chọn khoảng",
+      "value": "Hai dòng From/To có icon lịch, hiển thị ngày đầy đủ \"01 Dec 2023\"",
+      "ev": [
+        "buddy-export-csv:2",
+        "component:datepicker",
+        "component:list"
+      ]
+    },
+    {
+      "name": "Xem trước",
+      "value": "Dòng chữ hoa \"FOUND 13 TRANSACTIONS\" ngay trên nút",
+      "ev": [
+        "buddy-export-csv:2"
+      ]
+    },
+    {
+      "name": "Hành động chính",
+      "value": "Nút đen full-width EXPORT",
+      "ev": [
+        "buddy-export-csv:2",
+        "component:button"
+      ]
+    },
+    {
+      "name": "Nhận file",
+      "value": "Share sheet iOS, file \"buddy_export\" · 703 bytes",
+      "ev": [
+        "buddy-export-csv:3"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Số giao dịch hiện ngay trên nút Xuất (\"FOUND 13 TRANSACTIONS\"): đúng tinh thần dòng xem trước \"Sẽ xuất {n} giao dịch\" của SCR-11 và US1.1.",
+      "ev": [
+        "buddy-export-csv:2"
+      ]
+    },
+    {
+      "text": "Xuất mở thẳng share sheet hệ điều hành, người dùng tự chọn nơi lưu (Save to Files, Mail, AirDrop): khớp US1.2 và nguyên tắc PRD 4 \"người dùng chọn nơi lưu\".",
+      "ev": [
+        "buddy-export-csv:3"
+      ]
+    },
+    {
+      "text": "Mô tả đầu màn nói rõ mở được bằng Excel, Numbers, Google Spreadsheets: khớp \"biết trước sẽ nhận gì\" (PRD 4), gần phần mô tả cột file của SCR-11.",
+      "ev": [
+        "buddy-export-csv:2"
+      ]
+    },
+    {
+      "text": "Từ Tools tới share sheet chỉ 2 chạm (thẻ Export data, EXPORT): đạt mục tiêu ≤ 3 chạm (PRD 1.3).",
+      "ev": [
+        "buddy-export-csv:1",
+        "buddy-export-csv:2",
+        "buddy-export-csv:3"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Chỉ có From/To, không có chip lối tắt Tháng này/Tháng trước/Năm nay/Tất cả (BR-29, US1.1).",
+      "ev": [
+        "buddy-export-csv:2",
+        "component:datepicker"
+      ]
+    },
+    {
+      "text": "Không thấy chọn loại Tất cả/Chỉ chi/Chỉ thu (BR-30); dòng Budget là khái niệm riêng của Buddy, không có trong SCR-11.",
+      "ev": [
+        "buddy-export-csv:2",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "text": "Tên file \"buddy_export\" không thể hiện khoảng ngày; BR-34 yêu cầu `chi-tieu_{yyyymmdd}-{yyyymmdd}.csv`.",
+      "ev": [
+        "buddy-export-csv:3"
+      ]
+    },
+    {
+      "text": "Share sheet ghi \"Text Document\", không thấy đuôi .csv ở tên hiển thị. Gợi ý đặt rõ đuôi .csv để Excel/Sheets nhận đúng (không phải từ nguồn).",
+      "ev": [
+        "buddy-export-csv:3"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Xuất dữ liệu",
+      "value": "Export data / EXPORT"
+    },
+    {
+      "concept": "Từ / Đến",
+      "value": "From / To"
+    },
+    {
+      "concept": "Sẽ xuất {n} giao dịch",
+      "value": "FOUND {n} TRANSACTIONS"
+    },
+    {
+      "concept": "Lưu vào Tệp",
+      "value": "Save to Files"
+    }
+  ],
+  "naming_note": "\"FOUND … TRANSACTIONS\" là đếm kết quả, chưa kèm khoảng ngày như \"Sẽ xuất {n} giao dịch, từ … đến …\" (SCR-11).",
+  "a11y": [
+    {
+      "text": "Nút EXPORT có nhãn chữ, tương phản cao (chữ trắng trên nền đen).",
+      "ev": [
+        "buddy-export-csv:2"
+      ]
+    },
+    {
+      "text": "Dòng \"FOUND 13 TRANSACTIONS\" chữ xám nhỏ, viết hoa toàn bộ; độ tương phản và việc trình đọc màn hình có thông báo khi số đổi không xác định được từ ảnh.",
+      "ev": [
+        "buddy-export-csv:2"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp màn chọn ngày (picker), khoảng 0 giao dịch, nút disabled, trạng thái đang tạo file, lỗi, đóng share sheet, toast sau xuất, cảnh báo lần đầu MSG-26, toggle kèm danh mục/ngân sách (BR-37). Không thấy nội dung file nên không kiểm được BR-31..33 (BOM, cột, thoát ký tự)."
+}

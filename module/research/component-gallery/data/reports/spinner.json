@@ -1,0 +1,75 @@
+{
+  "slug": "spinner",
+  "updated": "2026-11-25",
+  "summary": "Vòng xoay báo hệ thống đang xử lý, không biết còn bao lâu (indeterminate). Bắt đầu từ hành động người dùng, biến mất khi xong. Trong nút dùng prop loading của Button; biết tiến độ thì dùng progress bar; biết hình dạng nội dung thì dùng skeleton.",
+  "use_when": [
+    { "text": "Tác vụ bất đồng bộ: fetch, gọi API, lưu, xử lý; chờ quá 500 ms (Polaris) / quá 1 giây (Atlassian) / 1–5 giây (PatternFly).", "src": ["polaris", "atl", "pf"] },
+    { "text": "Hành động không xong ngay nhưng xử lý ngắn; sau khi bấm nút primary/secondary, trong modal, khi tạo/sửa/xoá (Carbon Inline loading).", "src": ["carbon-inline"] },
+    { "text": "Sang trang/bước mới khi cấu trúc chưa tải; dữ liệu chưa biết số lượng và hình dạng.", "src": ["pf"] },
+    { "text": "Cả trang hoặc vùng chính đang xử lý sau submit/save, chờ quá 3 giây (Carbon Loading).", "src": ["carbon-loading"] }
+  ],
+  "dont_use": [
+    { "text": "Trong nút: dùng prop loading của button (Polaris) / LoadingButton (Atlassian).", "src": ["polaris", "atl"] },
+    { "text": "Biết tiến độ hoặc thời lượng; chờ quá 5 giây: dùng progress bar. Không dùng spinner thay progress bar.", "src": ["polaris", "pf"] },
+    { "text": "Tải toàn trang, nội dung hiện dần, card/dropdown đè lên trang: dùng skeleton.", "src": ["carbon-inline", "carbon-loading", "pf"] },
+    { "text": "Nhiều spinner cùng lúc: chỉ một spinner trên trang; 50+ dòng bảng thì tốn hiệu năng.", "src": ["atl", "carbon-loading", "polaris"] },
+    { "text": "Tải dưới 1 giây / dưới 500 ms: gây chớp.", "src": ["pf", "polaris"] }
+  ],
+  "vs": [
+    { "component": "Progress bar / determinate", "diff": "Spinner chỉ indeterminate, không hiện % hay thời gian còn lại. Spectrum ProgressCircle có cả determinate (value) và isIndeterminate.", "src": ["polaris", "pf", "rs-pc"] },
+    { "component": "Skeleton", "diff": "Spinner khi chưa biết hình dạng dữ liệu (form), dễ thất bại/empty, hoặc tải nền/inline. Skeleton khi biết trước layout, tải toàn trang.", "src": ["pf", "carbon-inline"] },
+    { "component": "Inline loading vs Loading (Carbon)", "diff": "Inline loading: thay chỗ nội dung, có nhãn + 4 state (inactive/active/finished/error). Loading: large (overlay chặn tương tác) hoặc small (gần trigger, không overlay).", "src": ["carbon-inline", "carbon-loading"] },
+    { "component": "Loading button", "diff": "Atlassian: spinner phủ lên nút qua LoadingButton. Polaris: prop loading của button.", "src": ["atl", "polaris"] }
+  ],
+  "anatomy": [
+    { "part": "Loading indicator / status", "note": "Icon tròn có animation báo tiến trình đang chạy.", "src": ["carbon-loading", "carbon-inline"] },
+    { "part": "Label (tuỳ chọn)", "note": "Khuyến khích: active mô tả hành động ('Saving …'), finished cập nhật ('Saved'), error báo lỗi. Polaris: ghép s-text 'Saving...' cạnh spinner.", "src": ["carbon-inline", "polaris"] },
+    { "part": "Overlay", "note": "Chỉ Carbon Loading large: nền bán trong suốt chặn mọi tương tác. Atlassian: spinner đè nội dung thì áp token opacity.loading cho container.", "src": ["carbon-loading", "atl"] }
+  ],
+  "states": [
+    { "state": "Inactive", "note": "Không tải, không hiện gì.", "src": ["carbon-inline", "carbon-loading"] },
+    { "state": "Active", "note": "Đang xử lý. Disable các phần tử liên quan (vd Cancel) đến khi xong/lỗi; nút submit giữ disabled để chặn bấm lặp.", "src": ["carbon-inline", "carbon-inline-a11y", "carbon-loading"] },
+    { "state": "Finished", "note": "Thành công; hiện 1,5 giây rồi gọi onSuccess (refetch, đóng modal, reset form).", "src": ["carbon-inline"] },
+    { "state": "Error", "note": "Thất bại; component về inactive, hiện inline notification hoặc lỗi form.", "src": ["carbon-inline"] },
+    { "state": "Timeout / cancel", "note": "Polaris spinner không có timeout, error, cancel sẵn: tự thêm logic timeout và nút Cancel.", "src": ["polaris"] },
+    { "state": "Reduced motion", "note": "Atlassian: spinner không theo reduced motion (spinner đứng yên trông như treo). Paste: tôn trọng prefers-reduced-motion. Hai nguồn trái nhau.", "src": ["atl", "paste"] }
+  ],
+  "variants": [
+    { "name": "size", "values": "base (mặc định) / large / large-100", "note": "base inline; large vùng; large-100 toàn trang.", "src": ["polaris"] },
+    { "name": "size", "values": "xsmall … xlarge (hoặc số)", "note": "Khuyên medium.", "src": ["atl-code"] },
+    { "name": "size", "values": "large (mặc định) / small", "note": "small inline, gần nút, không overlay.", "src": ["carbon-loading"] },
+    { "name": "size", "values": "extra small / small / medium / large", "note": "Theo cỡ icon.", "src": ["pf"] },
+    { "name": "size", "values": "S / M (mặc định) / L", "note": "staticColor white/black cho nền màu.", "src": ["rs-pc"] },
+    { "name": "appearance", "values": "inherit / invert", "note": "invert khi nằm trên nền khác scheme.", "src": ["atl-code"] }
+  ],
+  "naming_props": {
+    "columns": ["Carbon (InlineLoading)", "Atlassian", "Polaris", "Paste", "Spectrum (ProgressCircle)"],
+    "rows": [
+      { "concept": "Tên component", "values": ["InlineLoading · Loading", "Spinner · LoadingButton", "s-spinner (+ button loading)", "Spinner", "ProgressCircle"] },
+      { "concept": "Nhãn a11y", "values": ["(text hiển thị / SVG title)", "label", "accessibilityLabel", "title + decorative", "aria-label / aria-labelledby"] },
+      { "concept": "Trạng thái", "values": ["inactive / active / finished / error", "—", "—", "—", "value · isIndeterminate"] },
+      { "concept": "Kích thước", "values": ["small / large (Loading)", "size", "size", "size (icon token)", "size"] },
+      { "concept": "Delay", "values": ["—", "delay (cho chờ lâu, không để chống chớp)", "—", "—", "—"] }
+    ],
+    "recommendation": "Gợi ý cho nút 'Xuất CSV' (TN04) (không phải từ nguồn): không đặt spinner rời mà dùng state loading của Button [polaris, atl]; mô hình state theo Carbon InlineLoading inactive → active ('Đang tạo file…') → finished/error [carbon-inline]. Khi active: khoá các input liên quan và giữ nút disabled để chặn bấm lặp [carbon-inline, carbon-inline-a11y]. Đọc tiến trình: đưa chữ 'Đang tạo file…' vào vùng aria-live=\"polite\" như Carbon [carbon-inline-a11y], spinner có label theo loại tiến trình ('processing') [atl]. Gợi ý đặt prop `loading`, `loadingLabel`, `disabled`; thêm timeout + thông báo lỗi tự làm [polaris]."
+  },
+  "a11y": [
+    { "text": "Luôn có nhãn: Atlassian label ('loading', 'submitting', 'processing'); Polaris accessibilityLabel nêu cái gì đang tải; Spectrum bắt buộc aria-label; Paste phải set decorative rõ ràng.", "src": ["atl", "polaris", "rs-pc", "paste"] },
+    { "text": "Carbon InlineLoading: aria-live='polite' đọc chữ trạng thái; không có chữ thì dùng 'loading'; SVG title active/finished/error.", "src": ["carbon-inline-a11y"] },
+    { "text": "Không thao tác bàn phím được; tạm disable component phụ thuộc đến khi lỗi hoặc xong.", "src": ["carbon-inline-a11y"] },
+    { "text": "Ghép spinner với chữ trạng thái hiển thị ('Saving...'); xong thì báo thành công/lỗi rõ ràng.", "src": ["polaris"] },
+    { "text": "Reduced motion: Atlassian miễn (để không trông như treo), Paste thì tôn trọng.", "src": ["atl", "paste"] }
+  ],
+  "sources": {
+    "carbon-inline": { "name": "Carbon — Inline loading usage", "url": "https://carbondesignsystem.com/components/inline-loading/usage/" },
+    "carbon-inline-a11y": { "name": "Carbon — Inline loading accessibility", "url": "https://carbondesignsystem.com/components/inline-loading/accessibility/" },
+    "carbon-loading": { "name": "Carbon — Loading usage", "url": "https://carbondesignsystem.com/components/loading/usage/" },
+    "atl": { "name": "Atlassian — Spinner usage", "url": "https://atlassian.design/components/spinner/usage" },
+    "atl-code": { "name": "Atlassian — Spinner code", "url": "https://atlassian.design/components/spinner/code" },
+    "pf": { "name": "PatternFly — Spinner design guidelines", "url": "https://www.patternfly.org/components/spinner/design-guidelines" },
+    "polaris": { "name": "Polaris (App Home) — Spinner", "url": "https://shopify.dev/docs/api/app-home/web-components/feedback-and-status-indicators/spinner" },
+    "paste": { "name": "Paste (Twilio) — Spinner docs (GitHub mdx)", "url": "https://github.com/twilio-labs/paste/blob/main/packages/paste-website/src/pages/components/spinner/index.mdx" },
+    "rs-pc": { "name": "React Spectrum — ProgressCircle", "url": "https://react-spectrum.adobe.com/react-spectrum/ProgressCircle.html" }
+  },
+  "not_covered": "spectrum.adobe.com/page/progress-circle (404), đã dùng React Spectrum thay. Tab Accessibility của Carbon Loading, PatternFly spinner (ARIA, text) chưa đọc. Chưa đọc docs Button loading của Polaris/Atlassian/Paste. Không nguồn nào nêu role='status' hay cách đọc tiến trình theo % cho tác vụ xuất file."
+}

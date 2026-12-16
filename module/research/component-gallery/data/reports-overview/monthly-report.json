@@ -1,0 +1,91 @@
+{
+  "slug": "monthly-report",
+  "flow": "Xem báo cáo tháng (TN03 · UC1)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "origin-reports",
+    "copilot-category-detail"
+  ],
+  "summary": "Origin có màn Breakdown gần SCR-09 nhất: donut với tổng ở giữa, tab Expenses/Budget/Income, danh sách danh mục giảm dần kèm tiền và \"x% of expenses\". Copilot liệt kê danh mục kèm chi và ngân sách (thanh tiến độ) nhưng không có %. Không app nào có so sánh tháng trước, ghi chú tháng chưa kết thúc hay biểu đồ chi theo ngày.",
+  "common_good": [
+    {
+      "text": "Tổng chi của tháng nằm đầu màn, trước danh sách (\"$760 Spent this month\", \"$2,383 spent in Aug\").",
+      "ev": [
+        "origin-reports:1",
+        "copilot-category-detail:1"
+      ]
+    },
+    {
+      "text": "Danh sách danh mục xếp theo số tiền giảm dần.",
+      "ev": [
+        "origin-reports:1",
+        "copilot-category-detail:1"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không có chênh lệch so với tháng trước (US1.1 AC02, BR-23).",
+      "ev": [
+        "origin-reports:1",
+        "copilot-category-detail:1"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Phần trăm cơ cấu",
+      "better": "origin-reports",
+      "text": "Origin ghi \"71% of expenses\" từng dòng; Copilot không có %.",
+      "ev": [
+        "origin-reports:1",
+        "copilot-category-detail:1"
+      ]
+    },
+    {
+      "aspect": "Trạng thái ngân sách trong báo cáo",
+      "better": "copilot-category-detail",
+      "text": "Copilot có cột BUDGET + thanh tiến độ (đỏ khi vượt) ngay trong bảng; Origin tách ra tab Budget.",
+      "ev": [
+        "copilot-category-detail:1",
+        "origin-reports:1"
+      ]
+    },
+    {
+      "aspect": "Chuyển Chi/Thu",
+      "better": "origin-reports",
+      "text": "Origin có tab Expenses/Budget/Income; Copilot chỉ thấy chi.",
+      "ev": [
+        "origin-reports:1"
+      ]
+    },
+    {
+      "aspect": "Donut gom \"Còn lại\"",
+      "better": null,
+      "text": "Donut 6 tháng của Origin hơn 10 lát, không gom (trái BR-25); donut của Copilot nhỏ, không nhãn.",
+      "ev": [
+        "origin-reports:7",
+        "copilot-category-detail:1"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "SCR-09 theo Origin màn 1: donut tổng ở giữa + danh sách tiền và %; thêm cột trạng thái ngân sách như Copilot (BR-27), kèm nhãn chữ.",
+      "ev": [
+        "origin-reports:1",
+        "copilot-category-detail:1",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "text": "Thẻ tóm tắt thu/chi/còn lại + \"▲/▼ {tiền} ({x}%) so với tháng {m}\" và MSG-20 phải tự thiết kế.",
+      "ev": [
+        "component:badge"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ report flow và SRS TN03; không phải từ nguồn.",
+  "not_covered": "Không flow nào chụp: so sánh tháng trước, MSG-20, biểu đồ chi theo ngày + trung bình (US1.3), chạm lát \"Còn lại\", màn trống MSG-17/18/19, skeleton."
+}

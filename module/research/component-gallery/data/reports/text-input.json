@@ -1,0 +1,90 @@
+{
+  "slug": "text-input",
+  "updated": "2026-11-25",
+  "summary": "Ô nhập một dòng chữ tự do: tên, email, số điện thoại, mã. Luôn đi kèm label hiển thị; helper text và thông báo lỗi nằm ngoài ô.",
+  "use_when": [
+    { "text": "Dữ liệu không đoán trước được, không liệt kê sẵn được thành danh sách lựa chọn.", "src": ["carbon"] },
+    { "text": "Câu trả lời chỉ một dòng (tên, số điện thoại, postcode, mã tham chiếu).", "src": ["govuk", "primer"] },
+    { "text": "Dữ liệu người dùng nhớ sẵn, gõ tay nhanh hơn chọn qua control phức tạp.", "src": ["carbon"] }
+  ],
+  "dont_use": [
+    { "text": "Lựa chọn nằm trong danh sách cố định: dùng Select, Radio group, Dropdown. Gõ tự do dễ sinh lỗi.", "src": ["carbon"] },
+    { "text": "Câu trả lời nhiều dòng: dùng Textarea.", "src": ["govuk", "fluent", "carbon"] },
+    { "text": "Cần giới hạn độ dài hiển thị cho người dùng: dùng Character count thay vì maxlength (maxlength cắt ngầm, công cụ hỗ trợ đọc kém).", "src": ["govuk"] }
+  ],
+  "vs": [
+    { "component": "Textarea", "diff": "Nhiều dòng, chiều cao thay đổi, có tay kéo resize và bộ đếm ký tự; không có chế độ password.", "src": ["carbon", "govuk"] },
+    { "component": "Select / Dropdown / Radio", "diff": "Chọn từ danh sách cố định. Ưu tiên dùng khi các lựa chọn biết trước.", "src": ["carbon"] },
+    { "component": "Number input", "diff": "GOV.UK khuyên không dùng type=\"number\" (cuộn chuột làm đổi số, không báo khi nhập chữ); dùng text input + inputmode=\"numeric\" hoặc \"decimal\".", "src": ["govuk"] },
+    { "component": "Search", "diff": "Trong Material đây chỉ là type=\"search\" của cùng component Text field, không tách component riêng.", "src": ["material"] },
+    { "component": "Autocomplete / Combobox", "diff": "Primer tách thành component riêng (Autocomplete, TextInputWithTokens) khi có danh sách gợi ý hoặc nhiều giá trị dạng token.", "src": ["primer"] }
+  ],
+  "anatomy": [
+    { "part": "Label", "note": "Bắt buộc, hiển thị, đặt trên ô. Sentence case, ngắn, không dấu hai chấm.", "src": ["carbon", "govuk", "atlassian"] },
+    { "part": "Field (container)", "note": "Viền đạt tương phản non-text 3:1.", "src": ["carbon"] },
+    { "part": "Value", "note": "Nội dung người dùng nhập.", "src": ["carbon"] },
+    { "part": "Placeholder", "note": "Tuỳ chọn, chỉ là gợi ý phụ. Không thay label, không chứa thông tin quan trọng: biến mất khi gõ, một số screen reader bỏ qua, màu mặc định hay trượt tương phản.", "src": ["govuk", "carbon", "fluent", "material"] },
+    { "part": "Helper text / hint", "note": "Một câu ngắn dưới label/ô, không chứa link. Thông báo lỗi thay vào chỗ helper text.", "src": ["govuk", "carbon", "material"] },
+    { "part": "Leading / trailing (icon, prefix, suffix)", "note": "Chỉ thứ không tương tác (icon, ký hiệu £, %). Hành động thì dùng slot riêng (Primer trailingAction). Prefix/suffix bị screen reader bỏ qua nên đơn vị phải nói trong label.", "src": ["primer", "atlassian", "govuk", "material"] },
+    { "part": "Character counter", "note": "Material tự hiện khi đặt maxLength (dạng 5 / 10).", "src": ["material"] },
+    { "part": "Error / validation message", "note": "Nằm dưới ô, nối bằng aria-describedby, có tiền tố ẩn \"Error:\".", "src": ["govuk", "primer", "atlassian"] }
+  ],
+  "states": [
+    { "state": "Enabled / default", "note": "Chưa tương tác.", "src": ["carbon", "material"] },
+    { "state": "Hover", "note": "Atlassian appearance=\"subtle\" chỉ hiện viền khi hover.", "src": ["atlassian"] },
+    { "state": "Focus", "note": "Tab hoặc click vào. Material đổi active indicator / outline sang màu primary.", "src": ["carbon", "material"] },
+    { "state": "Active / typing · Populated", "note": "Đang gõ / đã có giá trị. Material: label nổi lên khi focus hoặc có giá trị.", "src": ["carbon", "material"] },
+    { "state": "Error / invalid", "note": "Sai định dạng, trống khi bắt buộc, lỗi hệ thống. Viền đỏ + icon + message; chặn submit.", "src": ["carbon", "material", "primer", "atlassian", "govuk"] },
+    { "state": "Warning", "note": "Ngoại lệ nhưng chưa phải lỗi.", "src": ["carbon"] },
+    { "state": "Success / valid", "note": "Primer validationStatus=\"success\"; Atlassian ValidMessage.", "src": ["primer", "atlassian"] },
+    { "state": "Disabled", "note": "Không focus được, screen reader bỏ qua, không cần đạt tương phản. Atlassian khuyên hạn chế, ưu tiên validation.", "src": ["carbon", "material", "atlassian"] },
+    { "state": "Read-only", "note": "Xem được, không sửa. Vẫn focus được, screen reader đọc được, phải đạt tương phản. Dùng thay disabled khi nội dung cần đọc. Material: bỏ qua khi validate.", "src": ["carbon", "material", "atlassian"] },
+    { "state": "Required", "note": "Material thêm * vào label. Carbon: đánh dấu phía ít hơn ((optional) hoặc (required)).", "src": ["material", "carbon", "atlassian"] },
+    { "state": "Loading", "note": "Spinner thay vào vị trí icon, không làm xô layout; có loaderText cho screen reader.", "src": ["primer"] },
+    { "state": "Skeleton", "note": "Lúc trang đang tải.", "src": ["carbon"] }
+  ],
+  "variants": [
+    { "name": "Style", "values": "Filled / Outlined", "note": "Cùng props và hành vi, chỉ khác hình.", "src": ["material"] },
+    { "name": "Style", "values": "Default / Fluid", "note": "Fluid: label và helper nằm trong ô, ô dính sát nhau; helper qua tooltip.", "src": ["carbon"] },
+    { "name": "Appearance", "values": "standard / subtle / none", "note": "none bỏ hết style và thiếu tương tác accessible.", "src": ["atlassian"] },
+    { "name": "Size", "values": "xs 24 · sm 32 · md 40 (mặc định) · lg 48 px", "note": "\"When in doubt, use the medium size.\"", "src": ["carbon"] },
+    { "name": "Size", "values": "small / medium / large", "note": "Small cho chỗ chật, large cho vùng thoáng.", "src": ["primer"] },
+    { "name": "Size", "values": "isCompact (boolean)", "note": "", "src": ["atlassian"] },
+    { "name": "Width", "values": "fluid mặc định; cố định 20/10/5/4/3/2 ký tự", "note": "Độ rộng ô gợi ý độ dài câu trả lời (postcode → ô ngắn).", "src": ["govuk", "fluent"] },
+    { "name": "Type", "values": "text, email, password, tel, url, search, number", "note": "Password: ẩn ký tự + nút hiện/ẩn, kèm helper ghi rõ yêu cầu.", "src": ["material", "carbon"] },
+    { "name": "Monospace", "values": "boolean", "note": "Cho token, mã, config.", "src": ["primer", "atlassian"] }
+  ],
+  "naming_props": {
+    "columns": ["Material Web", "Primer React", "Atlassian"],
+    "rows": [
+      { "concept": "Lỗi", "values": ["error + errorText", "validationStatus=\"error\"", "isInvalid"] },
+      { "concept": "Disabled", "values": ["disabled", "disabled (native)", "isDisabled"] },
+      { "concept": "Read-only", "values": ["readOnly", "readOnly (native)", "isReadOnly"] },
+      { "concept": "Bắt buộc", "values": ["required", "FormControl required", "isRequired"] },
+      { "concept": "Helper text", "values": ["supportingText", "FormControl.Caption", "Field helperMessage"] },
+      { "concept": "Icon / nội dung trước", "values": ["slot leading-icon · prefixText", "leadingVisual", "elemBeforeInput"] },
+      { "concept": "Icon / nội dung sau", "values": ["slot trailing-icon · suffixText", "trailingVisual · trailingAction", "elemAfterInput"] },
+      { "concept": "Kích thước", "values": ["—", "size", "isCompact"] },
+      { "concept": "Giới hạn ký tự", "values": ["maxLength (hiện counter)", "characterLimit", "Form character counter"] },
+      { "concept": "Đang tải", "values": ["—", "loading", "—"] }
+    ],
+    "recommendation": "Gợi ý cho Figma (không phải từ nguồn): tên component \"Text input\"; variant state = enabled | hover | focus | disabled | read-only; tách validation = none | error | warning | success thành trục riêng vì error có thể đi cùng focus; size = sm | md | lg; boolean showLabel, showHelperText, showLeadingIcon, showTrailingIcon; text property label, helperText, placeholder, value."
+  },
+  "a11y": [
+    { "text": "Luôn có label hiển thị nối với ô; chỉ dùng aria-label khi thật sự không có label.", "src": ["carbon", "primer", "material"] },
+    { "text": "Helper text và lỗi nối bằng aria-describedby.", "src": ["govuk"] },
+    { "text": "Đặt autocomplete đúng mục đích (WCAG 2.2 1.3.5) và spellcheck=\"false\" cho tên, email, mã.", "src": ["govuk"] },
+    { "text": "Không chặn copy/paste.", "src": ["govuk"] },
+    { "text": "Ưu tiên read-only thay disabled khi người dùng vẫn cần đọc nội dung.", "src": ["carbon"] },
+    { "text": "Không lồng phần tử tương tác vào trong ô (trừ slot action riêng có aria-label).", "src": ["atlassian", "primer"] }
+  ],
+  "sources": {
+    "carbon": { "name": "Carbon Design System — Text input usage", "url": "https://carbondesignsystem.com/components/text-input/usage/" },
+    "govuk": { "name": "GOV.UK Design System — Text input", "url": "https://design-system.service.gov.uk/components/text-input/" },
+    "material": { "name": "Material Web — Text field docs", "url": "https://github.com/material-components/material-web/blob/main/docs/components/text-field.md" },
+    "primer": { "name": "Primer — TextInput", "url": "https://primer.style/design/components/text-input" },
+    "atlassian": { "name": "Atlassian — Textfield (examples, code)", "url": "https://atlassian.design/components/textfield/code" },
+    "fluent": { "name": "Fluent 2 — Input usage", "url": "https://fluent2.microsoft.design/components/web/react/core/input/usage" }
+  },
+  "not_covered": "Spectrum (404) và trang m3.material.io (không render được nội dung) chưa lấy được. Fluent chỉ có phần usage, chưa có props/states."
+}

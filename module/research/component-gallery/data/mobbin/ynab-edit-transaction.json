@@ -1,0 +1,27 @@
+{
+  "slug": "ynab-edit-transaction",
+  "app": "YNAB",
+  "flow": "Transaction detail",
+  "platform": "ios",
+  "query": "editing a transaction in expense tracker app",
+  "url": "https://mobbin.com/flows/84b710b3-d1e7-4826-b6ce-d3808713efea",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Sổ tài khoản Daily: nhóm theo ngày, mỗi dòng tên + danh mục (emoji) + số tiền âm",
+      "image": "assets/mobbin/ynab-edit-transaction-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Chạm \"Pets\" mở sheet \"Transaction\" đã điền sẵn: segmented − Outflow / + Inflow, số tiền đỏ −$200.00, Payee, Category, Account, Date, Cleared, Flag, memo, Repeat; nút Cancel",
+      "image": "assets/mobbin/ynab-edit-transaction-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Cuộn xuống: nút \"Delete Transaction\" chữ đỏ ở cuối form, nút \"Save\" nổi góc phải",
+      "image": "assets/mobbin/ynab-edit-transaction-3.jpg"
+    }
+  ]
+}

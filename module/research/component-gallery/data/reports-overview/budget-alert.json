@@ -1,0 +1,66 @@
+{
+  "slug": "budget-alert",
+  "flow": "Cảnh báo ngân sách (TN02 · UC3)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "brex-budget-alert",
+    "vivid-set-limit"
+  ],
+  "summary": "Mobbin không có flow nào chụp được lúc cảnh báo bật lên sau khi lưu giao dịch (MSG-15/16). Hai flow gần nhất là phần cấu hình: Brex bật cảnh báo mặc định 80% kèm số tiền tương ứng; Vivid hứa \"notifications if exceeded\" ngay khi đặt hạn mức. Nội dung banner, nút \"Xem ngân sách\", tự ẩn 5 giây phải tự thiết kế (theo report component alert).",
+  "common_good": [
+    {
+      "text": "Người dùng biết trước sẽ được cảnh báo, ngay tại chỗ đặt hạn mức.",
+      "ev": [
+        "brex-budget-alert:7",
+        "vivid-set-limit:1"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không chụp nội dung cảnh báo thực tế khi chạm mốc.",
+      "ev": [
+        "brex-budget-alert:7",
+        "vivid-set-limit:7"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Mốc 80%",
+      "better": "brex-budget-alert",
+      "text": "Brex mặc định 80% và ghi \"Notify at 80%\"; Vivid chỉ nói \"if exceeded\".",
+      "ev": [
+        "brex-budget-alert:3",
+        "vivid-set-limit:1"
+      ]
+    },
+    {
+      "aspect": "Trạng thái vượt trên thẻ",
+      "better": null,
+      "text": "Vivid chỉ đổi thanh sang đỏ, không chữ; Brex không chụp thẻ tiến độ.",
+      "ev": [
+        "vivid-set-limit:7"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Không cho người dùng chỉnh mốc (BR-18 cố định 80/100); hiện câu \"Bạn sẽ được báo khi chi tới 80% và khi vượt\" ở SCR-08.",
+      "ev": [
+        "brex-budget-alert:3",
+        "vivid-set-limit:1"
+      ]
+    },
+    {
+      "text": "MSG-15/16: nêu danh mục + số còn lại / số vượt bằng chữ, 1 nút \"Xem ngân sách\", không chặn lưu (US3.1 AC04).",
+      "ev": [
+        "component:alert",
+        "component:toast"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ 2 report flow, SRS TN02 UC-06 và report component alert; không phải từ nguồn.",
+  "not_covered": "Chưa có ví dụ: banner trong app ngay sau khi lưu giao dịch, chỉ báo 1 lần/mốc/tháng, vượt cả 2 mốc chỉ hiện MSG-16, không báo khi ghi bù tháng trước."
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "search-input",
+  "updated": "2026-11-25",
+  "summary": "Ô nhập để tìm/lọc một tập nội dung: icon kính lúp, field, nút xoá (hiện khi có chữ). Có 2 kiểu chạy: tìm ngay khi gõ (lọc live) hoặc gõ xong bấm Enter/nút Search. Không dùng cho nhập liệu form hay autocomplete chọn giá trị.",
+  "use_when": [
+    { "text": "Tìm hoặc lọc nội dung trong một vùng/danh sách.", "src": ["gestalt", "polaris"] },
+    { "text": "Dữ liệu lớn, phức tạp. Phạm vi: global, trang, hoặc trong component (vd bảng).", "src": ["carbon"] },
+    { "text": "Lọc live danh sách, quick find (sản phẩm, khách hàng, đơn).", "src": ["polaris", "pf"] },
+    { "text": "iOS: search field cho phép tìm trong một tập nội dung; inline đặt trên list nó tìm, có thể ghim lên toolbar khi cuộn.", "src": ["apple-sf"] }
+  ],
+  "dont_use": [
+    { "text": "Ít dữ liệu, tìm được trong một view.", "src": ["carbon"] },
+    { "text": "Nhập liệu form: dùng TextField / text field.", "src": ["gestalt", "polaris"] },
+    { "text": "Autocomplete chọn giá trị: dùng ComboBox.", "src": ["gestalt"] },
+    { "text": "Giấu sau IconButton khi đủ chỗ hiện cả field.", "src": ["gestalt"] },
+    { "text": "Search global / nhiều bước: cần pattern search đầy đủ hơn.", "src": ["polaris"] }
+  ],
+  "vs": [
+    { "component": "Text input", "diff": "Search field không dành cho form; có icon search + clear; Polaris/Gestalt tách component riêng.", "src": ["gestalt", "polaris"] },
+    { "component": "Input group + nút Search", "diff": "PatternFly: muốn submit bằng nút thay vì type-ahead thì dùng input group + search button, không dùng search input.", "src": ["pf"] },
+    { "component": "Site search (USWDS)", "diff": "Form role=search có nút submit; chạy khi submit, ô kết quả prefill lại query.", "src": ["uswds"] },
+    { "component": "Basic / Active / Focused search (Carbon pattern)", "diff": "Basic: chạy khi submit, trang kết quả riêng (search tốn kém, chậm). Active: chạy sau mỗi ký tự, kết quả ngay dưới field, không nút Go (tập nhỏ). Focused: lai.", "src": ["carbon-search"] },
+    { "component": "Scope bar / tokens (Apple)", "diff": "Scope bar lọc theo nhóm rõ ràng, mặc định phạm vi rộng nhất. Token = từ khoá thành bộ lọc chọn/sửa được.", "src": ["apple-sf"] }
+  ],
+  "anatomy": [
+    { "part": "Search icon", "note": "Kính lúp, nhận diện phổ quát.", "src": ["carbon", "apple-sf", "uswds"] },
+    { "part": "Field + placeholder", "note": "Placeholder cụ thể, nói phạm vi tìm ('Search for networks or devices'). Không để thông tin quan trọng trong placeholder vì mất khi gõ.", "src": ["carbon", "apple-sf", "apple-search", "gestalt", "polaris"] },
+    { "part": "Label", "note": "USWDS: bắt buộc, có thể ẩn. Gestalt: label hiện là tốt nhất, ẩn được (labelDisplay). Polaris: labelAccessibilityVisibility. Carbon default không label, chỉ fluid có.", "src": ["uswds", "gestalt", "polaris", "carbon"] },
+    { "part": "Clear (close) button", "note": "Hiện khi bắt đầu gõ; bấm hoặc Space/Enter khi focus để xoá; Esc cũng xoá.", "src": ["carbon", "pf", "apple-sf", "gestalt"] },
+    { "part": "Result count (tuỳ chọn)", "note": "PatternFly: badge trong field (số match, hoặc 'match 2 of 5' kèm mũi tên). Carbon: luôn hiện số kết quả, kể cả 0.", "src": ["pf", "carbon-search"] },
+    { "part": "Submit button", "note": "Chỉ ở kiểu submit (USWDS, Carbon basic). Kiểu active/type-ahead không có.", "src": ["uswds", "carbon-search", "pf"] }
+  ],
+  "states": [
+    { "state": "enabled · focus · filled · disabled", "note": "Tên đúng của Carbon.", "src": ["carbon"] },
+    { "state": "Error", "note": "Gestalt errorMessage, Polaris error: chữ dưới field, screen reader đọc.", "src": ["gestalt", "polaris"] },
+    { "state": "Read-only", "note": "Vẫn focus được.", "src": ["gestalt", "polaris"] },
+    { "state": "Recent / suggestions (trước khi gõ)", "note": "Focus vào field hiện tìm gần đây; gõ thì thay bằng gợi ý theo query. Apple: cân nhắc riêng tư, cho xoá lịch sử.", "src": ["carbon-search", "apple-search", "apple-sf"] },
+    { "state": "Loading", "note": "Search lâu thì có loading indicator.", "src": ["carbon-search"] },
+    { "state": "No results", "note": "Không để kẹt: gợi ý bước tiếp, nới tiêu chí; vẫn hiện số 0.", "src": ["carbon-search", "polaris"] },
+    { "state": "Cleared", "note": "Xoá trắng thì trả lại toàn bộ danh sách.", "src": ["polaris"] }
+  ],
+  "variants": [
+    { "name": "size", "values": "xs 24 / sm 32 / md 40 (mặc định) / lg 48 · fluid 64", "note": "lg thường cho global.", "src": ["carbon"] },
+    { "name": "size", "values": "md (mặc định) / lg", "note": "", "src": ["gestalt"] },
+    { "name": "class", "values": "default / usa-search--big / usa-search--small", "note": "small: nút chỉ có icon. Input tối thiểu 27 ký tự.", "src": ["uswds"] },
+    { "name": "kiểu", "values": "type-ahead filter / find / advanced search", "note": "Filter và find chạy ngay khi gõ, không cần Enter.", "src": ["pf"] },
+    { "name": "placement (iOS)", "values": "tab bar / bottom toolbar / top toolbar / inline", "note": "Inline đặt trên list nó tìm.", "src": ["apple-sf"] }
+  ],
+  "naming_props": {
+    "columns": ["Gestalt", "Polaris", "Carbon", "USWDS", "SwiftUI"],
+    "rows": [
+      { "concept": "Tên component", "values": ["SearchField", "s-search-field", "Search", "usa-search", "searchable / UISearchTextField"] },
+      { "concept": "Label", "values": ["label · labelDisplay · accessibilityLabel", "label · labelAccessibilityVisibility", "— (fluid có label)", "label usa-sr-only", "—"] },
+      { "concept": "Placeholder", "values": ["placeholder", "placeholder", "placeholder", "—", "prompt"] },
+      { "concept": "Gõ", "values": ["onChange", "input / change", "—", "submit", "text binding"] },
+      { "concept": "Xoá", "values": ["onClear · accessibilityClearButtonLabel", "— (không có prop)", "close icon, Esc", "—", "Clear button hệ thống"] },
+      { "concept": "Lỗi", "values": ["errorMessage", "error", "—", "—", "—"] },
+      { "concept": "Kích thước", "values": ["size md/lg", "—", "size xs/sm/md/lg", "--big / --small", "—"] }
+    ],
+    "recommendation": "SCR-03 tìm trong tập nhỏ (giao dịch cá nhân) nên chạy khi gõ, không nút Search: Apple 'start search immediately when a person types', Polaris 'as merchants type', Carbon active search hợp tập nhỏ [apple-sf, polaris, carbon-search]. Placeholder nói phạm vi (vd 'Tìm trong mọi tháng') vì Apple/Polaris yêu cầu nêu scope; vẫn có accessibility label [apple-search, polaris, gestalt]. Có từ khoá → hiện dòng số kết quả kể cả 0 [carbon-search]; xoá trắng → trả lại list + thanh chọn tháng [polaris]. Không ra → empty state noResults gợi ý đổi từ khoá [carbon-search, polaris]. Gợi ý ngưỡng 2–3 ký tự như Polaris có thể bỏ vì dữ liệu nằm máy (không phải từ nguồn). Gợi ý ẩn thanh chọn tháng khi có từ khoá giống Apple scope mặc định rộng nhất (không phải từ nguồn: Apple nói scope bar, không nói ẩn control khác)."
+  },
+  "a11y": [
+    { "text": "Luôn có label, kể cả khi ẩn; label hiện là tốt nhất.", "src": ["uswds", "gestalt", "polaris"] },
+    { "text": "Nút xoá có nhãn screen reader riêng, localize (accessibilityClearButtonLabel).", "src": ["gestalt"] },
+    { "text": "Bàn phím: Enter submit, Esc xoá, Space/Enter trên nút xoá.", "src": ["carbon"] },
+    { "text": "Form role=search; chữ 'Search' trong nút submit ẩn trực quan vẫn đọc được.", "src": ["uswds"] },
+    { "text": "error/details được đọc cho screen reader.", "src": ["polaris"] },
+    { "text": "Localize mọi chuỗi; bản dịch dài hơn 20–30%.", "src": ["gestalt", "uswds"] }
+  ],
+  "sources": {
+    "apple-sf": { "name": "Apple HIG — Search fields", "url": "https://developer.apple.com/design/human-interface-guidelines/search-fields" },
+    "apple-search": { "name": "Apple HIG — Searching", "url": "https://developer.apple.com/design/human-interface-guidelines/searching" },
+    "carbon": { "name": "Carbon — Search usage", "url": "https://carbondesignsystem.com/components/search/usage/" },
+    "carbon-search": { "name": "Carbon — Search pattern", "url": "https://carbondesignsystem.com/patterns/search-pattern/" },
+    "uswds": { "name": "U.S. Web Design System — Search", "url": "https://designsystem.digital.gov/components/search/" },
+    "pf": { "name": "PatternFly — Search input design guidelines", "url": "https://www.patternfly.org/components/search-input/design-guidelines" },
+    "polaris": { "name": "Polaris (App Home) — Search field", "url": "https://shopify.dev/docs/api/app-home/web-components/forms/search-field" },
+    "gestalt": { "name": "Gestalt — SearchField", "url": "https://gestalt.pinterest.systems/web/searchfield" }
+  },
+  "not_covered": "Material m3 (SPA) và Fluent SearchBox chưa đọc. Apple HIG không nói no-results, accessibility, hay nút Cancel trên iOS. Carbon tab Accessibility và biến thể expandable chưa đọc. Không DS nào nói ẩn control khác (thanh chọn tháng) khi có từ khoá."
+}

@@ -1,0 +1,22 @@
+{
+  "slug": "klarna-insights-empty",
+  "app": "Klarna",
+  "flow": "Insights (chưa có giao dịch)",
+  "platform": "ios",
+  "query": "expense tracker app first launch empty state no transactions",
+  "url": "https://mobbin.com/flows/7279086a-7810-466e-a9de-701dac8cca65",
+  "screen_count": 2,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Trang More: thẻ Insights trong lưới 4 ô (Mobile plans, Travel data, Insights, Saved)",
+      "image": "assets/mobbin/klarna-insights-empty-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Insights trống: \"Spent so far $0.00\", link \"Set budget\", cột biểu đồ xám làm skeleton, thẻ \"No transactions found\" + minh hoạ ống nhòm",
+      "image": "assets/mobbin/klarna-insights-empty-2.jpg"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "slug": "datepicker",
+  "updated": "2026-11-25",
+  "summary": "Ô ngày kèm lịch tháng để chọn: dùng cho ngày gần đây hoặc sắp tới, khi cần biết thứ trong tuần hay quan hệ với ngày khác. Luôn cho gõ tay song song; ngày không chọn được thì disable trên lịch nhưng vẫn phải validate.",
+  "use_when": [
+    { "text": "Ngày gần đây hoặc sắp tới (recent past / near future); cần thấy thứ trong tuần, tuần trong tháng, hoặc ngày so với ngày khác.", "src": ["govuk_dates", "carbon", "polaris"] },
+    { "text": "Cần giới hạn ngày chọn được (min/max, ngày bị khoá) ngay trên lịch.", "src": ["polaris", "gitlab", "carbon"] },
+    { "text": "Lên lịch việc, chọn ngày cụ thể hoặc ước chừng.", "src": ["carbon"] },
+    { "text": "iOS: style Compact khi chỗ hẹp (form, dòng list) — nút hiện giá trị, chạm mở lịch dạng modal.", "src": ["apple"] }
+  ],
+  "dont_use": [
+    { "text": "Ngày người dùng nhớ sẵn (ngày sinh, ngày cấp giấy tờ): dùng Date input 3 ô ngày/tháng/năm hoặc text input.", "src": ["govuk", "govuk_dates", "carbon", "gitlab"] },
+    { "text": "Ngày rất xa (quá 5–10 năm): lật từng tháng không thực tế; cho preset hoặc gõ năm.", "src": ["polaris"] },
+    { "text": "Thời gian tương đối (\"now\", \"in one hour\"): dùng Select thay picker.", "src": ["carbon"] },
+    { "text": "Không để lịch là cách nhập duy nhất; phải có ô gõ tay.", "src": ["govuk_dates", "carbon", "atlassian_usage"] },
+    { "text": "Cần cả ngày và giờ thì DateTimePicker; chỉ ngày hoặc chỉ giờ thì Date picker / Time picker riêng.", "src": ["atlassian_usage"] }
+  ],
+  "vs": [
+    { "component": "Date input (3 ô)", "diff": "Ba ô text day/month/year, inputmode=\"numeric\", không có lịch. Cho ngày đã biết; giảm lỗi định dạng.", "src": ["govuk", "carbon"] },
+    { "component": "Calendar (standalone)", "diff": "Polaris date-picker là lịch thuần, không có ô gõ; nhập tay dùng \"date field\" riêng.", "src": ["polaris"] },
+    { "component": "Native input type=\"date\"", "diff": "GitLab GlFormDate: hỗ trợ bàn phím, screen reader, touch tốt hơn nhưng style bị trình duyệt/OS giới hạn; dùng trong form submit. GlDatepicker dùng khi chọn ngày kích hoạt hành động ngay.", "src": ["gitlab"] },
+    { "component": "Date range picker", "diff": "Hai ngày start/end, mỗi ngày label riêng (From/To). Carbon range, Polaris type=\"range\", GitLab range picker.", "src": ["carbon", "polaris", "gitlab"] },
+    { "component": "Wheels (iOS)", "diff": "Các bánh xe cuộn, có hỗ trợ gõ bằng bàn phím. Một trong các style của UIDatePicker cùng Compact, Inline, Automatic.", "src": ["apple"] }
+  ],
+  "anatomy": [
+    { "part": "Label", "note": "Bắt buộc, nói rõ ngày nào (vd ngày đi / ngày về). Range cần label riêng cho start và end.", "src": ["carbon", "carbon_a11y", "atlassian_usage", "gitlab"] },
+    { "part": "Date field", "note": "Gõ được và mở lịch. Định dạng theo locale.", "src": ["carbon", "atlassian_usage", "gitlab"] },
+    { "part": "Date format hint", "note": "Ghi trong helper text hoặc label; không chỉ dùng placeholder vì biến mất khi gõ.", "src": ["carbon", "fluent"] },
+    { "part": "Calendar icon / button", "note": "Atlassian shouldShowCalendarButton + openCalendarLabel; trang ghi sẽ thành chuẩn.", "src": ["carbon", "atlassian_usage", "gitlab"] },
+    { "part": "Clear button", "note": "Xoá ngày cho trường không bắt buộc. Atlassian bỏ khỏi tab order, đặt clearControlLabel.", "src": ["gitlab", "atlassian"] },
+    { "part": "Calendar (month view)", "note": "Một tháng; mở dưới ô (dropdown) hoặc modal trên iOS Compact.", "src": ["carbon", "gitlab", "govuk_dates", "apple"] },
+    { "part": "Month/year controls · prev/next month", "note": "Chevron lật tháng; năm gõ hoặc bấm lên/xuống.", "src": ["carbon", "atlassian_usage"] },
+    { "part": "Weekday header · Day", "note": "Hàng thứ trong tuần; ô ngày có các style riêng (today, selected, ngoài tháng).", "src": ["carbon"] }
+  ],
+  "states": [
+    { "state": "Enabled · Hover · Focus", "note": "Trạng thái ô. Atlassian: focus viền xanh.", "src": ["carbon", "atlassian"] },
+    { "state": "Open", "note": "Chỉ có ở calendar. Mở khi focus ô hoặc bấm icon; đóng khi chọn xong, click ngoài, blur, Esc.", "src": ["carbon"] },
+    { "state": "Error", "note": "Carbon gọi là Error (không phải invalid). Nhiều ô thì chỉ đánh dấu ô gây lỗi. Fluent tách 3 message: isRequiredErrorMessage, invalidInputErrorMessage, isOutOfBoundsErrorMessage.", "src": ["carbon", "fluent", "gitlab"] },
+    { "state": "Warning", "note": "Ngoại lệ chưa phải lỗi.", "src": ["carbon"] },
+    { "state": "Disabled (field)", "note": "Không focus, screen reader bỏ qua.", "src": ["carbon", "gitlab", "fluent"] },
+    { "state": "Read-only", "note": "Focus được, đọc được, đạt tương phản.", "src": ["carbon"] },
+    { "state": "Skeleton", "note": "Lúc trang đang tải.", "src": ["carbon"] },
+    { "state": "Required", "note": "Atlassian Field isRequired thêm dấu *; Fluent isRequired.", "src": ["atlassian", "fluent"] },
+    { "state": "Day: today", "note": "Style riêng. Atlassian: đậm, gạch chân, nền xanh. Lịch mặc định mở ở hôm nay / tháng hiện tại.", "src": ["carbon", "atlassian", "gitlab", "polaris"] },
+    { "state": "Day: selected · hover · in month · prev/next month", "note": "Các style ô ngày Carbon. Range thêm start, in range, end.", "src": ["carbon"] },
+    { "state": "Day: disabled (ngoài min/max, ngày bị khoá)", "note": "Ngày ngoài min/max thành disabled. Carbon: không cho chọn ngày quá khứ thì đặt min = hôm nay. Atlassian: chỉ chặn trên lịch, không chặn gõ tay — vẫn phải validate.", "src": ["carbon", "atlassian", "gitlab", "polaris"] }
+  ],
+  "variants": [
+    { "name": "Type", "values": "Simple (input) / Single / Range", "note": "Simple chỉ là ô gõ, cho ngày dễ nhớ.", "src": ["carbon"] },
+    { "name": "type", "values": "single / range", "note": "Polaris; value range dạng YYYY-MM-DD--YYYY-MM-DD.", "src": ["polaris"] },
+    { "name": "Style (iOS)", "values": "Compact / Inline / Wheels / Automatic", "note": "Mode: Date, Time, Date and time, Countdown timer.", "src": ["apple"] },
+    { "name": "Style", "values": "Default / Fluid", "note": "Fluid: label trong ô.", "src": ["carbon"] },
+    { "name": "Size", "values": "sm 32 / md 40 / lg 48", "note": "Fluid cao 64.", "src": ["carbon"] },
+    { "name": "spacing", "values": "default / compact", "note": "Atlassian.", "src": ["atlassian"] },
+    { "name": "visibleMonths", "values": "auto / 1 / 2", "note": "Polaris khuyên 2 tháng cho range qua ranh giới tháng.", "src": ["polaris"] }
+  ],
+  "naming_props": {
+    "columns": ["Atlassian", "Fluent v8", "GitLab GlDatepicker", "Polaris", "UIKit"],
+    "rows": [
+      { "concept": "Ngày nhỏ nhất", "values": ["minDate", "minDate", "minDate", "allow / disallow=\"--YYYY-MM\"", "minimumDate"] },
+      { "concept": "Ngày lớn nhất", "values": ["maxDate", "maxDate", "maxDate", "allow=\"start--end\"", "maximumDate"] },
+      { "concept": "Khoá ngày cụ thể", "values": ["disabled (mảng ISO) · disabledDateFilter", "calendarProps.restrictedDates", "disableDayFn", "disallow · disallowDays", "—"] },
+      { "concept": "Hôm nay", "values": ["(style mặc định)", "today · showGoToToday", "—", "defaultView = tháng hiện tại", "—"] },
+      { "concept": "Gõ tay", "values": ["parseInputValue · dateFormat", "allowTextInput · parseDateFromString", "(mặc định cho gõ)", "— (dùng date field)", "—"] },
+      { "concept": "Ngày đầu tuần", "values": ["weekStartDay", "firstDayOfWeek", "—", "—", "—"] },
+      { "concept": "Lỗi", "values": ["Field validate", "strings.*ErrorMessage", "state=false", "—", "—"] },
+      { "concept": "Disabled cả ô", "values": ["(Code tab, chưa đọc)", "disabled", "disabled", "—", "—"] },
+      { "concept": "Giá trị", "values": ["value · defaultValue", "value · onSelectDate", "value · defaultDate", "value · defaultValue", "date"] }
+    ],
+    "recommendation": "Gợi ý cho app thu chi iOS (không phải từ nguồn): field \"Ngày\" dạng nút Compact hiện giá trị (\"Hôm nay, 25/11\"), trên đó 2 chip shortcut Hôm nay / Hôm qua; chạm field mở sheet lịch tháng. maxDate = hôm nay theo BR-05 (giống Carbon đặt min = today cho trường hợp ngược lại), ngày tương lai ở state day=disabled; vẫn validate khi lưu vì disable trên lịch không chặn nhập khác (Atlassian). Figma: component \"Date picker\" variant state = enabled | focus | open | error | disabled; \"Calendar day\" variant state = default | today | selected | disabled | outside-month. Shortcut chip là ý riêng: chỉ Polaris có preset (Today, Last 7 days), không DS nào có Hôm qua."
+  },
+  "a11y": [
+    { "text": "Label hiển thị bắt buộc, nói rõ ngày nào; range cần label riêng start/end.", "src": ["carbon", "carbon_a11y", "gitlab"] },
+    { "text": "Luôn cho gõ tay song song với lịch; người dùng bàn phím hay gõ hơn, có người khó dùng lịch.", "src": ["atlassian_usage", "carbon", "govuk_dates"] },
+    { "text": "Bàn phím: mũi tên di chuyển ngày, Enter chọn, mũi tên qua mép tháng để lật tháng, Esc đóng. Carbon dẫn về W3C APG date picker dialog cho ARIA.", "src": ["carbon", "carbon_a11y"] },
+    { "text": "Ngày bị disable phải đi kèm validation và lỗi rõ ràng, vd \"Please enter a future date and time\".", "src": ["atlassian_usage", "atlassian"] },
+    { "text": "Lỗi ngày tương lai khi cần quá khứ: \"[X] must be today or in the past\"; lỗi có tiền tố ẩn \"Error:\" nối bằng aria-describedby.", "src": ["govuk"] },
+    { "text": "Nút xoá có aria-label (clearControlLabel), không nằm trong tab order.", "src": ["atlassian"] },
+    { "text": "Native type=\"date\" hỗ trợ screen reader, voice control không đều; GitLab thêm <output> để đọc ngày đã chọn.", "src": ["gitlab"] },
+    { "text": "Chuỗi giao diện tiếng Anh mặc định; app bản địa hoá phải override (Fluent strings), định dạng theo locale.", "src": ["fluent", "atlassian"] }
+  ],
+  "sources": {
+    "carbon": { "name": "Carbon Design System — Date picker usage", "url": "https://carbondesignsystem.com/components/date-picker/usage/" },
+    "carbon_a11y": { "name": "Carbon — Date picker accessibility", "url": "https://carbondesignsystem.com/components/date-picker/accessibility/" },
+    "atlassian": { "name": "Atlassian — Date time picker (examples)", "url": "https://atlassian.design/components/datetime-picker/examples" },
+    "atlassian_usage": { "name": "Atlassian — Date time picker (usage)", "url": "https://atlassian.design/components/datetime-picker/usage" },
+    "govuk": { "name": "GOV.UK Design System — Date input", "url": "https://design-system.service.gov.uk/components/date-input/" },
+    "govuk_dates": { "name": "GOV.UK Design System — Dates pattern", "url": "https://design-system.service.gov.uk/patterns/dates/" },
+    "polaris": { "name": "Polaris (Shopify App Home) — Date picker", "url": "https://shopify.dev/docs/api/app-home/web-components/forms/date-picker" },
+    "gitlab": { "name": "Pajamas (GitLab) — Date picker", "url": "https://design.gitlab.com/components/date-picker" },
+    "apple": { "name": "Apple HIG — Pickers (date pickers)", "url": "https://developer.apple.com/design/human-interface-guidelines/pickers" },
+    "fluent": { "name": "Fluent UI React v8 — DatePicker docs + types (GitHub)", "url": "https://github.com/microsoft/fluentui/blob/master/packages/react/src/components/DatePicker/DatePicker.types.ts" }
+  },
+  "not_covered": "Material m3.material.io (không render) và trang Fluent developer.microsoft.com (SPA rỗng) / fluent2 (404) chưa lấy được; Fluent chỉ lấy từ file types + best practices trên GitHub. Atlassian: tab Code (isInvalid, isDisabled) chưa đọc. Apple HIG không nói min/max hay accessibility. Không DS nào có shortcut \"Hôm qua\"; \"Hôm nay\" chỉ có Fluent showGoToToday và Polaris preset. Spectrum chưa thử."
+}

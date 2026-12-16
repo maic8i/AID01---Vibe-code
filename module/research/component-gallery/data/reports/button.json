@@ -1,0 +1,422 @@
+{
+ "slug": "button",
+ "updated": "2026-11-25",
+ "summary": "Nút kích hoạt hành động trên màn hiện tại (lưu, gửi, xoá, mở modal). Điều hướng sang trang/URL khác là link. Mỗi màn/khu vực chỉ một nút nổi bật nhất; hành động phá huỷ dùng biến thể danger/destructive. Các DS lớn khuyên tránh disabled, nhất là trong form: giữ nút bấm được và báo lỗi.",
+ "use_when": [
+  {
+   "text": "Hành động trên trang hiện tại: submit form, lưu, đóng modal, phát media.",
+   "src": [
+    "atlassian",
+    "carbon",
+    "govuk"
+   ]
+  },
+  {
+   "text": "Primary/filled cho hành động chính kết thúc flow: Save, Confirm. Mỗi màn một nút primary (Carbon: trừ header, modal, side panel).",
+   "src": [
+    "carbon",
+    "material",
+    "primer"
+   ]
+  },
+  {
+   "text": "Nút prominent cho hành động khả năng cao nhất trong view; tối đa 1–2 nút prominent mỗi view.",
+   "src": [
+    "hig"
+   ]
+  },
+  {
+   "text": "Tertiary khuyên dùng trong page header và empty state.",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "text": "Mở popover/modal: Polaris dùng commandFor + command (--show/--hide/--toggle).",
+   "src": [
+    "polaris"
+   ]
+  }
+ ],
+ "dont_use": [
+  {
+   "text": "Điều hướng sang trang mới / đổi URL: dùng link. Không tráo <button> và <a>, trình đọc màn hình xử lý khác nhau.",
+   "src": [
+    "carbon",
+    "atlassian"
+   ]
+  },
+  {
+   "text": "Link nằm trong đoạn văn: dùng link. Nhiều nút liên quan: dùng button group.",
+   "src": [
+    "polaris"
+   ]
+  },
+  {
+   "text": "Nhiều nút primary/default cạnh nhau: tranh nhau chú ý, người dùng không rõ bước tiếp.",
+   "src": [
+    "govuk",
+    "atlassian",
+    "primer"
+   ]
+  },
+  {
+   "text": "Secondary đứng một mình hoặc cho hành động tích cực (Carbon: secondary chỉ đi cặp primary, cho Cancel/Back).",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "text": "Danger dạng icon-only (Carbon cấm). Gán role primary cho nút destructive (HIG cấm: người dùng hay bấm primary mà không đọc).",
+   "src": [
+    "carbon",
+    "hig"
+   ]
+  },
+  {
+   "text": "Phân biệt lựa chọn ưu tiên bằng kích thước: dùng style, không dùng size; không trộn size trong một nhóm.",
+   "src": [
+    "hig",
+    "carbon"
+   ]
+  }
+ ],
+ "vs": [
+  {
+   "component": "Link",
+   "diff": "Button = hành động tại chỗ; link = điều hướng. Polaris/Primer cho button có href để giữ style nút khi điều hướng.",
+   "src": [
+    "atlassian",
+    "carbon",
+    "polaris",
+    "primer"
+   ]
+  },
+  {
+   "component": "Icon button",
+   "diff": "Chỉ icon: bắt buộc accessibilityLabel/tooltip. Carbon: icon-only luôn có tooltip; danger không được icon-only.",
+   "src": [
+    "carbon",
+    "polaris"
+   ]
+  },
+  {
+   "component": "Toggle / segmented control / pop-up button",
+   "diff": "HIG coi là component giống nút nhưng hành vi riêng; không dùng button thường thay.",
+   "src": [
+    "hig"
+   ]
+  },
+  {
+   "component": "Menu button",
+   "diff": "Carbon: nhóm quá 2–3 hành động thì gom vào menu button.",
+   "src": [
+    "carbon"
+   ]
+  }
+ ],
+ "anatomy": [
+  {
+   "part": "Container",
+   "note": "Vùng chạm. HIG: hit region tối thiểu 44x44 pt. Ghost (Carbon) không có container.",
+   "src": [
+    "hig",
+    "carbon",
+    "atlassian"
+   ]
+  },
+  {
+   "part": "Label",
+   "note": "Động từ + đối tượng, sentence case, không dấu câu, bỏ mạo từ; không chỉ danh từ. Từ quen dùng riêng được: Done, Close, Cancel, Add, Delete. Dài thì xuống dòng, không cắt.",
+   "src": [
+    "carbon",
+    "atlassian",
+    "polaris",
+    "govuk"
+   ]
+  },
+  {
+   "part": "Icon (tuỳ chọn)",
+   "note": "Atlassian: đa số nút không cần icon. Carbon: icon bên phải label, 16px cùng màu chữ. Polaris: icon đứng trước chữ.",
+   "src": [
+    "atlassian",
+    "carbon",
+    "polaris"
+   ]
+  },
+  {
+   "part": "Spinner (loading)",
+   "note": "Primer: spinner chỉ thay slot visual, label vẫn hiện. HIG iOS: có thể đổi label kèm indicator (vd 'Checkout' → 'Checking out…').",
+   "src": [
+    "primer",
+    "hig"
+   ]
+  }
+ ],
+ "states": [
+  {
+   "state": "Default / Enabled",
+   "note": "Trạng thái nghỉ.",
+   "src": [
+    "primer"
+   ]
+  },
+  {
+   "state": "Pressed",
+   "note": "HIG: nút custom luôn phải có press state, không thì có cảm giác không phản hồi.",
+   "src": [
+    "hig"
+   ]
+  },
+  {
+   "state": "Loading",
+   "note": "Polaris: loading thay nội dung bằng spinner và disable; ưu tiên loading hơn disabled cho thao tác async. Primer: loading đặt aria-disabled, giữ focus, có loadingAnnouncement.",
+   "src": [
+    "polaris",
+    "primer",
+    "hig"
+   ]
+  },
+  {
+   "state": "Disabled",
+   "note": "GOV.UK: tương phản kém, gây rối, tránh nếu được; chỉ dùng khi research chứng minh dễ hiểu hơn. Atlassian: 'Avoid disabling buttons, especially in forms… keep the button pressable, and use validation and errors'; không gắn tooltip lên nút disabled. Primer: disabled mất với người dùng bàn phím. Polaris: disabled rời tab order; nếu tạm disable thì hiện chữ giải thích lý do.",
+   "src": [
+    "govuk",
+    "atlassian",
+    "primer",
+    "polaris"
+   ]
+  },
+  {
+   "state": "Inactive (Primer) / soft-disabled (Material)",
+   "note": "Trông như disabled nhưng vẫn focus/tương tác được; Primer dùng cho lỗi hệ thống (outage), có thể mở tooltip/dialog giải thích, phải giữ tương phản. disabled thắng nếu cả hai true.",
+   "src": [
+    "primer",
+    "material"
+   ]
+  },
+  {
+   "state": "Done inactive (sheet iOS)",
+   "note": "HIG: trong sheet nhiều bước, nút Done ở toolbar để inactive tới khi task xong.",
+   "src": [
+    "hig-sheets"
+   ]
+  }
+ ],
+ "variants": [
+  {
+   "name": "kind (Carbon)",
+   "values": "primary / secondary / tertiary / ghost / danger (danger primary · tertiary · ghost)",
+   "note": "Danger cho Delete, Remove, Stop.",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "name": "size (Carbon)",
+   "values": "extra small / small / medium / large productive / large expressive / extra large / 2XL",
+   "note": "XL/2XL tràn mép modal, side panel.",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "name": "variant + tone (Polaris)",
+   "values": "variant: auto / primary / secondary / tertiary · tone: auto / neutral / critical",
+   "note": "critical chỉ cho hành động khó/không thể hoàn tác.",
+   "src": [
+    "polaris"
+   ]
+  },
+  {
+   "name": "variant + size (Primer)",
+   "values": "default / primary / invisible / danger · small / medium / large",
+   "note": "Danger dùng tiết kiệm, thường mở confirmation dialog. Medium cho hầu hết UI.",
+   "src": [
+    "primer"
+   ]
+  },
+  {
+   "name": "type (GOV.UK)",
+   "values": "default / start / secondary / warning / inverse",
+   "note": "Warning cho hành động nghiêm trọng khó đảo ngược; 'Most services should not need one'.",
+   "src": [
+    "govuk"
+   ]
+  },
+  {
+   "name": "type (Material)",
+   "values": "filled / filled tonal / elevated / outlined / text",
+   "note": "Theo mức nhấn mạnh giảm dần.",
+   "src": [
+    "material"
+   ]
+  },
+  {
+   "name": "role (HIG)",
+   "values": "normal / primary / cancel / destructive",
+   "note": "Primary dùng accent color; destructive dùng system red.",
+   "src": [
+    "hig"
+   ]
+  }
+ ],
+ "naming_props": {
+  "columns": [
+   "Carbon",
+   "Polaris",
+   "Primer",
+   "Material",
+   "Apple HIG"
+  ],
+  "rows": [
+   {
+    "concept": "Mức nhấn mạnh",
+    "values": [
+     "kind",
+     "variant",
+     "variant",
+     "tag md-filled/outlined/text-button",
+     "style (prominent)"
+    ]
+   },
+   {
+    "concept": "Phá huỷ",
+    "values": [
+     "kind=danger",
+     "tone=critical",
+     "variant=danger",
+     "—",
+     "role=destructive"
+    ]
+   },
+   {
+    "concept": "Kích thước",
+    "values": [
+     "size",
+     "inlineSize (auto/fill/fit-content)",
+     "size · block",
+     "—",
+     "—"
+    ]
+   },
+   {
+    "concept": "Vô hiệu",
+    "values": [
+     "disabled",
+     "disabled",
+     "disabled · inactive",
+     "disabled · softDisabled",
+     "—"
+    ]
+   },
+   {
+    "concept": "Đang chạy",
+    "values": [
+     "inline loading",
+     "loading",
+     "loading · loadingAnnouncement",
+     "—",
+     "activity indicator"
+    ]
+   },
+   {
+    "concept": "Icon",
+    "values": [
+     "renderIcon",
+     "icon",
+     "leadingVisual · trailingVisual",
+     "slot icon · trailingIcon",
+     "symbol"
+    ]
+   },
+   {
+    "concept": "Nhãn cho SR",
+    "values": [
+     "tooltip (icon-only)",
+     "accessibilityLabel",
+     "—",
+     "aria-label",
+     "—"
+    ]
+   }
+  ]
+ },
+ "a11y": [
+  {
+   "text": "Kích hoạt bằng Enter hoặc Space. Trong form, Enter kích hoạt primary nếu phần tử đang focus không tự xử lý.",
+   "src": [
+    "carbon"
+   ]
+  },
+  {
+   "text": "Hit region tối thiểu 44x44 pt.",
+   "src": [
+    "hig"
+   ]
+  },
+  {
+   "text": "Disabled rời tab order, không hover/focus: một số người dùng không tiếp cận được. Không đặt thông tin quan trọng trong tooltip (mobile không có hover).",
+   "src": [
+    "atlassian",
+    "polaris",
+    "primer"
+   ]
+  },
+  {
+   "text": "Nút cảnh báo/danger không chỉ dựa vào màu đỏ; chữ phải nói rõ hậu quả.",
+   "src": [
+    "govuk"
+   ]
+  },
+  {
+   "text": "Icon-only luôn có accessibilityLabel / aria-label / tooltip.",
+   "src": [
+    "polaris",
+    "material",
+    "carbon"
+   ]
+  },
+  {
+   "text": "Chống bấm 2 lần (gửi trùng): GOV.UK có preventDoubleClick, chỉ bật khi research thấy gửi lặp; vẫn phải chặn phía server.",
+   "src": [
+    "govuk"
+   ]
+  }
+ ],
+ "sources": {
+  "carbon": {
+   "name": "Carbon Design System — Button usage",
+   "url": "https://carbondesignsystem.com/components/button/usage/"
+  },
+  "govuk": {
+   "name": "GOV.UK Design System — Button",
+   "url": "https://design-system.service.gov.uk/components/button/"
+  },
+  "atlassian": {
+   "name": "Atlassian — Button usage",
+   "url": "https://atlassian.design/components/button/usage"
+  },
+  "polaris": {
+   "name": "Polaris (App Home) — Button",
+   "url": "https://shopify.dev/docs/api/app-home/web-components/actions/button"
+  },
+  "primer": {
+   "name": "Primer — Button",
+   "url": "https://primer.style/design/components/button"
+  },
+  "material": {
+   "name": "Material Web — Button docs",
+   "url": "https://github.com/material-components/material-web/blob/main/docs/components/button.md"
+  },
+  "hig": {
+   "name": "Apple HIG — Buttons",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/buttons"
+  },
+  "hig-sheets": {
+   "name": "Apple HIG — Sheets",
+   "url": "https://developer.apple.com/design/human-interface-guidelines/sheets"
+  }
+ },
+ "not_covered": "Carbon: tab Specifications/Accessibility và trang pattern Disabled states chưa đọc nên không có tên state hover/focus/active. Atlassian: phần appearances (default/primary/subtle/warning/danger/discovery) bị cắt khi fetch, chưa ghi. Primer: tab Guidelines/Accessibility (thứ tự nút, label) chưa đọc. Material: m3.material.io (SPA) chưa lấy; docs GitHub không có hover/pressed/focus. Fluent chưa đọc. Không DS nào đưa ví dụ nút Lưu cho form nhập số tiền. Gợi ý áp vào app (không phải từ nguồn): AC05 (Lưu disabled tới khi amount > 0 và có category) ngược khuyến nghị GOV.UK/Atlassian/Primer; đề xuất giữ 'Lưu' bấm được và báo lỗi inline ở ô thiếu, cần PO duyệt vì khác SRS. Nếu giữ disabled: kèm chữ giải thích (Polaris), không dùng tooltip (Atlassian). Lưu async dùng loading trên nút. 'Xoá' dùng role destructive, không làm primary (HIG)."
+}

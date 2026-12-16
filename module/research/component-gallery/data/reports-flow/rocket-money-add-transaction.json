@@ -1,0 +1,55 @@
+{
+  "slug": "rocket-money-add-transaction",
+  "updated": "2026-11-25",
+  "purpose": "Thêm tay một giao dịch chi hoặc thu vào sổ giao dịch.",
+  "summary": "Form dạng ô nhập thường: Spend/Income ở đầu, Name*, Date*, Amount*, Category. Lưu xong về sổ và hiện toast tóm tắt. Rõ ràng nhưng chậm hơn: bắt buộc nhập tên, số tiền gõ bằng bàn phím hệ thống.",
+  "steps": [
+    { "step": "Sổ giao dịch", "screen": 1, "note": "Search bar, nút \"+\" và CSV trên header; nhóm theo tháng kèm tổng chi; khoản thu có \"+\"." },
+    { "step": "Form trống", "screen": 2, "note": "Segmented Spend / Income; Name*, Date* (mặc định October 1, có x), Amount*, Category \"Select a category...\"." },
+    { "step": "Form đã điền", "screen": 3, "note": "Category hiện icon + tên; Save có ở cả header và nút lớn." },
+    { "step": "Sau khi lưu", "screen": 4, "note": "Về sổ, toast \"Created Venmo - Shoo Shoo · 2025-10-01: $42.00\"." }
+  ],
+  "states": [
+    { "state": "Form trống", "value": "2" },
+    { "state": "Đã điền", "value": "3" },
+    { "state": "Chi / Thu (segmented)", "value": "2" },
+    { "state": "Toast đã lưu", "value": "4" },
+    { "state": "Nút lưu disabled khi thiếu", "value": "—" },
+    { "state": "Lỗi validation", "value": "?" },
+    { "state": "Xoá + hoàn tác", "value": "?" }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    { "name": "Loại giao dịch", "value": "Segmented 2 lựa chọn ở đầu form, mặc định Spend", "ev": ["rocket-money-add-transaction:2"] },
+    { "name": "Trường bắt buộc", "value": "Dấu * trong label", "ev": ["rocket-money-add-transaction:2"] },
+    { "name": "Label", "value": "Label nhỏ nằm trong ô, vẫn thấy khi đã điền", "ev": ["rocket-money-add-transaction:3"] },
+    { "name": "Xác nhận lưu", "value": "Toast ở dưới, nêu tên, ngày, số tiền", "ev": ["rocket-money-add-transaction:4"] },
+    { "name": "Sổ giao dịch", "value": "Danh sách theo tháng, search ở trên, thu có dấu \"+\" và màu xanh", "ev": ["rocket-money-add-transaction:1"] }
+  ],
+  "learn": [
+    { "text": "Spend / Income là segmented ở đầu form, mặc định Spend: khớp SRS SCR-02 #1 và BR-02.", "ev": ["rocket-money-add-transaction:2", "component:segmented-control"] },
+    { "text": "Toast sau lưu tóm tắt đúng khoản vừa ghi: tương đương MSG-02, giúp biết đã ghi đúng.", "ev": ["rocket-money-add-transaction:4", "component:toast"] },
+    { "text": "Khoản thu có dấu \"+\" ngoài màu, không chỉ dựa vào màu (khớp yêu cầu accessibility của SRS).", "ev": ["rocket-money-add-transaction:1"] },
+    { "text": "Label vẫn hiện khi ô đã có dữ liệu, không mất ngữ cảnh.", "ev": ["rocket-money-add-transaction:3", "component:text-input"] }
+  ],
+  "avoid": [
+    { "text": "Name là trường bắt buộc đứng đầu: thêm một lần gõ chữ cho mỗi giao dịch. PRD 4.3 nói ghi chú không bắt buộc, nên không đặt ô chữ lên đầu.", "ev": ["rocket-money-add-transaction:2"] },
+    { "text": "Amount là ô thường, nằm giữa form, không mở sẵn bàn phím: trái với PRD 4.1 (mở màn là gõ số tiền).", "ev": ["rocket-money-add-transaction:2"] },
+    { "text": "Danh mục là dropdown \"Select a category...\", không có gợi ý một chạm; BR-04 cần 4 gợi ý.", "ev": ["rocket-money-add-transaction:2"] },
+    { "text": "Nút Save lớn trông như luôn bấm được khi form trống; SRS cần disabled đến khi đủ số tiền và danh mục.", "ev": ["rocket-money-add-transaction:2"] },
+    { "text": "Hai nút Save (header và nút lớn) cùng chức năng, thừa.", "ev": ["rocket-money-add-transaction:3"] }
+  ],
+  "naming": [
+    { "concept": "Loại", "value": "Spend / Income" },
+    { "concept": "Màn thêm", "value": "Add a Transaction" },
+    { "concept": "Nút lưu", "value": "Save" },
+    { "concept": "Toast", "value": "Created {name}" }
+  ],
+  "naming_note": "",
+  "a11y": [
+    { "text": "Thu phân biệt bằng dấu \"+\" chứ không chỉ màu.", "ev": ["rocket-money-add-transaction:1"] },
+    { "text": "Trường bắt buộc đánh dấu * trong label.", "ev": ["rocket-money-add-transaction:2"] }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp: chọn ngày, chọn danh mục, bàn phím khi gõ số, lỗi validation, sửa, xoá/hoàn tác. Màn 3 thiếu preview nhưng đã tải full-res."
+}

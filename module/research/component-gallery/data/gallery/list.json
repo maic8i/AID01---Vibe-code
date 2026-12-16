@@ -1,0 +1,1004 @@
+{
+  "slug": "list",
+  "name": "List",
+  "aliases": [],
+  "description": "Lists are used for grouping a collection of related items. In HTML there are three types: unordered list — for items in no particular order. ordered list — for items in a specific order. description list — for key-value pairs.",
+  "url": "https://component.gallery/components/list/",
+  "examples": [
+    {
+      "name": "List",
+      "design_system": "A11Y Style Guide",
+      "url": "https://a11y-style-guide.com/style-guide/section-structure.html#kssref-structure-lists",
+      "tech": [
+        "jQuery"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Unmaintained",
+        "Open source"
+      ],
+      "image": "assets/gallery/qMPIlKKbp9uABj3_WCg7hVf9eyCNZLkdWrteCEIp0E8_ZsPfUj.webp"
+    },
+    {
+      "name": "Description list",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/descriptions",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/_Hh9bUl6ipLMy7_eeKXy-1u8P6xxWObDmq7Bdt4GoJM_a0CD4.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/list",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/n9Dkbnqgl4O1Mme85JaEYi7Qo3WXNVuuPkrWfa6lV90_ZU0ORA.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/list/web-WFg1PM34",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/CIp6CFnQP9G71n9UvIz29eM2WwM-iCSggVJkekJLHsQ_Z1D8BKT.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/list/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/woaqjk7z0jGkP_bQW7iJ9-zqRNOQyt9aSO9ceZU38IY_2vgha3.webp"
+    },
+    {
+      "name": "Overflow list",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/overflow-list",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/X0lTA8soMHx3DmioqfmTZRsUFXrV-bX0zXUK0kCZiIc_1xwKVt.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Bolt Design System",
+      "url": "https://boltdesignsystem.com/pattern-lab/?p=viewall-components-list",
+      "tech": [
+        "Sass",
+        "Twig",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/RlMggWfl2M1SC9e6flppllAj56vZTjUOa63VMAGUcC8_Z1qN7om.webp"
+    },
+    {
+      "name": "Ordered list",
+      "design_system": "Bolt Design System",
+      "url": "https://boltdesignsystem.com/pattern-lab/?p=viewall-components-ol",
+      "tech": [
+        "Sass",
+        "Twig",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/wtSTtaA_oA-b4-CknoZzCaWV4kHTZ61A3jdkWdZBdsc_Zxu6RO.webp"
+    },
+    {
+      "name": "Unordered list",
+      "design_system": "Bolt Design System",
+      "url": "https://boltdesignsystem.com/pattern-lab/?p=viewall-components-ul",
+      "tech": [
+        "Sass",
+        "Twig",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/XH0Vlav4Z4cMtIkshq3lD5vSCMolbSKTdgAOMGw6Pvo_Z2sFuAG.webp"
+    },
+    {
+      "name": "List group",
+      "design_system": "Bootstrap",
+      "url": "https://getbootstrap.com/docs/4.3/components/list-group/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/ZO3pPSSuogamR7QDG8D_-7tz4JWfhic3rHytxu04Y-I_25KeON.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Brighton & Hove City Council Website pattern library",
+      "url": "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=numbered-bullet-check-lists",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/YFjR85yDRsqMSJm46zVu80lRyojtontfprSpPUMlXtk_1o8X37.webp"
+    },
+    {
+      "name": "Comparison list",
+      "design_system": "Brighton & Hove City Council Website pattern library",
+      "url": "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=comparison-lists",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/xOTDyHqG7fBVH_jW6G_doQ6NAnQ2GjXdlGtvw_dMW0s_2wOk8v.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/list/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/A46HqUP2hIB9qysccKdhMMBuUQndzy3HX4S0SMX_Ebw_By7bC.webp"
+    },
+    {
+      "name": "DescriptionList",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/DescriptionList",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/mLGpPyAIWRZrs796C2pW90PqGfABCSPHYkD68mp5Avo_2ueEJP.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Cedar",
+      "url": "https://cedar.rei.com/components/list",
+      "tech": [
+        "Vue",
+        "Sass",
+        "CSS Modules"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/NjS58nAVfC9fSghmUFjHNAJhJ2K6rq-bhmNgD5LlxgA_Zssh4K.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/list",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/FWfgG6UCiKLim7_iMBc4CU9oXX09508_XQVnMoFXx_E_PlHuo.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/list",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/-P1oUCTjjuSdRGqhMvMdXK8hKIJo-qHaTnUX3jcKulE_Z1dRfQo.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/078570-list/b/9115e7",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/xJPGfy_vO_F0druzRSwoUL1oN2Y7rCiZ2x1GnekAG58_ZoOVbV.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/list/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/3sX6E7VjBaNrrR_apPXQKlRGi-Twmvshn4QxV2kTCEo_2aAXPE.webp"
+    },
+    {
+      "name": "Description list",
+      "design_system": "eBay MIND Patterns",
+      "url": "https://ebay.gitbook.io/mindpatterns/structure/description-list",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/B1CL3Q2HRbU5BxwBpXPnH0cISijxGQ_mut68v0pyiGs_1kfIy2.webp"
+    },
+    {
+      "name": "Description list",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/display/description-list/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/yVxHXnHsL1UvSFD8fLzt0UTa0qXNSUzd0RGVgSrmvGk_1rE0SU.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/146865-list",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/FRGFNLdDmD60YQejzV8zxT2p8ZB0bgQVMpyojiuY86o_1KLIn6.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/typography/lists/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/0B88diKw2zEX2GtaLcVRx5uZBDqC0B1xuBzBYVJQY6Y_Z1TkOMc.webp"
+    },
+    {
+      "name": "GroupedList",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/groupedlist",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/rnas37deVTp5GWgAjazagaIEKr2237Xg2mWGUlh1_vc_2wIsH8.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/list",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/igDP0r14oDMy4-MgzM_x4uO1VOY1JpUUIolip5myEGg_13r5jx.webp"
+    },
+    {
+      "name": "Entity list",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/entity-list",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/5dMv9jAfORvkozHBtCPA6V5AM98VV1bsvyGLxadxBzg_7DSg.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/list",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/M1pdfC3JUHPQtxfA9Z0_inlPWaUa5PPcF-uja9XmPjA_qUcjk.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/list",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/-gH2BGEGkXxnjIzVay2yQdEHI_ZIEOMVV9mSuJG7npU_Ft1D1.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/lists/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/Ci3RSOoz0E1vtpF7EOuoq6U8nM1XmGVvImGMsP3qBO4_1FQLQK.webp"
+    },
+    {
+      "name": "InlineList",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#InlineList",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/dkzOXin35tE1fs6GqIjtWj4PTHE97ciZphOkOQEuMkg_1EzUXn.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#List",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/LbuCblY_ywXm1F3A8UObiYeKfjrTp68bIJv9Uaioei4_Z136CtA.webp"
+    },
+    {
+      "name": "DescriptionList",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/descriptionlist",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/MMTIHQsAxMqNb9W1DQmVKSkIq0ULBiogafsEX8ouF6U_1uCIUE.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/list",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/abzkJSicvZ8fNZkIM4brUOT9PpCr7OWh3khUXiOc208_Z1nkOHf.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/lists/overview",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/X23fWtfavqHefvPO4VS4YbDIWQxoprkhtJjYZAA3e6o_fYwvi.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Momentum Design",
+      "url": "https://momentum.design/components/list",
+      "tech": [
+        "React",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/vrEHINz5Nzwh86H0DrOFKYp0UKUyhPJysid6Na3zOl8_Z1m34ah.webp"
+    },
+    {
+      "name": "List Group",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/list-group",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/tf-iaYE5Ls4ce9UPjxr8TkLJXKTwHkjgA4BZJ47T4uU_Z5R2Tp.webp"
+    },
+    {
+      "name": "Lists",
+      "design_system": "Mozilla Protocol",
+      "url": "https://protocol.mozilla.org/components/detail/lists--default.html",
+      "tech": [
+        "Handlebars",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/N9DSpCglwixmvE6dUHUs1sDW4_sO6BTLbJOrMn3otcc_Z2fo9u8.webp"
+    },
+    {
+      "name": "Description list",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/2331ae-description-list",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/e2Rj5joJ8ozAg1KvpCoEWFXu7d7MsQveCqcK3GW_gXg_Z2nucQ9.webp"
+    },
+    {
+      "name": "Text List",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/615ae7-text-list",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/Wfw6DXyLe5W17dAvRC5GkZ55JkUMiMNXsxWs_SHgT1Y_dd8Yc.webp"
+    },
+    {
+      "name": "Ordered List",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/ordered-list/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/VMJZ6n4iu6F-90JOCZZ2vfWNGbsof6_pj69_OI9Ml1A_Z1a6Pxp.webp"
+    },
+    {
+      "name": "Unordered List",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/unordered-list/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/KSRVstp7kS-qPUNzEwNyfdGqrgEKlHfhmpkvk4RGJQU_5ws5J.webp"
+    },
+    {
+      "name": "Structured list",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/structured-list/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/pAJP7Qa0N_ZaluMPf-Jq6qMJodMcp6wXdHMajWdy1Gw_Tae7d.webp"
+    },
+    {
+      "name": "Contents list",
+      "design_system": "NHS Digital service manual",
+      "url": "https://service-manual.nhs.uk/design-system/components/contents-list",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/OzEAWrsQFrpKsFWqo914uZ971T4mcewU8zkhuM6j5E0_ZUboAk.webp"
+    },
+    {
+      "name": "Do and Don't list",
+      "design_system": "NHS Digital service manual",
+      "url": "https://service-manual.nhs.uk/design-system/components/do-and-dont-lists",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/PoSsATCX_kJGAFcn1yn-bGBRhgmw-IOlApNP3__2-Dk_1kUGEQ.webp"
+    },
+    {
+      "name": "Summary list",
+      "design_system": "NHS Digital service manual",
+      "url": "https://service-manual.nhs.uk/design-system/components/summary-list",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/8f3LgQ0cZy8AP38JdgS8hbykezfEL5ZjGvBgxngAcOI_Z1Jz9eA.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/list/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/rCx587V0dwTwUrB3MqAlrxRiGXfvQZ6ePuhWG4QK0Vc_1Jqon4.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Paste",
+      "url": "https://paste.twilio.design/components/list",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/ONHUYhLsGmkcdZoAaMm1YyRVt9L8WeGFl7pt0ImGKN0_ZaVLab.webp"
+    },
+    {
+      "name": "Description list",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/description-list/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/Rs5BzqBjvX0WNgWVDnwxkKv7ysAtLTjbViJ5Ipm3J_s_1LI0V7.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/list",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/2MNnoq3_lVvCXdDK_DMsl5B14Cw_PUX_6mkw-6aYZSg_195vuF.webp"
+    },
+    {
+      "name": "Simple list",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/simple-list",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/y07E2h_Kc1iSpm_eB9L-AOis82ukS93G6OxCQSWHpgM_MjONm.webp"
+    },
+    {
+      "name": "Ordered list",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/layout-and-structure/ordered-list",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/QOOS46TNfjp_FXrekGl_LPnFTE8pc84fSOjCC6duapQ_ZzOCtD.webp"
+    },
+    {
+      "name": "Unordered list",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/layout-and-structure/unordered-list",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/jXpI9Xu_L6pqY2QDuFOrx-z5Eoo_24xuvaf0wVErcFA_19FzDA.webp"
+    },
+    {
+      "name": "Text List",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/text-list/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/zW6U8jdvP-lf7kcfPZ1iaHqXn5JKPBwA7GzFNonmEcQ_Z1uJ6UB.webp"
+    },
+    {
+      "name": "Action list",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/action-list",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/298Ycf_Hk0yp6teFSVrFyLaxnwi6hfTh58H8GXOc-pM_1FkXrb.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/list-and-list-items",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/7AP4iTFUw0VKdNkuDz8Dvlw5iMCxE9_WfA71TYpKfQ0_4EHNP.webp"
+    },
+    {
+      "name": "Bullet List",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Lists/BulletList",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/o4y7-TWqXHodSfIajuJ4EgaDDt62Ph_3xO4HiB-2YNw_2hveby.webp"
+    },
+    {
+      "name": "Description List",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Lists/DescriptionList",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/Tvf596FmaiP7xnfWsga93lhMG9b2Rnw4RnK_Yu4CXeQ_1bQ3NR.webp"
+    },
+    {
+      "name": "Number List",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Lists/NumberList",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/k3n6fawZWrulhFQgsh2seucCaa910u-2CBfJdUUbCto_ZJyxhn.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/list/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/AxY6gOtwek-uxgWWnCuaPfOafQkCacFYG69_CzPYGhI_ZmEwGX.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/list-components/list/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/BZ_2OCTxXlncZWMf0PKiBCrc9xt-prXhZ_zehXjLS9s_Z1iMwMO.webp"
+    },
+    {
+      "name": "Bullet List",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/bullet-list",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/06gOa6l_BJb85Yyvc9mECFpmvmL93qGMICjdtZz44xw_Z12KD3T.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Thumbprint",
+      "url": "https://thumbprint.design/components/list/react/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/g-PiAxvdL7m0t3dm-WtFBzcuOm-3PevZTxWcnYLHc8g_1BNQa2.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/typography.html#lists",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/Y2IjjADe4sHFmMn7_91bWttVfIzBD5kHgm_ANe3qLWY_zvV1N.webp"
+    },
+    {
+      "name": "Numbered list",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/typography.html#numbered_list",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/-qQeKWWtMaGVjZicgRzu5OYvHqv4tMjfWRuGRN398G8_ZV02ch.webp"
+    },
+    {
+      "name": "Ticked list",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/typography.html#ticked_list",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/Lw99C4pcaYCGZKjb42FRWsY2vnCsUJLh7Rj0HfRSVCc_Z1na2jV.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "W3C design system",
+      "url": "https://design-system.w3.org/styles/lists.html",
+      "tech": [
+        "Sass",
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/SHHicqXvOJVpIuwlSsZZiV53t5pqpnyteYQRpVzK0tg_Z26a5Xx.webp"
+    },
+    {
+      "name": "List",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/typography/list",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/Yql9F0rGiD3x57qfp_4HDP6UcT0bw3YBeFK6eSPGP7o_9mJAA.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

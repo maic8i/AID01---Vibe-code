@@ -1,0 +1,32 @@
+{
+  "slug": "rocket-money-export-csv",
+  "app": "Rocket Money",
+  "flow": "Exporting to CSV",
+  "platform": "ios",
+  "query": "export transactions to CSV file",
+  "url": "https://mobbin.com/flows/08e8c80e-86ba-4f8f-89b8-9f0dafa311a3",
+  "screen_count": 4,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Màn Transactions: ô tìm kiếm, icon CSV và + trên header; nhóm October \"$26213 total spend\"; danh sách giao dịch kèm ngày, \"Pending\", số tiền (+ màu xanh cho khoản vào).",
+      "image": "assets/mobbin/rocket-money-export-csv-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Bottom sheet \"Export Transactions\": \"We'll send a CSV to …@gmail.com of your transactions based on the filters selected…\"; dòng Filters \"0 Applied ›\"; nút đen Export.",
+      "image": "assets/mobbin/rocket-money-export-csv-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Cùng bottom sheet, Filters \"7 Applied ›\"; nền phía sau hiện \"No transactions found\" (không có giao dịch khớp bộ lọc), nút Export vẫn đen như bình thường.",
+      "image": "assets/mobbin/rocket-money-export-csv-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Bottom sheet xác nhận: icon tích xanh, \"Export sent!\", \"You will receive an email to …@gmail.com with a link to your export. This may take a few minutes.\"; nút \"Got it, thanks\".",
+      "image": "assets/mobbin/rocket-money-export-csv-4.jpg"
+    }
+  ]
+}

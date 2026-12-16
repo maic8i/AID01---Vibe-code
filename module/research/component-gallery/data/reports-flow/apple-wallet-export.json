@@ -1,0 +1,207 @@
+{
+  "slug": "apple-wallet-export",
+  "updated": "2026-11-25",
+  "purpose": "Xuất giao dịch của một kỳ sao kê thẻ ra file, chọn định dạng rồi xem trước và chia sẻ.",
+  "summary": "Xuất gắn với kỳ sao kê tháng đang xem (giống BR-29 \"mở từ SCR-09 điền sẵn tháng đang xem\"). Link Export Transactions mở action sheet 4 định dạng, rồi xem trước file có nút chia sẻ. Kỳ US$0.00 vẫn xuất được file chỉ có dòng tiêu đề: trái BR-35 / MSG-21. Không có chọn khoảng khác, chọn loại, số giao dịch trước khi xuất.",
+  "steps": [
+    {
+      "step": "Mở sao kê tháng",
+      "screen": 1,
+      "note": "January 2026, 1 Jan – 31 Jan 2026; link Download PDF Statement, Export Transactions."
+    },
+    {
+      "step": "Chọn định dạng",
+      "screen": 2,
+      "note": "Action sheet \"Select a file format\": CSV, OFX, QFX, QBO."
+    },
+    {
+      "step": "Xem trước file",
+      "screen": 3,
+      "note": "\"Apple Card Transactions - Januar…\", chỉ dòng tiêu đề; nút X và nút chia sẻ."
+    }
+  ],
+  "states": [
+    {
+      "state": "Khoảng = tháng đang xem (điền sẵn)",
+      "value": "1, 2, 3"
+    },
+    {
+      "state": "Lối tắt / Tuỳ chọn khoảng (BR-29)",
+      "value": "—"
+    },
+    {
+      "state": "Chọn loại chi/thu (BR-30)",
+      "value": "—"
+    },
+    {
+      "state": "Xem trước \"Sẽ xuất {n} giao dịch\"",
+      "value": "—"
+    },
+    {
+      "state": "KHONG_CO_GIAO_DICH (MSG-21, chặn xuất)",
+      "value": "—"
+    },
+    {
+      "state": "Xem trước nội dung file",
+      "value": "3"
+    },
+    {
+      "state": "DANG_CHIA_SE (share sheet)",
+      "value": "?"
+    },
+    {
+      "state": "DANG_TAO_FILE",
+      "value": "?"
+    },
+    {
+      "state": "LOI (MSG-23/24)",
+      "value": "?"
+    },
+    {
+      "state": "Toast MSG-25",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Lối vào",
+      "value": "Link chữ xanh \"Export Transactions\" cuối màn sao kê tháng",
+      "ev": [
+        "apple-wallet-export:1"
+      ]
+    },
+    {
+      "name": "Chọn định dạng",
+      "value": "Action sheet 4 nút: CSV, OFX, QFX, QBO",
+      "ev": [
+        "apple-wallet-export:2",
+        "component:modal"
+      ]
+    },
+    {
+      "name": "Xem trước file",
+      "value": "Quick Look toàn màn, tên file ở header, nút X và nút chia sẻ",
+      "ev": [
+        "apple-wallet-export:3"
+      ]
+    },
+    {
+      "name": "Cột file",
+      "value": "Transaction Date, Clearing Date, Description, Merchant, Category, Type, Amount (USD), Purchased By",
+      "ev": [
+        "apple-wallet-export:3"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Khoảng xuất lấy sẵn theo tháng đang xem (January 2026, 1 Jan – 31 Jan): giống BR-29 khi mở từ SCR-09.",
+      "ev": [
+        "apple-wallet-export:1"
+      ]
+    },
+    {
+      "text": "Tên file có kỳ (\"Apple Card Transactions - Januar…\"): cùng ý BR-34 tên file thể hiện khoảng.",
+      "ev": [
+        "apple-wallet-export:3"
+      ]
+    },
+    {
+      "text": "Cột có Date, Category, Type, Amount: gần bộ cột BR-32 (Ngày, Loại, Danh mục, Số tiền); đơn vị tiền ghi ở tiêu đề \"Amount (USD)\" thay vì trong ô, hợp với số tiền là số thuần (US1.2).",
+      "ev": [
+        "apple-wallet-export:3"
+      ]
+    },
+    {
+      "text": "Xem trước file trước khi chia sẻ: người dùng thấy cột trước khi gửi, đúng \"biết trước sẽ nhận gì\" (PRD 4).",
+      "ev": [
+        "apple-wallet-export:3"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Kỳ US$0.00 vẫn cho xuất và ra file rỗng chỉ có tiêu đề; BR-35 / US1.1 yêu cầu 0 khớp thì không xuất, nút disabled kèm MSG-21.",
+      "ev": [
+        "apple-wallet-export:1",
+        "apple-wallet-export:3",
+        "component:empty-state"
+      ]
+    },
+    {
+      "text": "Không có số giao dịch trước khi bấm, không có dòng \"Sẽ xuất {n} giao dịch\" (SCR-11).",
+      "ev": [
+        "apple-wallet-export:1",
+        "apple-wallet-export:2"
+      ]
+    },
+    {
+      "text": "Thêm bước chọn định dạng (OFX/QFX/QBO) ngoài phạm vi: PRD 3.2 chỉ CSV. Gợi ý bỏ bước này, Xuất CSV đi thẳng share sheet (không phải từ nguồn).",
+      "ev": [
+        "apple-wallet-export:2"
+      ]
+    },
+    {
+      "text": "Không có chọn khoảng khác tháng, không có lọc chi/thu (BR-29, BR-30).",
+      "ev": [
+        "apple-wallet-export:1",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "text": "Lối vào là link chữ nhỏ cuối màn, xếp cùng Download PDF Statement: khó thấy so với nút chính \"Xuất CSV\" của SCR-11.",
+      "ev": [
+        "apple-wallet-export:1",
+        "component:button"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Xuất giao dịch",
+      "value": "Export Transactions"
+    },
+    {
+      "concept": "Chọn định dạng",
+      "value": "Select a file format"
+    },
+    {
+      "concept": "CSV",
+      "value": "Comma Separated Values (CSV)"
+    },
+    {
+      "concept": "Ngày",
+      "value": "Transaction Date / Clearing Date"
+    },
+    {
+      "concept": "Danh mục",
+      "value": "Category"
+    },
+    {
+      "concept": "Loại",
+      "value": "Type"
+    },
+    {
+      "concept": "Số tiền",
+      "value": "Amount (USD)"
+    }
+  ],
+  "naming_note": "Hai cột ngày (giao dịch / ghi sổ) là đặc thù thẻ tín dụng; BR-32 chỉ có một cột Ngày.",
+  "a11y": [
+    {
+      "text": "Các lựa chọn định dạng ghi tên đầy đủ kèm viết tắt (\"Comma Separated Values (CSV)\"), không chỉ viết tắt.",
+      "ev": [
+        "apple-wallet-export:2"
+      ]
+    },
+    {
+      "text": "Link Export Transactions chỉ phân biệt bằng màu xanh, không icon hay nền nút.",
+      "ev": [
+        "apple-wallet-export:1"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp share sheet sau nút chia sẻ, trạng thái đang tạo file, lỗi, toast, cảnh báo MSG-26, toggle kèm danh mục/ngân sách (BR-37). File rỗng nên không thấy định dạng ngày, số tiền, thoát ký tự (BR-31..33) hay thứ tự sắp (BR-34). Không biết có đổi được tháng trên màn sao kê."
+}

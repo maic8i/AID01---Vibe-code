@@ -1,0 +1,441 @@
+{
+  "slug": "skeleton",
+  "name": "Skeleton",
+  "aliases": [
+    "Skeleton loader"
+  ],
+  "description": "A placeholder layout for content which hasn't yet loaded, usually built up of grey boxes.",
+  "url": "https://component.gallery/components/skeleton/",
+  "examples": [
+    {
+      "name": "Skeleton",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/skeleton",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/XnQ92L4Ju6mvc4aB39AIbfooAnL38ULOZcn_PtLlwDk_s7BOe.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Auro",
+      "url": "https://auro.alaskaair.com/components/auro/skeleton",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/TPT_yIEoCLWwsIe4SbuvJ64mGCiUTc-bpapIKnkcTY4_ZB0rqc.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/skeleton/i-os-eJ7erVN7",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/fYj1_g6nVk3ILcsBEz0af9ewHjh3oBASdzYGgweBDsw_ZrdxHL.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/skeleton/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/U9v16nSTstqivKlxp72DfbA0i-sIcJni-_R6J-A6CMo_2hQbTC.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/skeleton",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/VU8veihtMgFrMZ3TNgWEqgMLqwkl_oVc3XOGBZUfoPw_ZQqSDP.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Cedar",
+      "url": "https://cedar.rei.com/components/skeleton",
+      "tech": [
+        "Vue",
+        "Sass",
+        "CSS Modules"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/ql9ONdM3IMEZ9rgMKZenYvchsAN68n8Ldx4SuxKf0ns_Z2qwtfa.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/skeleton",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/4mLxrq_L2OEGO4l52lboi_JNdnswHWQKVauYmBR8bCk_2quCfc.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/feedback-skeleton--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/Oz3HAK1jRLR5vb6TklcQJBpqyHduVk0a9yceVJvU56A_1t93FO.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/skeleton/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/xALdFH0e7CkkAH7VqN5wBRPvvhu-7eXTdBrpdnbMEDY_Z2tL7E3.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/79685a-skeleton/b/122d98",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/TfqlDdyQ08nIjnK0wL8ZoVkdJpdgritH9i31ys-9HL4_Z45bH1.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/display/skeleton/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/WeW5lNvWzPrfeMFNr6oQo1ONAUYUbzdZplLrn6qYssA_24eHh3.webp"
+    },
+    {
+      "name": "SkeletonLoader",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/958d23-skeletonloader",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/R7ThdWUMjXPa_seNF2I9tvDEkH9VKZTpaiyCYpAh1oU_xaC3A.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/components/skeleton/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/vY2dbD7etMjGmS2rLTHigO78CIdsD9IlG3NekTWHE6M_2hxFYy.webp"
+    },
+    {
+      "name": "Shimmer",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/shimmer",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/BoYLSJooOK3ruFtgYXtlYgvd6iYfFYi8q_AApDfPE3E_15IgLx.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/skeleton",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/v6Iupbfvv8ozZc181kaLmK_0xMna4zekPei8dvftwRk_Z1CQ9co.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/skeleton",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/J8lN8ni_Z67_REYUMnIZQ7Hw-l2Hje-PmmXai8aSEL4_Z2ewiQH.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/32abcc-skeleton",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/coUcMhmXh5BvDyrTaP7o3gIP05y5-yDV3_lht9s6g74_2u3v6g.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/skeleton/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/qA4Hw0VwzQOG9ItuoetLwNcIkgyQ6fMGagn39pdAKQw_Zafl8r.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Nucleus Design System",
+      "url": "https://britishgas.design/docs/components/ns-skeleton",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/jWMEmS72g6eckd2GHQT-AYR1DUtJl5ZwJzhKkXJcOKY_Z1EIf4Q.webp"
+    },
+    {
+      "name": "Skeleton loader",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/skeleton-loader",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/iysrJbiqfHPtcpZ0R7PBBzqKaT0mSvFH06gDf-jequ4_XSFL0.webp"
+    },
+    {
+      "name": "Skeleton loader",
+      "design_system": "Paste",
+      "url": "https://paste.twilio.design/components/skeleton-loader",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/nyAQmTOBnv0zw5pFahexUam9JW2c-0U6ux8TSwLp4BM_2qC1QX.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/skeleton",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/LBA9G90NN3Lph1JI64kOaCR7LuNM1MuM4pXeDHMYU1A_ZGp4wq.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/skeleton",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/FQogowAqOT_dXfSo7Jkb8_1P8CFcAjv6VDiOg4LTgaM_Z1LjS0z.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Red Hat design system",
+      "url": "https://ux.redhat.com/elements/skeleton/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/q10gx7CaKMejicZJZCmcDdDpnaHRyZAVY3qI3kvpRBA_Z1nCXMh.webp"
+    },
+    {
+      "name": "Skeleton loader",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/loaders/skeleton-loader/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/VV-7DsPcgZu20QNBj4ZpIbAHSFbuxScN1pmVdYJrBqw_Z5d9bR.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/skeleton",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/eJARVZcgsXqFsaeE5KMiAk8iKMME4v8dxywktQRR9VA_1nPw90.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/skeleton",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/Xg9SqkJpr5n8l1gc4ZYNv8wCfvOZOfSR2dsJDpUFbos_Z1yApPK.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/loading/skeleton",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/MYR7ApZm0dKCVIonZiowcvfznspZraS7nqDUulYtQUA_1JUVUH.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/skeleton/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/pCR8Bz5JWymSgod4GekHdEKYpLapKslTUqAKwoQwxI8_1y3q1O.webp"
+    },
+    {
+      "name": "Skeleton",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/indicators/skeleton",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/OTtVvluEdz6qt6gq0fPm4SHVdXoxXTfNA9i2GoVbupg_4CLvL.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

@@ -1,0 +1,64 @@
+{
+  "slug": "gopay-add-expense",
+  "updated": "2026-11-25",
+  "purpose": "Ghi tay một khoản chi không qua GoPay: số tiền, danh mục, ngày, ghi chú.",
+  "summary": "Số tiền là trọng tâm: keypad riêng có phím \"000\", số có dấu ngăn nghìn, 3 danh mục gợi ý một chạm, ngày ở header mặc định hôm nay và chặn ngày tương lai. Gần như trùng khung SCR-02.",
+  "steps": [
+    { "step": "Điểm vào", "screen": 1, "note": "Màn Expense report tháng (Rp0), nút \"Add expense\" ở góc trên và ở thẻ cuối." },
+    { "step": "Mở form", "screen": 2, "note": "Ngày ở header \"Today, 17 Mar 2025\"; ô số tiền \"Rp\"; ô \"Add more details if you'd like\"; 3 danh mục + More; keypad số có \"000\", xoá lùi và + − × ÷; nút \"Add expense\"." },
+    { "step": "Đổi ngày", "screen": 3, "note": "Chạm header mở date picker tháng; ngày sau hôm nay bị làm mờ." },
+    { "step": "Chọn ngày đã qua", "screen": 4, "note": "Chọn 13; hôm nay (17) vẫn có viền tròn để dễ quay lại." },
+    { "step": "Nhập số tiền", "screen": 6, "note": "\"Rp350.000\" hiện dấu chấm ngăn nghìn." },
+    { "step": "Ghi chú", "screen": 8, "note": "Sheet riêng \"Add details\", đếm ký tự \"16 characters\", nút Clear và Submit." },
+    { "step": "Chọn danh mục ngoài gợi ý", "screen": 10, "note": "\"More\" mở sheet \"Choose category\" lưới 10 danh mục." },
+    { "step": "Danh mục đã chọn", "screen": 11, "note": "Groceries có dấu tick, được đưa lên đầu hàng gợi ý." },
+    { "step": "Sau khi lưu", "screen": 12, "note": "Màn chi tiết: số tiền, danh mục, ghi chú, ngày; nút sửa, xoá, chia sẻ." }
+  ],
+  "states": [
+    { "state": "Form trống", "value": "2" },
+    { "state": "Đã nhập số tiền", "value": "6" },
+    { "state": "Ngày tương lai disabled", "value": "3" },
+    { "state": "Danh mục đã chọn", "value": "11" },
+    { "state": "Nút lưu disabled khi thiếu số tiền / danh mục", "value": "?" },
+    { "state": "Lỗi vượt giới hạn số tiền", "value": "?" },
+    { "state": "Toast xác nhận đã lưu", "value": "?" },
+    { "state": "Xoá + hoàn tác", "value": "?" },
+    { "state": "Thu (income)", "value": "—" }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    { "name": "Nhập số tiền", "value": "Keypad riêng trên màn (không dùng bàn phím hệ thống), có phím \"000\" và xoá lùi", "ev": ["gopay-add-expense:2"] },
+    { "name": "Định dạng tiền", "value": "Ký hiệu tiền đứng trước, dấu chấm ngăn nghìn khi đang gõ", "ev": ["gopay-add-expense:6"] },
+    { "name": "Gợi ý danh mục", "value": "3 danh mục icon tròn + \"More\"; danh mục vừa chọn nhảy lên đầu", "ev": ["gopay-add-expense:2", "gopay-add-expense:11"] },
+    { "name": "Chọn danh mục đầy đủ", "value": "Bottom sheet lưới 4 cột", "ev": ["gopay-add-expense:10"] },
+    { "name": "Ngày", "value": "Dòng nhỏ ở header, mặc định \"Today\"; chạm mở date picker dạng dialog", "ev": ["gopay-add-expense:2", "gopay-add-expense:3"] },
+    { "name": "Ghi chú", "value": "Ô một dòng trên form; chạm mở sheet soạn riêng có đếm ký tự", "ev": ["gopay-add-expense:7"] }
+  ],
+  "learn": [
+    { "text": "Keypad riêng có phím \"000\" ngay trên màn: gõ 350.000 chỉ cần 4 chạm, khớp BR-01 / SCR-02 #6.", "ev": ["gopay-add-expense:6", "component:text-input"] },
+    { "text": "Ngày mặc định hôm nay, đặt nhỏ ở header nên không chiếm chỗ, vẫn đổi được khi cần ghi bù.", "ev": ["gopay-add-expense:2", "gopay-add-expense:5"] },
+    { "text": "Date picker làm mờ ngày tương lai và giữ viền ở hôm nay: chặn đúng BR-05 mà không cần báo lỗi.", "ev": ["gopay-add-expense:3", "gopay-add-expense:4"] },
+    { "text": "Danh mục vừa chọn từ \"More\" được đẩy lên hàng gợi ý, có dấu tick: thấy ngay đã chọn gì.", "ev": ["gopay-add-expense:11"] },
+    { "text": "Ghi chú là tuỳ chọn, chữ gợi ý nói rõ \"if you'd like\".", "ev": ["gopay-add-expense:2"] }
+  ],
+  "avoid": [
+    { "text": "Keypad có phím + − × ÷ (máy tính). Với VND số nguyên, thêm phép tính làm keypad rối và dễ bấm nhầm; SRS chỉ yêu cầu 0–9, \"000\", xoá lùi. Gợi ý bỏ (không phải từ nguồn).", "ev": ["gopay-add-expense:2"] },
+    { "text": "Chỉ có 3 gợi ý danh mục, SRS BR-04 cần 4. Ô gợi ý thứ 4 vẫn để \"More\" như GoPay sẽ hết chỗ; cần hàng chips cuộn ngang hoặc 4 + \"Tất cả\".", "ev": ["gopay-add-expense:2"] },
+    { "text": "Không thấy số tiền đọc bằng chữ dưới ô nhập; 350.000 và 3.500.000 chỉ khác một nhóm số. SRS BR-01 bắt buộc có.", "ev": ["gopay-add-expense:6"] },
+    { "text": "Ghi chú mở sheet riêng là thêm một bước; SRS chỉ cần ô text thường. Gợi ý: ô inline, dùng bàn phím hệ thống (không phải từ nguồn).", "ev": ["gopay-add-expense:7"] }
+  ],
+  "naming": [
+    { "concept": "Màn thêm", "value": "Add expense manually" },
+    { "concept": "Nút lưu", "value": "Add expense" },
+    { "concept": "Ghi chú", "value": "Add details" },
+    { "concept": "Chọn danh mục", "value": "Choose category" },
+    { "concept": "Danh mục khác", "value": "Others / More" }
+  ],
+  "naming_note": "Nút lưu dùng động từ trùng tiêu đề màn (Add expense), rõ hơn \"Save\".",
+  "a11y": [
+    { "text": "Danh mục có cả icon và nhãn chữ, không chỉ icon.", "ev": ["gopay-add-expense:10"] },
+    { "text": "Trạng thái đã chọn dùng cả viền xanh và dấu tick, không chỉ màu.", "ev": ["gopay-add-expense:11"] }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp: nút lưu disabled, lỗi vượt giới hạn, toast sau lưu, xoá/hoàn tác, ghi khoản thu. Màn 12 là chi tiết sau lưu, khác SRS (SRS về màn trước + toast MSG-02)."
+}

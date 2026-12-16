@@ -1,0 +1,79 @@
+{
+  "slug": "tooltip",
+  "updated": "2026-11-25",
+  "summary": "Nhãn nổi ngắn, chỉ chữ, không tương tác, hiện khi hover hoặc focus vào một phần tử tương tác. Không chứa thông tin bắt buộc. Cần mở bằng click/tap hoặc có link/nút bên trong thì là toggletip/popover. Nhiều DS nói rõ tooltip không chạy trên thiết bị cảm ứng.",
+  "use_when": [
+    { "text": "Gắn nhãn cho icon button / icon không có chữ.", "src": ["carbon", "atl", "primer-g", "pf"] },
+    { "text": "Chi tiết thêm cho điểm dữ liệu trong chart/table (PatternFly); Carbon có chart tooltip gắn sẵn trong data viz.", "src": ["pf", "carbon"] },
+    { "text": "Thông tin phụ, không thiết yếu: phím tắt, giải thích icon ngắn, định nghĩa thuật ngữ.", "src": ["atl", "polaris", "carbon"] },
+    { "text": "Hiện chữ bị cắt khi không tránh được cắt (nội dung người dùng tạo); bản thân tooltip không được cắt chữ.", "src": ["atl"] }
+  ],
+  "dont_use": [
+    { "text": "Thông tin quan trọng để hiểu, quyết định, hoàn thành việc: dùng helper text, label, error, inline message luôn hiện.", "src": ["carbon", "atl", "polaris"] },
+    { "text": "Nội dung có link, nút, ảnh: dùng toggletip, popup/modal, popover.", "src": ["carbon", "atl", "polaris", "pf"] },
+    { "text": "Trên phần tử không tương tác (div, span, p, lozenge) hoặc nút disabled: bàn phím/screen reader không với tới.", "src": ["atl", "primer-g", "rs"] },
+    { "text": "Lặp lại đúng nhãn đã có trên trigger.", "src": ["atl", "primer-g"] },
+    { "text": "Thiết bị cảm ứng: Polaris nói tooltip không hoạt động trên điện thoại/máy tính bảng; info quan trọng thì hiện sẵn trên mobile.", "src": ["polaris"] },
+    { "text": "Cần nhiều tooltip: thiết kế có thể chưa rõ, sửa label/layout trước. Primer: tooltip là lựa chọn cuối.", "src": ["polaris", "primer"] }
+  ],
+  "vs": [
+    { "component": "Toggletip (Carbon)", "diff": "Tooltip mở bằng hover/focus, ngắn, không tương tác. Toggletip mở bằng click hoặc Enter/Space, đóng khi bấm lại trigger, bấm ra ngoài hoặc Esc; được chứa nút/link.", "src": ["carbon", "carbon-tt"] },
+    { "component": "Popover", "diff": "PatternFly: tooltip để nhận diện, hiện khi hover; popover cho mô tả dài, định dạng, ảnh, link, mở khi click. Carbon: popover là lớp nền của tooltip, toggletip, menu.", "src": ["pf", "carbon"] },
+    { "component": "Definition tooltip (Carbon)", "diff": "Định nghĩa thuật ngữ inline; trigger gạch chân chấm; hover hoặc click.", "src": ["carbon"] },
+    { "component": "Modal / disclosure", "diff": "Primer: thay tooltip cho nội dung dài/có cấu trúc, và chạy được trên mobile.", "src": ["primer-g"] },
+    { "component": "ContextualHelp (Spectrum)", "diff": "Thêm ngữ cảnh cạnh phần tử disabled/không tương tác, thay vì tooltip.", "src": ["rs"] }
+  ],
+  "anatomy": [
+    { "part": "Trigger", "note": "Phải là phần tử tương tác (button, link), focus được và làm gì đó khi bấm.", "src": ["carbon", "atl", "primer-g"] },
+    { "part": "Caret tip", "note": "Mũi nối container với trigger.", "src": ["carbon"] },
+    { "part": "Container / Content", "note": "Chỉ chữ; ngắn (icon button: 1–2 từ). Polaris slot chỉ nhận text/paragraph.", "src": ["carbon", "atl", "polaris"] },
+    { "part": "Keyboard keys (tuỳ chọn)", "note": "Phím tắt; Atlassian prop shortcut, Primer keybindingHint.", "src": ["atl", "atl-code", "primer"] }
+  ],
+  "states": [
+    { "state": "Closed (mặc định)", "note": "Ẩn mặc định.", "src": ["carbon"] },
+    { "state": "Open (hover / focus)", "note": "Carbon: 'on (hover and focus)'. Focus bàn phím mở ngay; delay chỉ áp cho hover (Spectrum).", "src": ["carbon", "rs"] },
+    { "state": "Dismiss", "note": "Đóng khi rời pointer, blur, Esc; Atlassian thêm scroll và pointer press.", "src": ["carbon-a11y", "atl-code"] },
+    { "state": "Delay", "note": "PatternFly 300 ms vào; Atlassian delay 300 ms cho cả hiện và ẩn; Primer short/medium/long = 50/400/1200 ms; Spectrum 1500 ms + warmup/cooldown.", "src": ["pf", "atl-code", "primer", "rs"] },
+    { "state": "Chỉ một tooltip mở", "note": "Spectrum: chỉ một tooltip mở mỗi lúc.", "src": ["rs"] }
+  ],
+  "variants": [
+    { "name": "type", "values": "label / description (mặc định)", "note": "label → aria-labelledby; description → aria-describedby.", "src": ["primer", "primer-g"] },
+    { "name": "direction", "values": "n / ne / e / se / s (mặc định) / sw / w / nw", "note": "Tự chỉnh để không tràn viewport.", "src": ["primer"] },
+    { "name": "placement · align", "values": "top / bottom / left / right (auto) · start / center / end", "note": "", "src": ["carbon"] },
+    { "name": "position", "values": "Placement | mouse / mouse-x / mouse-y (mặc định bottom)", "note": "Theo vị trí chuột; với bàn phím thì neo vào target.", "src": ["atl-code"] },
+    { "name": "variant", "values": "neutral / positive / negative / info (+ showIcon)", "note": "", "src": ["rs"] }
+  ],
+  "naming_props": {
+    "columns": ["Carbon", "Atlassian", "Primer", "Spectrum (React)", "Polaris"],
+    "rows": [
+      { "concept": "Tên component", "values": ["Tooltip · Toggletip · DefinitionTooltip", "Tooltip", "Tooltip (TooltipV2)", "TooltipTrigger + Tooltip", "s-tooltip"] },
+      { "concept": "Nội dung", "values": ["(text)", "content", "text", "children", "children (text)"] },
+      { "concept": "Vị trí", "values": ["align · placement", "position · mousePosition", "direction", "placement · offset · shouldFlip", "— (tự động)"] },
+      { "concept": "Delay", "values": ["—", "delay (300)", "delay (short/medium/long)", "delay (1500)", "—"] },
+      { "concept": "Điều khiển mở", "values": ["open/closed", "onShow · onHide", "—", "isOpen · defaultOpen · onOpenChange · trigger", "interestFor (trigger)"] },
+      { "concept": "Touch", "values": ["— (không nói)", "— (khó phát hiện khi không có hover)", "— (chỉ hover/focus)", "— (không nói)", "Không hỗ trợ touch"] }
+    ],
+    "recommendation": "Gợi ý cho bar chart chi tiêu theo ngày (không phải từ nguồn): tap vào cột không phải tooltip chuẩn. Polaris nói tooltip không chạy trên touch [polaris]; hành vi mở bằng tap/click là của toggletip, đóng bằng tap lại, tap ngoài, Esc [carbon-tt]. Carbon và PatternFly có tooltip cho điểm dữ liệu chart [carbon, pf] nhưng không mô tả touch. Gợi ý đặt tên `ChartDatumTip` (hoặc `BarTooltip`) với prop `open`, `onOpenChange`, `anchor` (cột đang chọn), `date`, `amount`; nội dung chỉ chữ; chỉ một tip mở mỗi lúc [rs]; cột được chọn cần state selected để thấy cột nào đang mở. Gợi ý thêm (không phải từ nguồn): ngày + số tiền nên có trong accessibilityLabel của mỗi cột, vì screen reader không dựa được vào tip."
+  },
+  "a11y": [
+    { "text": "Trigger phải focus được và hover được để mọi người mở được; không đặt trên chữ thường hay nút disabled.", "src": ["rs", "atl", "primer-g"] },
+    { "text": "Không tab vào tooltip được nên không chứa nội dung tương tác.", "src": ["carbon", "atl"] },
+    { "text": "Bàn phím: focus mở, Esc hoặc rời focus đóng.", "src": ["carbon-a11y"] },
+    { "text": "Carbon: span role=tooltip aria-hidden=true, trigger dùng aria-labelledby. Primer: label → aria-labelledby, description → aria-describedby. Spectrum: tooltip mô tả trigger, icon-only vẫn cần aria-label.", "src": ["carbon-a11y", "primer-g", "rs"] },
+    { "text": "Atlassian copy content vào phần tử ẩn cho screen reader; có isScreenReaderAnnouncementDisabled để tránh đọc 2 lần; không tự đặt role=tooltip trên component custom.", "src": ["atl-code"] },
+    { "text": "Khó phát hiện trên thiết bị không có hover; phím tắt trong tooltip bị ẩn với assistive tech.", "src": ["atl"] }
+  ],
+  "sources": {
+    "carbon": { "name": "Carbon — Tooltip usage", "url": "https://carbondesignsystem.com/components/tooltip/usage/" },
+    "carbon-a11y": { "name": "Carbon — Tooltip accessibility", "url": "https://carbondesignsystem.com/components/tooltip/accessibility/" },
+    "carbon-tt": { "name": "Carbon — Toggletip usage", "url": "https://carbondesignsystem.com/components/toggletip/usage/" },
+    "atl": { "name": "Atlassian — Tooltip usage", "url": "https://atlassian.design/components/tooltip/usage" },
+    "atl-code": { "name": "Atlassian — Tooltip code", "url": "https://atlassian.design/components/tooltip/code" },
+    "primer": { "name": "Primer — Tooltip", "url": "https://primer.style/design/components/tooltip" },
+    "primer-g": { "name": "Primer — Tooltip guidelines", "url": "https://primer.style/product/components/tooltip/guidelines/" },
+    "pf": { "name": "PatternFly — Tooltip design guidelines", "url": "https://www.patternfly.org/components/tooltip/design-guidelines" },
+    "rs": { "name": "React Spectrum — Tooltip", "url": "https://react-spectrum.adobe.com/react-spectrum/Tooltip.html" },
+    "polaris": { "name": "Polaris (App Home) — Tooltip", "url": "https://shopify.dev/docs/api/app-home/web-components/typography-and-content/tooltip" }
+  },
+  "not_covered": "spectrum.adobe.com/page/tooltip (404) và m3.material.io (SPA) chưa đọc; đã dùng React Spectrum thay. Không DS nào trong nguồn mô tả tap-to-show trên mobile cho chart tooltip; Carbon chart tooltip chỉ được nhắc, chưa đọc trang data-viz. WCAG 1.4.13 (hoverable/persistent) không nguồn nào nêu; tab Accessibility của PatternFly/Primer chưa đọc."
+}

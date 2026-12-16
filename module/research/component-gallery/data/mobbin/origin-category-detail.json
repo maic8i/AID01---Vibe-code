@@ -1,0 +1,22 @@
+{
+  "slug": "origin-category-detail",
+  "app": "Origin",
+  "flow": "Category detail",
+  "platform": "ios",
+  "query": "category spending detail with list of transactions in that category",
+  "url": "https://mobbin.com/flows/f4945a01-0497-423c-80e9-cbd0244ecfbd",
+  "screen_count": 2,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Giống origin-reports:1: \"BREAKDOWN & BUDGET\", tab Expenses/Budget/Income, donut \"$760 Spent this month\", danh sách Other 71% $539, Shopping 17.2% $131, Groceries 9% $69, Personal care 1.6% $13; SEE MORE.",
+      "image": "assets/mobbin/origin-category-detail-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet CATEGORY DETAIL (nút ×): icon + \"Shopping\"; ô \"Set a budget\" + bút chì. Dải cột theo tháng: $543 Feb, $201 Mar, $446 Apr, $131 May (May tô cam). \"Sort by NEWEST\" ▾. Giao dịch: Official Store May 8 $57.81, Mogmog May 8 $57.81, Steinway Thrift Shop May 2 $15.75.",
+      "image": "assets/mobbin/origin-category-detail-2.jpg"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "slug": "lloyds-date-range",
+  "updated": "2026-11-25",
+  "purpose": "Chuyển kỳ xem chi tiêu: nút trước/sau và sheet chọn kiểu kỳ.",
+  "summary": "Header có ‹ kỳ › với nút sau mờ ở kỳ hiện tại (đúng US3.1 AC01), so sánh với kỳ trước bằng chip có mũi tên + chữ \"less than the previous 7 days\" (gần BR-23). Danh mục có \"{n} transactions\". Đổi sang Calendar month qua sheet radio + Save.",
+  "steps": [
+    {
+      "step": "Xem kỳ hiện tại",
+      "screen": 1,
+      "note": "‹ kỳ ›, so với kỳ trước"
+    },
+    {
+      "step": "Mở Edit date range",
+      "screen": 2,
+      "note": "Icon lịch"
+    },
+    {
+      "step": "Chọn Calendar month",
+      "screen": 3,
+      "note": "Radio + Save"
+    },
+    {
+      "step": "Xem tháng",
+      "screen": 4,
+      "note": "Thu và chi"
+    }
+  ],
+  "states": [
+    {
+      "state": "Nút sau disabled ở kỳ hiện tại",
+      "value": "1, 4"
+    },
+    {
+      "state": "So với kỳ trước (giảm)",
+      "value": "1"
+    },
+    {
+      "state": "So với kỳ trước (tăng)",
+      "value": "?"
+    },
+    {
+      "state": "Tháng trống",
+      "value": "?"
+    },
+    {
+      "state": "Tháng chưa kết thúc",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn thấy state đó · — = thấy màn nhưng không có · ? = flow không chụp tới",
+  "patterns": [
+    {
+      "name": "Chuyển kỳ",
+      "value": "‹ tên kỳ › ở header, nút sau mờ ở kỳ hiện tại",
+      "ev": [
+        "lloyds-date-range:1",
+        "lloyds-date-range:4"
+      ]
+    },
+    {
+      "name": "So sánh",
+      "value": "Chip mũi tên + \"£X less than the previous …\"",
+      "ev": [
+        "lloyds-date-range:1",
+        "component:badge"
+      ]
+    },
+    {
+      "name": "Chọn kiểu kỳ",
+      "value": "Sheet radio + Save",
+      "ev": [
+        "lloyds-date-range:2",
+        "component:modal"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Nút › mờ khi đang ở kỳ hiện tại: không sang được tương lai (US3.1 AC01, BR-21).",
+      "ev": [
+        "lloyds-date-range:1",
+        "lloyds-date-range:4"
+      ]
+    },
+    {
+      "text": "So sánh bằng mũi tên + chữ \"less than\" + số tiền, không chỉ màu (NFR a11y TN03).",
+      "ev": [
+        "lloyds-date-range:1"
+      ]
+    },
+    {
+      "text": "Mỗi danh mục ghi \"{n} transactions\" — người dùng tự đánh giá độ tin cậy (PRD 9).",
+      "ev": [
+        "lloyds-date-range:1"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "So sánh chỉ có số tiền, không có % (BR-23 cần cả hai).",
+      "ev": [
+        "lloyds-date-range:1"
+      ]
+    },
+    {
+      "text": "Nhiều kiểu kỳ (7 ngày, 30 ngày, chu kỳ tuỳ chỉnh): TN03 chỉ có tháng lịch (PRD 3.2).",
+      "ev": [
+        "lloyds-date-range:2"
+      ]
+    },
+    {
+      "text": "Ở chế độ tháng (màn 4) không thấy chip so sánh với tháng trước như ở chế độ 7 ngày.",
+      "ev": [
+        "lloyds-date-range:4"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Màn",
+      "value": "Spending insights"
+    },
+    {
+      "concept": "So sánh",
+      "value": "less than the previous 7 days"
+    },
+    {
+      "concept": "Kỳ tháng",
+      "value": "Calendar month"
+    }
+  ],
+  "a11y": [
+    {
+      "text": "Chip so sánh có icon mũi tên + chữ.",
+      "ev": [
+        "lloyds-date-range:1"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp: bấm ‹ sang tháng trước, tháng không có giao dịch, so sánh khi tăng, ghi chú tháng chưa kết thúc."
+}

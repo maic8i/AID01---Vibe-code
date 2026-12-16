@@ -1,0 +1,66 @@
+{
+  "slug": "edit-delete-transaction",
+  "flow": "Sửa giao dịch (TN01 · UC3)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "ynab-edit-transaction",
+    "monarch-edit-transaction"
+  ],
+  "summary": "YNAB làm đúng hướng SRS: chạm dòng mở lại form thêm ở chế độ sửa, mọi trường sửa được, Xoá đỏ cuối form + Save. Monarch sửa inline từng trường, không có Lưu. Không flow nào chụp MSG-08 (đổi ngày sang tháng khác). Xoá + Hoàn tác xem nhóm \"Sổ giao dịch, xoá, màn trống\".",
+  "common_good": [
+    {
+      "text": "Chạm dòng trong sổ là mở màn sửa với dữ liệu điền sẵn.",
+      "ev": [
+        "ynab-edit-transaction:2",
+        "monarch-edit-transaction:2"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không thấy thông báo khi đổi ngày sang tháng khác (MSG-08).",
+      "ev": [
+        "ynab-edit-transaction:2",
+        "monarch-edit-transaction:2"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Cách sửa",
+      "better": "ynab-edit-transaction",
+      "text": "YNAB: một form, nút Save rõ ràng, Cancel. Monarch: sửa inline, lưu ngay, không Lưu/Huỷ.",
+      "ev": [
+        "ynab-edit-transaction:3",
+        "monarch-edit-transaction:3"
+      ]
+    },
+    {
+      "aspect": "Nút Xoá ở màn sửa",
+      "better": "ynab-edit-transaction",
+      "text": "YNAB có Delete Transaction đỏ cuối form; Monarch không thấy trên màn.",
+      "ev": [
+        "ynab-edit-transaction:3",
+        "monarch-edit-transaction:3"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "SCR-02 chế độ sửa = form thêm điền sẵn + nút Xoá chữ đỏ ở cuối (SCR-02 #8), như YNAB.",
+      "ev": [
+        "ynab-edit-transaction:2",
+        "ynab-edit-transaction:3"
+      ]
+    },
+    {
+      "text": "Sau khi lưu mà ngày đổi sang tháng khác: toast MSG-08 \"Đã chuyển giao dịch sang tháng {m}/{yyyy}\" — tự thiết kế.",
+      "ev": [
+        "component:toast"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ report flow và SRS TN01; không phải từ nguồn.",
+  "not_covered": "Chưa có ví dụ: MSG-08, Cancel khi đã sửa (MSG-03), vuốt trái để xoá trong sổ."
+}

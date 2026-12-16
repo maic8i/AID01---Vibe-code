@@ -1,0 +1,84 @@
+{
+  "slug": "list",
+  "updated": "2026-11-25",
+  "summary": "Danh sách các mục xếp dọc. Có hai họ: list văn bản (ul/ol, chỉ để đọc) và list tương tác (mỗi dòng có icon, mô tả, hành động, chọn, kéo thả). Danh sách danh mục có kéo-sắp-xếp và nhóm bị ẩn thuộc họ tương tác: Carbon Contained list, Primer ActionList, Spectrum ListView, PatternFly Data list (draggable).",
+  "use_when": [
+    { "text": "Nhóm nhỏ các mục liên quan cần cấu trúc rõ (list văn bản).", "src": ["carbon"] },
+    { "text": "Danh sách có hành động inline / phần tử tương tác (button, link, tag, toggle) trong header hoặc dòng; các dòng cùng cấu trúc.", "src": ["carbon-contained"] },
+    { "text": "Xem, chọn, điều hướng, kéo thả các dòng có nội dung phong phú; tách chọn dòng khỏi hành động dòng.", "src": ["spectrum"] },
+    { "text": "Người dùng tự định thứ tự (draggable), vd xếp hạng loại/vai trò, quản lý cột.", "src": ["pf-datalist"] },
+    { "text": "Danh sách dọc các hành động/lựa chọn có icon, mô tả, nhóm có tiêu đề (ActionList.Group + GroupHeading).", "src": ["primer"] }
+  ],
+  "dont_use": [
+    { "text": "Dữ liệu phức tạp, cần sắp/lọc/chọn, nhiều cột: dùng data table.", "src": ["carbon"] },
+    { "text": "Lồng quá một cấp hoặc nội dung dài: dùng data table; cần nhiều tiêu đề cột: dùng structured list.", "src": ["carbon-contained"] },
+    { "text": "Dữ liệu nhiều chiều: dùng Table/DataGrid.", "src": ["fluent"] },
+    { "text": "Kéo thả bằng phím mũi tên làm cách thay thế: nên tránh, dùng button/menu chuẩn.", "src": ["atl-dnd-a11y"] }
+  ],
+  "vs": [
+    { "component": "List vs Contained list vs Structured list vs Data table (Carbon)", "diff": "List: thông tin đơn giản. Contained list: một header, nhiều dòng, có hành động inline. Structured list: nhiều tiêu đề cột. Data table: nhiều cột, tương tác nâng cao.", "src": ["carbon", "carbon-contained"] },
+    { "component": "Data list vs Table (PatternFly)", "diff": "Data list cho nội dung không dạng bảng, mỗi dòng khác nhau; table khi dữ liệu vừa cột.", "src": ["pf-datalist"] },
+    { "component": "ListView vs ListBox (Spectrum)", "diff": "ListView có nội dung dòng phong phú hơn và tách chọn dòng khỏi hành động dòng.", "src": ["spectrum"] },
+    { "component": "List thường vs list chọn được (Fluent)", "diff": "Mặc định role list/listitem; bật selection thành listbox/option; có phần tử focus phụ trong dòng thành grid/row.", "src": ["fluent"] }
+  ],
+  "anatomy": [
+    { "part": "Header / title nhóm", "note": "Carbon: tiêu đề 1–3 từ, sentence case. Primer: ActionList.GroupHeading (as h1–h6, variant subtle/filled, auxiliaryText).", "src": ["carbon-contained", "primer"] },
+    { "part": "Leading visual", "note": "Icon/avatar/ảnh trước chữ: slot `start` (Material), LeadingVisual (Primer). Icon không tương tác chỉ để trang trí, cùng màu chữ trừ khi báo trạng thái.", "src": ["material", "primer", "carbon-contained"] },
+    { "part": "Headline + supporting text", "note": "Material: slot headline, supporting-text, trailing-supporting-text. Primer: Description inline/block.", "src": ["material", "primer"] },
+    { "part": "Trailing action / visual", "note": "Primer TrailingAction bắt buộc `label` làm tên truy cập; TrailingVisual không tương tác. Material slot `end`.", "src": ["primer", "material"] },
+    { "part": "Drag handle", "note": "Icon grip bên trái; luôn hiện khi kéo là hành động chính, chỉ hiện khi hover/focus khi là hành động phụ; vùng chạm ≥ 24×24px nếu là nguồn kéo duy nhất. Dòng có nút/menu thì chỉ kéo bằng handle.", "src": ["atl-dnd-design", "pf-dnd"] },
+    { "part": "Divider", "note": "md-divider giữa các item; Primer ActionList.Divider hoặc showDividers; Carbon extended mặc định, inset khi cạnh component khác có divider.", "src": ["material", "primer", "carbon-contained"] }
+  ],
+  "states": [
+    { "state": "disabled", "note": "Không bấm, không chọn, không điều hướng (Primer); Material: không tương tác, không chọn. Spectrum disabledKeys, disabledBehavior=\"selection\" vẫn cho focus/kéo/hành động.", "src": ["primer", "material", "spectrum"] },
+    { "state": "selected · active", "note": "Primer: selected chỉ cho item chọn được; tối đa một active.", "src": ["primer"] },
+    { "state": "inactive", "note": "Primer inactiveText: lỗi hệ thống, icon cảnh báo thay visual.", "src": ["primer"] },
+    { "state": "loading", "note": "Primer item `loading`; Spectrum loadingState + onLoadMore.", "src": ["primer", "spectrum"] },
+    { "state": "idle · preview · dragging · drop", "note": "Atlassian: dragging giữ bản gốc opacity 0.4; drop thì flash nền selected 700ms. Drop indicator là đường 2px trước/sau.", "src": ["atl-dnd-design"] },
+    { "state": "ghost · onDrag · postDrag", "note": "PatternFly: bản sao nổi có viền active, các dòng khác dịch chỗ, thả xong trở về tĩnh.", "src": ["pf-dnd", "pf-datalist"] },
+    { "state": "empty", "note": "Spectrum có renderEmptyState (chưa đọc chi tiết).", "src": ["spectrum"] }
+  ],
+  "variants": [
+    { "name": "type (list văn bản)", "values": "unordered / ordered / nested", "note": "", "src": ["carbon"] },
+    { "name": "Contained list", "values": "on-page / disclosed · sm 32 / md 40 / lg 48 / xl 64", "note": "Nhiều section xếp chồng: on-page cách 16px, disclosed sát nhau; header sticky tuỳ chọn.", "src": ["carbon-contained"] },
+    { "name": "item type", "values": "text / button / link", "note": "text không tương tác.", "src": ["material"] },
+    { "name": "selectionVariant / selectionMode", "values": "single / multiple", "note": "Primer selectionVariant; Fluent selectionMode single/multiselect; Spectrum selectionMode + selectionStyle checkbox/highlight.", "src": ["primer", "fluent", "spectrum"] },
+    { "name": "Data list", "values": "compact / default / selectable / clickable / expandable / draggable", "note": "", "src": ["pf-datalist"] },
+    { "name": "ActionList variant · item size", "values": "inset / horizontal-inset / full · small / medium / large", "note": "", "src": ["primer"] }
+  ],
+  "naming_props": {
+    "columns": ["Primer", "Spectrum", "Fluent v9", "Material Web", "Carbon"],
+    "rows": [
+      { "concept": "Tên component", "values": ["ActionList · ActionList.Item", "ListView · Item", "List · ListItem", "md-list · md-list-item", "List · ContainedList"] },
+      { "concept": "Nhóm có tiêu đề", "values": ["ActionList.Group + GroupHeading", "—", "—", "item header + md-divider", "Contained list section (header)"] },
+      { "concept": "Chọn", "values": ["selectionVariant · selected", "selectionMode · selectedKeys", "selectionMode · selectedItems", "—", "—"] },
+      { "concept": "Disabled", "values": ["disabled", "disabledKeys", "—", "disabled", "—"] },
+      { "concept": "Hành động dòng", "values": ["onSelect · TrailingAction", "onAction", "onAction", "type=button · click()", "interactive element"] },
+      { "concept": "Kéo sắp xếp", "values": ["—", "dragAndDropHooks · onReorder", "— (không có)", "— (không có)", "—"] }
+    ],
+    "recommendation": "Gợi ý cho danh sách danh mục (không phải từ nguồn): CategoryList gồm section 'Đang dùng' và section 'Đã ẩn' có header [carbon-contained, primer]; CategoryRow gồm leading màu/icon, headline, toggle ẩn, drag handle bên trái [atl-dnd-design]. Theo Atlassian, mỗi dòng có một nút '…' (hoặc biến handle thành nút menu) chứa 'Di chuyển lên', 'Di chuyển xuống'; tên truy cập kèm tên danh mục, báo vị trí cũ/mới qua live region, trả focus về nút sau khi di chuyển [atl-dnd-a11y, atl-dnd-design]. Prop đề xuất: `items`, `onReorder(from,to)`, `section`, row `disabled`/`isDragging`. Mục 'Khác' không kéo được là ý riêng."
+  },
+  "a11y": [
+    { "text": "Material: md-list role=\"list\", item role=\"listitem\" + tabindex=0, roving tabindex; role do `type` quyết định.", "src": ["material"] },
+    { "text": "Fluent: ArrowUp/Down đi giữa item, Tab rời list; Space chọn; composite thì ArrowRight vào phần tử trong dòng, Esc về dòng.", "src": ["fluent"] },
+    { "text": "Luôn có cách không dùng con trỏ: nút mở menu với các kết quả (vd 'move to top'); một trigger cho mỗi item, không vừa nút '…' vừa handle-menu.", "src": ["atl-dnd-a11y"] },
+    { "text": "Tên truy cập của hành động di chuyển kèm tên mục (vd \"Move task 'clean dishes' to top of backlog\"); thông báo live region có tên mục + vị trí cũ/mới; trả focus về trigger.", "src": ["atl-dnd-a11y"] },
+    { "text": "Spectrum: kéo bằng phím qua drag handle focus được (Enter/Space bắt đầu, mũi tên chọn đích, Enter thả, Esc huỷ); screen reader trên mobile vuốt trái/phải giữa đích, chạm đúp để thả.", "src": ["spectrum-dnd"] },
+    { "text": "Giữ drag handle hiện rõ khi có thể.", "src": ["atl-dnd-design"] },
+    { "text": "ListView cần aria-label hoặc aria-labelledby, bản địa hoá mọi text.", "src": ["spectrum"] }
+  ],
+  "sources": {
+    "carbon": { "name": "Carbon — List usage", "url": "https://carbondesignsystem.com/components/list/usage/" },
+    "carbon-contained": { "name": "Carbon — Contained list usage", "url": "https://carbondesignsystem.com/components/contained-list/usage/" },
+    "primer": { "name": "Primer — ActionList", "url": "https://primer.style/design/components/action-list" },
+    "spectrum": { "name": "React Spectrum — ListView", "url": "https://react-spectrum.adobe.com/react-spectrum/ListView.html" },
+    "spectrum-dnd": { "name": "React Spectrum — Drag and drop", "url": "https://react-spectrum.adobe.com/react-spectrum/dnd.html" },
+    "fluent": { "name": "Fluent UI v9 — List spec (GitHub)", "url": "https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-list/library/docs/Spec.md" },
+    "material": { "name": "Material Web — List docs (GitHub)", "url": "https://github.com/material-components/material-web/blob/main/docs/components/list.md" },
+    "pf-datalist": { "name": "PatternFly — Data list design guidelines", "url": "https://www.patternfly.org/components/data-list/design-guidelines" },
+    "pf-dnd": { "name": "PatternFly — Drag and drop design guidelines", "url": "https://www.patternfly.org/components/drag-and-drop/design-guidelines" },
+    "atl-dnd-a11y": { "name": "Atlassian — Pragmatic drag and drop accessibility", "url": "https://atlassian.design/components/pragmatic-drag-and-drop/accessibility-guidelines" },
+    "atl-dnd-design": { "name": "Atlassian — Pragmatic drag and drop design guidelines", "url": "https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines" }
+  },
+  "not_covered": "Paste List redirect sang GitHub (không đọc). m3.material.io chưa đọc (SPA). Primer ActionList tab Guidelines/Accessibility, Carbon tab Accessibility của List/Contained list chưa đọc. React Spectrum ListView/dnd chỉ đọc 100k ký tự đầu (density, renderEmptyState, sections chưa rõ). Không nguồn nào dùng đúng chữ 'Move up'/'Move down': Atlassian có 'move to top', 'reorder above/below', ảnh chú thích 'move the field up or down'. PatternFly không nói cách thay thế bằng bàn phím. Không nguồn nào nói về nhóm mục bị ẩn."
+}

@@ -1,2 +1,8 @@
 .DS_Store
 .claude/settings.local.json
+_archive/
+node_modules/
+dist/
+dist-single/
+.vite/
+.cache/

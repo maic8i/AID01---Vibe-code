@@ -1,0 +1,150 @@
+{
+  "slug": "add-transaction",
+  "flow": "Thêm giao dịch (TN01 · UC1)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "gopay-add-expense",
+    "rocket-money-add-transaction",
+    "copilot-add-income"
+  ],
+  "summary": "Ba hướng: GoPay đặt số tiền làm trọng tâm (keypad riêng, \"000\", gợi ý danh mục một chạm); Copilot cũng số tiền lớn + keypad nhưng mở sheet là gõ tên trước; Rocket Money làm form ô nhập thường, bắt buộc nhập tên. PRD TN01 (≤ 10 giây, số tiền trước tiên) khớp hướng GoPay; lấy thêm segmented Chi/Thu và toast của Rocket Money, số tiền đổi màu theo loại của Copilot.",
+  "common_good": [
+    {
+      "text": "Ngày mặc định là hôm nay, vẫn đổi được.",
+      "ev": [
+        "gopay-add-expense:2",
+        "rocket-money-add-transaction:2",
+        "copilot-add-income:2"
+      ]
+    },
+    {
+      "text": "Danh mục có icon kèm tên chữ.",
+      "ev": [
+        "gopay-add-expense:10",
+        "rocket-money-add-transaction:3"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không thấy số tiền đọc bằng chữ để tránh sai số 0 (SRS BR-01 bắt buộc).",
+      "ev": [
+        "gopay-add-expense:6",
+        "rocket-money-add-transaction:3",
+        "copilot-add-income:3"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Nhập số tiền",
+      "better": "gopay-add-expense",
+      "text": "GoPay: keypad riêng có \"000\", số lớn ở đầu. Rocket Money: ô thường giữa form, bàn phím hệ thống.",
+      "ev": [
+        "gopay-add-expense:6",
+        "rocket-money-add-transaction:2"
+      ]
+    },
+    {
+      "aspect": "Chọn danh mục",
+      "better": "gopay-add-expense",
+      "text": "GoPay: 3 gợi ý một chạm + sheet lưới. Rocket Money: dropdown.",
+      "ev": [
+        "gopay-add-expense:2",
+        "gopay-add-expense:10",
+        "rocket-money-add-transaction:2"
+      ]
+    },
+    {
+      "aspect": "Trường bắt buộc",
+      "better": "gopay-add-expense",
+      "text": "GoPay: ghi chú tuỳ chọn. Rocket Money: Name bắt buộc.",
+      "ev": [
+        "gopay-add-expense:2",
+        "rocket-money-add-transaction:2"
+      ]
+    },
+    {
+      "aspect": "Chi / Thu",
+      "better": "rocket-money-add-transaction",
+      "text": "Rocket Money: segmented Spend/Income ở đầu form. GoPay: flow này chỉ có chi.",
+      "ev": [
+        "rocket-money-add-transaction:2"
+      ]
+    },
+    {
+      "aspect": "Hiển thị khoản thu khi nhập",
+      "better": "copilot-add-income",
+      "text": "Copilot: chọn Income thì số tiền đổi xanh ngay trong form. Rocket Money: chỉ segmented đổi, số tiền giữ màu. GoPay: flow chỉ có chi.",
+      "ev": [
+        "copilot-add-income:3",
+        "rocket-money-add-transaction:2"
+      ]
+    },
+    {
+      "aspect": "Xác nhận sau lưu",
+      "better": "rocket-money-add-transaction",
+      "text": "Rocket Money: về sổ + toast tóm tắt (giống MSG-02). GoPay: mở màn chi tiết, thêm một bước đóng.",
+      "ev": [
+        "rocket-money-add-transaction:4",
+        "gopay-add-expense:12"
+      ]
+    },
+    {
+      "aspect": "Chọn ngày",
+      "better": "gopay-add-expense",
+      "text": "GoPay: dòng nhỏ ở header, date picker làm mờ ngày tương lai. Rocket Money: ô Date ngang hàng các ô khác.",
+      "ev": [
+        "gopay-add-expense:3",
+        "rocket-money-add-transaction:2"
+      ]
+    },
+    {
+      "aspect": "Bộ chọn Chi/Thu",
+      "better": "rocket-money-add-transaction",
+      "text": "Rocket Money: một segmented. Copilot: hai bộ chọn cùng lúc (tab Regular/Income/Transfer + toggle Expense/Income), tên khác nhau cho cùng khái niệm.",
+      "ev": [
+        "rocket-money-add-transaction:2",
+        "copilot-add-income:3"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Khung SCR-02 theo GoPay: segmented Chi/Thu trên cùng, số tiền lớn, dòng đọc số bằng chữ, 4 chips danh mục + \"Tất cả\", dòng ngày, ô ghi chú inline, keypad 0–9/000/xoá lùi, nút Lưu.",
+      "ev": [
+        "gopay-add-expense:2",
+        "rocket-money-add-transaction:2"
+      ]
+    },
+    {
+      "text": "Chọn Thu thì số tiền đổi màu và có \"+\" ngay trong form (màu từ Copilot, dấu \"+\" để không chỉ dựa vào màu).",
+      "ev": [
+        "copilot-add-income:3",
+        "rocket-money-add-transaction:1"
+      ]
+    },
+    {
+      "text": "Bỏ phím phép tính khỏi keypad; ghi chú là ô inline, không mở sheet.",
+      "ev": [
+        "gopay-add-expense:2",
+        "gopay-add-expense:7"
+      ]
+    },
+    {
+      "text": "Sau lưu: về màn trước + toast như Rocket Money, không mở màn chi tiết.",
+      "ev": [
+        "rocket-money-add-transaction:4"
+      ]
+    },
+    {
+      "text": "Date: lối tắt Hôm nay / Hôm qua + lịch, ngày tương lai disabled như GoPay.",
+      "ev": [
+        "gopay-add-expense:3"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ 3 flow, đối chiếu với PRD/SRS TN01; không phải kết luận của nguồn.",
+  "not_covered": "Cả hai flow không chụp: nút lưu disabled, lỗi vượt giới hạn, sửa, xoá + hoàn tác, màn Tổng quan trống. Cần research thêm flow xoá/hoàn tác nếu muốn bằng chứng."
+}

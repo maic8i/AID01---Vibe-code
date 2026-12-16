@@ -1,0 +1,1738 @@
+{
+  "slug": "button",
+  "name": "Button",
+  "aliases": [],
+  "description": "Buttons trigger an action such as submitting a form or showing/hiding an interface component.",
+  "url": "https://component.gallery/components/button/",
+  "examples": [
+    {
+      "name": "Button",
+      "design_system": "98.css",
+      "url": "https://jdan.github.io/98.css/#button",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/MYqgXVRxWqrxx7TqcV0lf2OT6UUpVFonTj_17NZ-shk_Z1WAty1.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "A11Y Style Guide",
+      "url": "https://a11y-style-guide.com/style-guide/section-general.html#kssref-general-buttons",
+      "tech": [
+        "jQuery"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Unmaintained",
+        "Open source"
+      ],
+      "image": "assets/gallery/LtBLL1WhDt76dATaiUBtH3reGYjaQAbUl0ILDPJtv4g_Z14GQug.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/9Ezcl5flc_GAPLk9VqtzJyHIIBb3ROkvlmBIx55TZ3o_Z1IxknL.webp"
+    },
+    {
+      "name": "FloatButton",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/float-button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/bLzPzCKvNKQ1xfHQdtTbynn1p41eg4GdaXag0HNJV14_ZmneQd.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Ariakit",
+      "url": "https://ariakit.org/components/button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/dB3UnsVOI4OI9nlOwqiikxZbAw7_rDZtj0GEJ5esjCY_Z1VOls2.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/button/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/qDnFEmOKNfbfJZz5AhtKe_6vUKVIhEsvF3P4uzOTvUw_1xNluJ.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Auro",
+      "url": "https://auro.alaskaair.com/components/auro/button",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/X1rV6cRu9OxH4eg9hi6xB-j4Ai9QBIDxXNPHmjvbEoo_ZwVgSW.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Aurora",
+      "url": "https://design.gccollab.ca/component/buttons",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/TA-4aQ0L_hN9b9Ks0D2FBGjWCglvypFzhgDWDNIeGPo_UaGW8.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/button/overview-sxyKum4C",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/b7Z1DaMN1k_zY7jUkQYe2MPdAK8BFwvgTcbkV_3qXlY_Z2apJyx.webp"
+    },
+    {
+      "name": "Floating action button",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/floating-action-button/android-zd7lStkF",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/OVquggD8IgZ-LGue7uiZLhEvtuyNtn_Yp7f-eFduMrk_2gNEsp.webp"
+    },
+    {
+      "name": "Card button",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/card-button/compose-5pWaGYVz",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/9jlyC_VnATH3T8Zx79-JaN5K1qBh-Fx3UA5nLOTy6fk_Z1UqMpX.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/button/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/TjO6Su8JlqCJKrjOrSPl54H3dj4uKJkBn3SD54v2Qzc_Z23SA1P.webp"
+    },
+    {
+      "name": "Button Timed",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/button-timed/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/Kz2Vp-WDb8xxI93c1wt4xIulHH3IPKue5_qfy-vJuVo_Z1ccBQm.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/buttons",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/SqUiz3yGdodGoglcBf2GhTD4jpzUQd3KNBNusemB__E_Z16a3RL.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Bootstrap",
+      "url": "https://getbootstrap.com/docs/4.3/components/buttons/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/O8FnItUydfuy2BUEo442FuJi37issKB3pX9Ya9KR8oc_2oxQf9.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Brighton & Hove City Council Website pattern library",
+      "url": "http://design.brighton-hove.gov.uk/website-pattern-library.php?p=in-page-buttons",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/VkTRvuwnfavRwhPQOtnLrxoTDFjZTNQ8PNS_IFTki54_1gaKay.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Bulma",
+      "url": "https://bulma.io/documentation/elements/button/",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/cLD7fMf2kDKVwDj92qOdy3uceDN39u_4jjVPjfR-EBE_2fhhjA.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/button/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/yqMkznQu55QxB0HpAFJuesCt3760qE1AhX-hGUb0hUE_Z1yhyP.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/Button",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/J0L5ytO-QHefAewlwIGAIKKGyUwqzsWBxd0j6FMlbR8_Z2flIyR.webp"
+    },
+    {
+      "name": "CopyButton",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/CopyButton",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/EUh6ijFVs74EXN2MZMIyJ5lFLkrIRdAGCQtLDi0pso0_1n0UPU.webp"
+    },
+    {
+      "name": "IconButton",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/IconButton",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/S7RiETYc3mdtXHV8twAfMUkSx93X2aXX8JxXwxpQc5Y_Z1IvMJO.webp"
+    },
+    {
+      "name": "TagButton",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/TagButton",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/lBm71g-s0eIsrw7dEGB5oGXKqdfQMHIAP0RjVxdNujg_25D06O.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Cedar",
+      "url": "https://cedar.rei.com/components/button",
+      "tech": [
+        "Vue",
+        "Sass",
+        "CSS Modules"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/AzCXEk3Haz2C_qSdY4H8WbVU9oIUfosA1ysxU6DaO1g_ZInU9W.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/button",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/zHzMVL51-wkTTNrUwJWMDRZyGJEhKnSOMIH_5bbgN68_1URGNp.webp"
+    },
+    {
+      "name": "CloseButton",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/close-button",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/1am5DJtKUIXBh934mnVyZHQZsLOfGCAlbYIKKuoshXw_Zvdvmc.webp"
+    },
+    {
+      "name": "Icon Button",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/icon-button",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/SAWBCfTo6nQOKE0yYu5muOhF4aa2BRnOA-T5XWKw7po_ZH9xRM.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/button",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/dG93lklXl8sUA8pk5_GMoiY_AJnJcW4O-U-ax9XHVTk_Z1ISDcs.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/clickable-button--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/KZjlDCa042xJ5m8jsSOOa0DPTjqrEUhEAk8AJtV0MGI_2cvV1V.webp"
+    },
+    {
+      "name": "ButtonIcon",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/clickable-buttonicon--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/86wbh-lRtgHKavXh_0evtim00RZ_1NeAkIar0yUZJz8_1VsTIA.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/button/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/F93j7I7JWXmXk2A_NGVS10x0xU6d3QW_Jen8B9oqAqc_Z2mRTtD.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/8008f8-button/b/50afe1",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/XIKZMrfQkvrRIYMNM13eAos8olASup7NZGMayba_tBE_Z1dUPKS.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/button/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/76rM17Dqy0dCrDIYvvD4g_zdD4KPWwfCESHfUpcP57A_ZJ8KzC.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Duet Design System",
+      "url": "https://www.duetds.com/components/button/",
+      "tech": [
+        "Angular",
+        "Vue",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/a5YEpQO_quSN2HV0bJFvjWCN5d-bPCkISOMFRqa1Au4_HDWJf.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "eBay MIND Patterns",
+      "url": "https://ebay.gitbook.io/mindpatterns/input/button",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/ypJhChXsgY8FJPDVyC7II6JqWP1bAk9vP8r1-cuCRA0_1l2AHF.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/button",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/d5ehqgtXJRU7hjAS8W_sIZ6umwswz_UvBRByreVz4C4_Z1z1o4y.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/navigation/buttons/button/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/-PlCBF3u75qphNnrbj7XrVXaZAzrRyIzU_T9cD4MX28_ZowrGw.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/37fb17-button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/omwvE22JwWXJlwx6t0QD_TvGrAnsOz4CPVqKxvctD7E_ZS4vKn.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/components/buttons/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/9MmQbyhBQAZl-srruebO-1uT2tX8D2NmT0dtVGkf6ME_Z2bd7pr.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/button",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/l5i-icGYizIXQlqsPno3ICWGnOE8i1ggJCByKevwLU8_Z1jFcsj.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/button",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/kGSiRyurDf4lKnZs9KrFbGURNSTjblUctfdTLgzVqCM_1Li6yF.webp"
+    },
+    {
+      "name": "Copy button",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/copy-button",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/VVK1tQU-5QRqRjL0OkSp_Cu4LhROwbOtKnJT4u-0Vls_ZphWzR.webp"
+    },
+    {
+      "name": "Icon button",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/icon-button",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/ESh9iQSGq8cczvUZzM3bJ4OEDUaBc5TM_eAXy2mp5RI_1JYHb.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/OBws2KdWD08G7lZ-vmHx4aCRB4L4tyArdTrskvAH2Xo_Z1UqLdn.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/button",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/lhqyIWORzDN4pbShHK_RZz40RLcwMFPYkQZEwRVGhzE_16Lcb8.webp"
+    },
+    {
+      "name": "IconButton",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/iconbutton",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/4u7OTzu5lTicvNHjNuuDO_4cO2tgDNkybDhCPimDI9Q_Z2dqMMi.webp"
+    },
+    {
+      "name": "HelpButton",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/helpbutton",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/WUDUScOa6aLCM2beitlEUmUnsFM11k5PSQtdrwJkmXk_28a3gM.webp"
+    },
+    {
+      "name": "IconButtonFloating",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/iconbuttonfloating",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/iPBdLe1TP1_LIxOYsH2I05EhnTT-4wWrAxVolBJfqzc_ZQvH39.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/buttons/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/l-FTiTV8hnWh5hIfcpV0BhLifbEOfgC5a5uTfpNEkME_Z2bKh88.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "GOLD Design System",
+      "url": "https://gold.designsystemau.org/components/buttons/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/BHL7Ufo0viYMak-2C8On0xNqtnHwT_NGY1vkfJQrb84_Z1ppmVQ.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "GOV.UK Design System",
+      "url": "https://design-system.service.gov.uk/components/button/",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Open source"
+      ],
+      "image": "assets/gallery/cDwWMiYexExhStyPUYzZCjNvypwSX3lQU3M3wAXbdNM_1v3koE.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Grommet",
+      "url": "https://v2.grommet.io/button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/K_08shxzCiOderSfrkGP1imraPfDb3ErBKKdltw5_kU_ZFIzb2.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Headless UI",
+      "url": "https://headlessui.com/react/button",
+      "tech": [
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/HxtI_swp0-AKjZZWTXLAccUI8jRY_WZ1OUjrB1__oM0_4mJEU.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Helios",
+      "url": "https://helios.hashicorp.design/components/button",
+      "tech": [
+        "Ember",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/nuAMxbFiXagTz6eR60e4JxzoqFpqaNeRwSPFg863YVc_1Vx463.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Helsinki Design System",
+      "url": "https://hds.hel.fi/components/button",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/D1o-41S-6w7rZdQMWLeN3zU9oRcH9aefzuhWb098YnA_17P5ud.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/button",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/AWfyJnizwqqvGIo5AhXZy6VkKOi-gxDBWl0KToivTAo_Z21Bdfo.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#Button",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/rSiD6OxXX8M9HIXgEK0MX7HFOch2RY2PlWOyNHuVIy4_Z1AbfK2.webp"
+    },
+    {
+      "name": "CloseButton",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#CloseButton",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/BsDZsaerNWtLn3Wmgr64vZBrCgEezrYeEDROvi3rTgs_Z1Yzb3p.webp"
+    },
+    {
+      "name": "CondensedButton",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#CondensedButton",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/NxgXAms3WEHn6ShZHi5_btSKbLaQIISW_81FxJYcg_w_1Qtmls.webp"
+    },
+    {
+      "name": "IconButton",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#IconButton",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/6UDSAxoePT8hvusMy72ZEyK9QZ4dv1aNf3HexT0oEVE_1ce6XE.webp"
+    },
+    {
+      "name": "ToggleButton",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#ToggleButton",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/UT0uzf9BsK3hholDMTeiUx-C5E5z2YkzKoEp_ADF_Ek_Z1yNAC6.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/buttons",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/eZ5tsp2Gav5wGmpm9aOAO2K1597wvKXNVB7Lvcn3RzA_Z1FzKTs.webp"
+    },
+    {
+      "name": "IconButton",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/iconbutton",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/gLg2om-L5sqZ9S04-4532vZVgnRoFZC5vOCGgfL9HCI_1pUJIj.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/buttons/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/ol6DXsJezgVWCyISRo_vEuEAt_KVWA9CUja7GD0710w_co5Y1.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/all-buttons",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/mYItooXHun-TO5nopzSpk45Wvwk_IZ6GNNI14H3mQGQ_Z1gYn8C.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/button",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/jXehgh2JrfE4Swy3Ecn_VTRbsshl1fqOL3FnoKF14DE_7dMe1.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Mozilla Protocol",
+      "url": "https://protocol.mozilla.org/components/detail/button--primary.html",
+      "tech": [
+        "Handlebars",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/g_SfkLCACxQkF0-CsjNDPR3ZmoWQIDzXsetdYU3wM9I_Z6RgMe.webp"
+    },
+    {
+      "name": "Download button",
+      "design_system": "Mozilla Protocol",
+      "url": "https://protocol.mozilla.org/components/detail/download-button--default.html",
+      "tech": [
+        "Handlebars",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/PkYkRekYTWUzLKHSwZpDuHtqBzaFYqIUQnI8exSJHs0_Z1metgJ.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/886087-button",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/6Sa3JUu-HmdvfQSN12dxXIUYbuh2p4S-vHkjgz5v6dE_1KAgjU.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/button/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/PD8XNAaDnjwBmg2WQo5nTwlIdUO0fKJjvfkKbVYOZHg_Z2hdz9w.webp"
+    },
+    {
+      "name": "Buttons",
+      "design_system": "NHS Digital service manual",
+      "url": "https://service-manual.nhs.uk/design-system/components/buttons",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/1eVRKS5xLVFC5EUtEwUkDtqho81HmCRT2g9x5x2AVIQ_Z2kAryR.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "No Style Design System",
+      "url": "https://nostyle.onrender.com/components/button",
+      "tech": [
+        "Sass",
+        "jQuery"
+      ],
+      "features": [
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/m3Zx1-tE7hDH46kZ846Bk_0JtesAcBUDftPLctonFi8_lIBKf.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/button/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/mSbUsaqa6mC18sG3Ax9-OG6MaKO1jyd0Q9I63-I8ITI_Z11rsjq.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "ONS Design System",
+      "url": "https://ons-design-system.netlify.app/components/button/",
+      "tech": [
+        "HTML",
+        "Nunjucks",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/v_kEe7ukuUiGIUxKf6HTMw_dddnfxnPz1c62eCFN_JY_14X4KM.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Ontario Design System",
+      "url": "https://designsystem.ontario.ca/components/detail/buttons.html",
+      "tech": [
+        "HTML",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/WypimIrzWgJ-411jzC2M3FHQzvZOn_aMlbCnTUuALCE_Zt4fQO.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/button/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/o1HzQ065stTMyJjluBg4uf-QTiyFDicliNyxgMPMaLw_Z1s1iFy.webp"
+    },
+    {
+      "name": "Button link",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/buttonlink/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/0Oe3nqn1y4zrDtUu1AbzSRYj7JV5IjZIYh90PSqcwBk_mhFLD.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/button",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/mK0ZjpEW3Mh_PAWOlJ6BoOr_B_O40qUckgIY-SkmKQo_Z219zHH.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Paste",
+      "url": "https://paste.twilio.design/components/button",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/ePrHBw22-fwa_W4XbcbIuqYGubPIKnCuBTrvL4_Jk1E_KxOxD.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/button",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/3f39hL9sTL9c3YMdpUOSsSe78S6WLwMBMe8MdOPOKZA_EMljU.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Pharos",
+      "url": "https://pharos.jstor.org/components/button",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/BaAXdYpm_CZBezhBa2st3qrVdyw4vhsKAuKrwSKa0S4_ZF6z2A.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/actions/button",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/3eIHinhUAU-JY6Wd3OQUnVT0KkuSx9TK0qUVIhl-Fo4_17ESe9.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/button/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/XNJBPdYq3b7Xz-9VZG_BCqs-w7qB4pOMKwEKraAFqKI_ZkvnXM.webp"
+    },
+    {
+      "name": "Button Pure",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/button-pure/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/hubrlKp7VwXj_0ufHhyeJLu7-ZZn2l2dUSItUa6Tzuk_2sFjrA.webp"
+    },
+    {
+      "name": "Button Tile",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/button-tile/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/nJ2dW82l63GS4qIqEjuPxgLBg7nA9UwKXhLvqJkINcU_ZibjKv.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/DHpq-CLpbMVfhrYusPpJ-FLwFtsrnfFIQcwpKCxnf_Q_Z1QQSLV.webp"
+    },
+    {
+      "name": "Icon button",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/icon-button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/zksqpwq7A5WRPCaAlFjiQJsz5OpPvyjtfPc_kTRRTAQ_Z2k7FQC.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Purple3",
+      "url": "https://design.herokai.com/purple3/docs/#buttons",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/UwdQ2XC_S07klhLnq_ZOb615ptJC6vzwJ_w-zSQlVc8_Z1Q4fxQ.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/button",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/89c3sRMQEe4L_rdFrcxRELFn81gvaNKei9t7RnybJKQ_Z1gAeNY.webp"
+    },
+    {
+      "name": "Floating action button",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/floating-action-button",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/HFWKl63OpHmyK05o9L0grZmszqyJmKKQCAb3-Z2Hmi0_2dEBfo.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Red Hat design system",
+      "url": "https://ux.redhat.com/elements/button/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/ZKineQm0M3rtlW5Aa_buBtjK4-wVe_f3IWjlgATtlAA_1AXHKm.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Buttons/Button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/9RzMuEhRnae6p4vvbq54NShUy3b9w5eSyENkoOsLe3I_2eQRKE.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/button/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/DqA94cGipJCxhIxII6uO3BJ9CkHFci2RaD9h18LhHV8_VF7PG.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/forms/button/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/g7K8pLkk93CaaZrbQPA1nkPxSqAuTqcjvl6ldopIh9o_1s4eKP.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Seeds",
+      "url": "https://sproutsocial.com/seeds/components/button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/f7nCO01CrJJIT9Hcr5EVc7XvaJyFqc--qwJIng5ySS0_1XJfjI.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/AmEfYpFR3CqMtOkdYfZHhg7X-ZUGbaBg2m3IO_t4wvM_1KV2hj.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/button",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/QF8CnlxoRz7ABHMD4t6GzmH5WAf6julvrNzswrtU-6Q_1Yfowi.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/toggle",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/AyTS65XpglYfQy5j_vnQq52Zneh6QOZJPXhwfT2R_pw_ZhvQTM.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/button",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/ITg8kt-KNqV65isF63766xtOvf7tDYs-w7y_xXy1oUM_ZvdkTo.webp"
+    },
+    {
+      "name": "Icon button",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/icon-button",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/DNVN57zfnpRzPQ3I4FgBF8KVVJpCEVdiB3H83VoChUY_zBLfL.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Source",
+      "url": "https://theguardian.design/2a1e5182b/p/435225-button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/rmNh0cO5tmYTX6M8vg-ulNdpbH-jHIoKHq5Ukl01-Fw_iOnUU.webp"
+    },
+    {
+      "name": "Action button",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/action-button/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/Shw7-8zXLVMmn4p46U1lyLqyoAKck9flnbkGMkO5Vks_Z1whNPm.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/button/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/ukuE6ao3ZT84iab9Kwi4md6fDP_zc0phcU-dQvrsSN8_ZKANzh.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Stacks",
+      "url": "https://stackoverflow.design/product/components/buttons",
+      "tech": [
+        "Stimulus"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/wfCDiDoPc1DiOoHFu36Zj4OuTJy5Votx6NCAhGHnd0c_nOTB7.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/button",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/KlRvO2_eOk202Ik-bW_fym0_fKdOxw15UkpatVlDTvs_Z1sY8zx.webp"
+    },
+    {
+      "name": "Floating Action Button",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/fab",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/RaWZKzdQs4qw504hy_xZEisUy1TtynvuTqkuTZk7z1c_1n1Uqs.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Thumbprint",
+      "url": "https://thumbprint.design/components/button/usage/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/CS2lH9L-Gt91yY7XlDfDwFSs1bLwKLn1luGT5lMRbHY_Z2e2njn.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "United States Web Design System",
+      "url": "https://designsystem.digital.gov/components/button/",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/wuXLgBm-fI3FfQ2E1R4EnKNyEQBoISffekIRi4u6q1Y_ZcEAka.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/components.html#buttons",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/jWOLdgG0Z0-MsLhYhML0AjBZmom051mKPoF4z_2PPW0_26W5O.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/button/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/FIGyHmbKrMe5iBesgI0eOvLDpBF1phoLfjnWtwCfwaE_22S1tC.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "W3C design system",
+      "url": "https://design-system.w3.org/styles/buttons.html",
+      "tech": [
+        "Sass",
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/ssAF-pUQBfvcwtLaX9IJV5NRbpYvbaLamPD6xdOX09g_Z1zV1JN.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/actions/button",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/wUTJk4fzeZZbXBZ_yW1p0WBoaflQDd4U2XhI8lWZFAE_Z2jimon.webp"
+    },
+    {
+      "name": "Icon button",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/actions/icon-button",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/UCZXwLYBvMA4VrZt8iuhjgBK-O3xu2oMVV1m4RcDPCQ_2mxY52.webp"
+    },
+    {
+      "name": "Split button",
+      "design_system": "Wanda",
+      "url": "https://design.wonderflow.ai/get-started/components/actions/split-button",
+      "tech": [
+        "React",
+        "CSS Modules"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/Tqk5Dcj_0PiN95yCihkEigx1c6Y_-0APBU5PQG5uR70_ZlYMo3.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/button/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/2NLOSoa67kg6kbKW2TFlNYdzo28y7C13cJUcw0qHAtg_1MeCtb.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "West Midlands Network Design System",
+      "url": "https://designsystem.tfwm.org.uk/components/buttons/",
+      "tech": [
+        "HTML",
+        "Nunjucks",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/rbDcfdbtXeus4NS1R3qUYC8_kS8OJkyo06FDKRaow3U_1YH7lP.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Wise Design",
+      "url": "https://wise.design/components/button",
+      "tech": [
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/m1tGxsxFmEOQtHy_qcsW_5vQgsO7bxIEVScSsE9-b6I_1gDOGL.webp"
+    },
+    {
+      "name": "Circular button",
+      "design_system": "Wise Design",
+      "url": "https://wise.design/components/circular-button",
+      "tech": [
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/TszoSO9b81aYZA1OGvOqFPJWuMpB1geN5U2cvcfCUnI_1QjKzs.webp"
+    },
+    {
+      "name": "Button",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/buttons/button",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/-m3rO91V4v-qB1bn_b89RAk_Ohtvi49lUeURbQFelsw_JDu5T.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

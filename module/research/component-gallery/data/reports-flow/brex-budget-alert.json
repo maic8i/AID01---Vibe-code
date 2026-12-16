@@ -1,0 +1,158 @@
+{
+  "slug": "brex-budget-alert",
+  "updated": "2026-11-25",
+  "states_legend": "Số = màn thấy state đó · — = thấy màn nhưng không có · ? = flow không chụp tới",
+  "sources": {},
+  "purpose": "Bật và chỉnh ngưỡng cảnh báo cho một hạn mức chi (Brex, app chi tiêu doanh nghiệp).",
+  "summary": "Cảnh báo theo % hạn mức, mặc định 80% đúng mốc SAP_VUOT của TN02, chỉnh bằng slider kèm số tiền tương ứng; mỗi thay đổi lưu ngay kèm toast. Không thấy nội dung cảnh báo thực tế khi chạm mốc, cũng không có cảnh báo riêng cho mốc 100%.",
+  "steps": [
+    {
+      "step": "Mở hạn mức → Add alert",
+      "screen": 1,
+      "note": "Alerts nằm trong chi tiết hạn mức"
+    },
+    {
+      "step": "Bật Limit alert",
+      "screen": 3,
+      "note": "Mặc định 80%"
+    },
+    {
+      "step": "Chỉnh %",
+      "screen": 4,
+      "note": "Slider, hiện cả % và số tiền"
+    },
+    {
+      "step": "Bật nhắc hết hạn",
+      "screen": 5,
+      "note": "Picker 1–5 ngày"
+    },
+    {
+      "step": "Xem tóm tắt",
+      "screen": 7,
+      "note": "Danh sách cảnh báo đã bật"
+    }
+  ],
+  "states": [
+    {
+      "state": "Toggle tắt",
+      "value": "2"
+    },
+    {
+      "state": "Toggle bật + toast xác nhận",
+      "value": "3, 4, 6"
+    },
+    {
+      "state": "Picker mở",
+      "value": "5"
+    },
+    {
+      "state": "Banner cảnh báo (vàng)",
+      "value": "7"
+    },
+    {
+      "state": "Cảnh báo khi chạm mốc (MSG-15)",
+      "value": "?"
+    },
+    {
+      "state": "Cảnh báo đã vượt (MSG-16)",
+      "value": "?"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Ngưỡng mặc định",
+      "value": "80% — trùng mốc SAP_VUOT (BR-18)",
+      "ev": [
+        "brex-budget-alert:3"
+      ]
+    },
+    {
+      "name": "Phản hồi lưu",
+      "value": "Toast nêu lại giá trị vừa lưu",
+      "ev": [
+        "brex-budget-alert:4",
+        "brex-budget-alert:6",
+        "component:toast"
+      ]
+    },
+    {
+      "name": "Tóm tắt cảnh báo",
+      "value": "Dòng tiêu đề + mô tả ngưỡng",
+      "ev": [
+        "brex-budget-alert:7"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Mặc định 80% và hiện song song % với số tiền ($480.00 / $600.00): người dùng hiểu ngay mốc là bao nhiêu tiền.",
+      "ev": [
+        "brex-budget-alert:3"
+      ]
+    },
+    {
+      "text": "Toast ghi đúng giá trị vừa lưu (\"saved: 51%\", \"1 day before\") thay vì chỉ \"Saved\".",
+      "ev": [
+        "brex-budget-alert:4",
+        "brex-budget-alert:6"
+      ]
+    },
+    {
+      "text": "Sau khi bật, danh sách Alerts tóm tắt từng cảnh báo bằng chữ (\"Notify at 80%\").",
+      "ev": [
+        "brex-budget-alert:7"
+      ]
+    },
+    {
+      "text": "Banner cảnh báo dùng icon + nền vàng + câu chữ, không chỉ màu.",
+      "ev": [
+        "brex-budget-alert:7",
+        "component:alert"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Không có toggle riêng cho mốc 100% (\"đã vượt\"); chỉ có \"expired\" theo thời hạn. TN02 cần cả 80% lẫn 100% (US3.1 AC01–02).",
+      "ev": [
+        "brex-budget-alert:2"
+      ]
+    },
+    {
+      "text": "Slider cho phép 1%–100%: TN02 không cho chỉnh mốc (BR-18 cố định 80/100). Gợi ý: không đưa slider vào MVP (không phải từ nguồn).",
+      "ev": [
+        "brex-budget-alert:4"
+      ]
+    },
+    {
+      "text": "Lưu ngay khi kéo slider, mỗi lần kéo một toast: dễ ra nhiều toast liên tiếp.",
+      "ev": [
+        "brex-budget-alert:4"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Cảnh báo theo %",
+      "value": "Limit alert / Budget approaching limit"
+    },
+    {
+      "concept": "Mốc",
+      "value": "Notify at 80%"
+    },
+    {
+      "concept": "Hết hạn",
+      "value": "Budget expiring soon / Budget expired"
+    }
+  ],
+  "naming_note": "Hai tên cho cùng một cảnh báo (Limit alert ở sheet, Budget approaching limit ở tóm tắt).",
+  "a11y": [
+    {
+      "text": "Slider có nhãn số % và số tiền bên trên, không chỉ vị trí núm.",
+      "ev": [
+        "brex-budget-alert:3"
+      ]
+    }
+  ],
+  "not_covered": "Không chụp: thông báo/banner thực tế khi chạm 80% hay vượt 100%, nút đi tới ngân sách từ cảnh báo, giới hạn 1 lần/tháng (BR-19). Đây là cấu hình cảnh báo (đẩy), không phải banner trong app như MSG-15/16."
+}

@@ -1,0 +1,229 @@
+{
+  "slug": "copilot-category-detail",
+  "updated": "2026-11-25",
+  "purpose": "Từ danh sách danh mục (chi / hạn mức) chạm vào một danh mục để xem chi tiêu và giao dịch của nó.",
+  "summary": "Màn danh mục là bảng SPENT/BUDGET có thanh tiến độ màu, không có %. Chi tiết \"Other\" mở dạng sheet: tổng chi + \"$1,159 over\", cột theo tháng 12+ tháng, số liệu năm, Recurrings và giao dịch nhóm theo ngày/tháng. Không thấy \"{n} giao dịch\", % so tháng trước, chạm giao dịch → sửa.",
+  "steps": [
+    {
+      "step": "Danh sách danh mục",
+      "screen": 1,
+      "note": "\"$2,383 spent in Aug\", bảng Spent/Budget có thanh tiến độ."
+    },
+    {
+      "step": "Chi tiết danh mục",
+      "screen": 2,
+      "note": "SPENT $1,309.40, $1,159 over; cột theo tháng; key metrics; recurrings; giao dịch August."
+    },
+    {
+      "step": "Chọn tháng khác trong biểu đồ",
+      "screen": 3,
+      "note": "SPENT $1,183.35; giao dịch July, June."
+    }
+  ],
+  "states": [
+    {
+      "state": "Danh mục vượt hạn mức (đỏ, \"over\")",
+      "value": "1, 2, 3"
+    },
+    {
+      "state": "Danh mục còn trong hạn mức",
+      "value": "1"
+    },
+    {
+      "state": "Danh mục chi $0",
+      "value": "1"
+    },
+    {
+      "state": "Nhóm danh mục loại trừ (Excluded)",
+      "value": "1"
+    },
+    {
+      "state": "Tóm tắt \"{n} giao dịch\" (SCR-10)",
+      "value": "—"
+    },
+    {
+      "state": "Chênh lệch so tháng trước (SCR-10, BR-23)",
+      "value": "—"
+    },
+    {
+      "state": "Chạm giao dịch → sửa, quay lại cập nhật (US2.1, BR-28)",
+      "value": "?"
+    },
+    {
+      "state": "Xoá hết giao dịch → về SCR-09 (UC-08 A2)",
+      "value": "?"
+    },
+    {
+      "state": "Danh mục không có ngân sách",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Header chi tiết",
+      "value": "Icon + tên danh mục lớn, nhãn CATEGORY, SPENT + số tiền",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3"
+      ]
+    },
+    {
+      "name": "Trạng thái ngân sách",
+      "value": "Dòng phụ \"$1,159 over\" + chấm đỏ cạnh số; thanh tiến độ đỏ ở danh sách",
+      "ev": [
+        "copilot-category-detail:1",
+        "copilot-category-detail:2",
+        "component:progress-bar",
+        "component:badge"
+      ]
+    },
+    {
+      "name": "Lịch sử theo tháng",
+      "value": "Cột theo tháng + đường mốc hạn mức \"$150.50\"; tháng chọn được",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3"
+      ]
+    },
+    {
+      "name": "Giao dịch nhóm theo thời gian",
+      "value": "Tiêu đề tháng, mỗi dòng ngày + tên + icon + tiền",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3",
+        "component:list"
+      ]
+    },
+    {
+      "name": "Bảng danh mục",
+      "value": "Cột SPENT / BUDGET, thanh tiến độ giữa",
+      "ev": [
+        "copilot-category-detail:1",
+        "component:progress-bar"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Đầu màn chi tiết có tổng chi danh mục và trạng thái ngân sách bằng chữ \"$1,159 over\", khớp SCR-10 tóm tắt + tiến độ ngân sách (UC-08 A3, BR-27).",
+      "ev": [
+        "copilot-category-detail:2"
+      ]
+    },
+    {
+      "text": "Danh sách giao dịch nhóm theo tiêu đề thời gian (August / July / June) có ngày ở mỗi dòng, gần SCR-10 \"list nhóm theo ngày\".",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3",
+        "component:list"
+      ]
+    },
+    {
+      "text": "Danh mục chi $0 vẫn hiện trong bảng (Personal Care, Education, Utilities), gần BR-27.",
+      "ev": [
+        "copilot-category-detail:1"
+      ]
+    },
+    {
+      "text": "Chi tiết mở dạng sheet chồng lên danh sách, quay lại giữ ngữ cảnh. Gợi ý dùng cho SCR-10 nếu muốn nhẹ (không phải từ nguồn).",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3",
+        "component:modal"
+      ]
+    },
+    {
+      "text": "Danh mục xếp giảm dần theo số đã chi ($1,309 → $0), danh mục lớn nhất nằm trên (US1.2).",
+      "ev": [
+        "copilot-category-detail:1"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Bảng danh mục xếp giảm dần theo tiền chi nhưng không có cột % (BR-24). US1.2 cần cả tiền + %.",
+      "ev": [
+        "copilot-category-detail:1"
+      ]
+    },
+    {
+      "text": "Thanh tiến độ phân biệt bằng màu đỏ/vàng/xanh, không nhãn chữ ở từng dòng (SRS: tăng/giảm, trạng thái phải có chữ).",
+      "ev": [
+        "copilot-category-detail:1",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "text": "Không có \"{n} giao dịch\" và chênh lệch so tháng trước ở đầu SCR-10.",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3"
+      ]
+    },
+    {
+      "text": "Thêm KEY METRICS năm, Recurrings, biểu đồ 12+ tháng: xu hướng nhiều tháng ngoài phạm vi (PRD 3.2).",
+      "ev": [
+        "copilot-category-detail:2"
+      ]
+    },
+    {
+      "text": "Chấm đỏ cạnh số tiền không có chữ giải thích trong màn.",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Danh mục",
+      "value": "Category / Categories"
+    },
+    {
+      "concept": "Đã chi",
+      "value": "Spent"
+    },
+    {
+      "concept": "Hạn mức",
+      "value": "Budget / total budget"
+    },
+    {
+      "concept": "Vượt",
+      "value": "over"
+    },
+    {
+      "concept": "Giao dịch",
+      "value": "Transactions"
+    },
+    {
+      "concept": "Danh mục loại trừ",
+      "value": "Excluded"
+    }
+  ],
+  "naming_note": "\"{x} over\" ≈ \"Vượt {số tiền}\"; không thấy từ cho \"Sắp vượt\".",
+  "a11y": [
+    {
+      "text": "Trạng thái vượt có chữ \"over\" ở chi tiết, không chỉ màu đỏ.",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3"
+      ]
+    },
+    {
+      "text": "Thanh tiến độ ở bảng chỉ dựa màu; donut nhỏ ở đầu không nhãn.",
+      "ev": [
+        "copilot-category-detail:1"
+      ]
+    },
+    {
+      "text": "Chữ trong danh sách giao dịch nhỏ, tên bị cắt \"…\".",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp: chạm giao dịch → màn sửa, quay lại; \"View all\"; danh mục không có ngân sách; danh mục không có giao dịch; màn tải; xoá giao dịch cuối. Màn 3 có vẻ là tháng khác được chọn trên biểu đồ nhưng không thấy thao tác chọn."
+}

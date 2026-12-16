@@ -1,0 +1,85 @@
+{
+  "slug": "toggle",
+  "updated": "2026-11-25",
+  "summary": "Công tắc bật/tắt một thiết lập, có hiệu lực ngay khi gạt, không cần nút Lưu. Tên phổ biến: Toggle (Carbon, Atlassian), Switch (Material, PatternFly, Polaris, Spectrum), ToggleSwitch (Primer). Lựa chọn chỉ áp dụng khi bấm Lưu/Gửi thì dùng checkbox.",
+  "use_when": [
+    { "text": "Bật/tắt một tuỳ chọn ảnh hưởng thiết lập hệ thống/trang, có hiệu lực ngay và hoàn tác được không cần xác nhận.", "src": ["carbon"] },
+    { "text": "Thiết lập bật/tắt áp dụng tức thì, hợp với hình ảnh công tắc vật lý (vd bật truy cập công khai).", "src": ["atlassian"] },
+    { "text": "Bật/tắt tính năng, feature flag, đổi trạng thái tài nguyên (active/inactive, published/unpublished).", "src": ["polaris"] },
+    { "text": "Nhiều tuỳ chọn bật/tắt độc lập; đổi và lưu cùng lúc, không có nút Save.", "src": ["pf-guide"] },
+    { "text": "Kích hoạt/huỷ kích hoạt một thiết lập (activation), khác checkbox là chọn (selection).", "src": ["spectrum"] }
+  ],
+  "dont_use": [
+    { "text": "Hành động cần xác nhận (vd xoá file); hơn hai lựa chọn; thiết lập không nhị phân hoặc không áp dụng ngay: dùng checkbox + nút.", "src": ["carbon"] },
+    { "text": "Trong form chờ submit: toggle phải có hiệu lực ngay, 'không bao giờ bắt người dùng bấm nút để áp dụng'.", "src": ["atlassian"] },
+    { "text": "Đặt cạnh nút Lưu: gây nhầm không biết khi nào thay đổi có hiệu lực.", "src": ["polaris"] },
+    { "text": "Chọn tất cả/không/một phần (indeterminate) hoặc lựa chọn ngoài bật/tắt: dùng checkbox / radio.", "src": ["pf-guide"] }
+  ],
+  "vs": [
+    { "component": "Checkbox", "diff": "Toggle áp dụng ngay; checkbox + nút áp dụng khi submit. Checkbox có trạng thái indeterminate; switch thì không.", "src": ["carbon", "atlassian", "pf-guide"] },
+    { "component": "Checkbox (Spectrum)", "diff": "Switch = activation, checkbox = selection (vd chọn nhiều dòng bảng). Switch không có trạng thái lỗi.", "src": ["spectrum"] },
+    { "component": "Radio / Dropdown", "diff": "Hơn hai lựa chọn thì dùng radio hoặc dropdown.", "src": ["carbon", "atlassian"] },
+    { "component": "Toggle button (Primer)", "diff": "Primer ToggleSwitch dựng bằng <button> + aria-pressed, không dùng role=\"switch\".", "src": ["primer-a11y"] }
+  ],
+  "anatomy": [
+    { "part": "Label", "note": "Bắt buộc ở size default (Carbon). Cố định, không đổi theo trạng thái; gọi tên thiết lập, không dùng động từ hay câu hỏi.", "src": ["carbon", "atlassian", "pf-guide"] },
+    { "part": "Switch (track + handle)", "note": "On màu chính, off màu inactive, disabled màu disabled.", "src": ["pf-guide"] },
+    { "part": "State text", "note": "Carbon: bắt buộc ở default, ≤ 3 từ, dùng tính từ. Primer: mặc định 'On'/'Off', chỉ đổi khi cụ thể hơn (vd 'Show'/'Hide').", "src": ["carbon", "primer"] },
+    { "part": "Checkmark / icon", "note": "Carbon small có tick khi on. PatternFly: tuỳ chọn khi có label, bắt buộc khi không có label. Material: `icons`, `show-only-selected-icon`.", "src": ["carbon", "pf-guide", "material"] },
+    { "part": "Caption / details", "note": "Mô tả thêm dưới control, nối bằng aria-describedby (Primer) hoặc `details` (Polaris).", "src": ["primer-a11y", "polaris"] }
+  ],
+  "states": [
+    { "state": "on · off", "note": "Carbon dùng on/off; Material, Spectrum dùng selected/unselected; PatternFly isChecked.", "src": ["carbon", "material", "spectrum", "patternfly"] },
+    { "state": "focus", "note": "Tab vào toggle có focus nhìn thấy; Primer yêu cầu focus tuỳ chỉnh tương phản 3:1.", "src": ["carbon", "primer-a11y"] },
+    { "state": "disabled", "note": "Hoàn toàn không tương tác, không cần tương phản WCAG (Carbon). Phải nói lý do vì sao disabled, tạm hay vĩnh viễn, mở khoá thế nào.", "src": ["carbon", "atlassian", "polaris"] },
+    { "state": "disabled checked · disabled unchecked", "note": "Disabled vẫn hiện trạng thái đang bật/tắt.", "src": ["patternfly", "polaris"] },
+    { "state": "read-only", "note": "Không đổi được nhưng vẫn focus, đọc được bởi screen reader, giữ tương phản.", "src": ["carbon", "spectrum"] },
+    { "state": "skeleton", "note": "Lúc tải trang.", "src": ["carbon"] },
+    { "state": "loading", "note": "Primer: chờ hành động xong mới gạt; spinner không tự báo screen reader, cần live region.", "src": ["primer", "primer-a11y"] },
+    { "state": "error · required", "note": "Polaris có `error`, `required`. Spectrum: switch không có trạng thái lỗi về mặt hình ảnh.", "src": ["polaris", "spectrum"] }
+  ],
+  "variants": [
+    { "name": "size", "values": "default / small", "note": "Small cho chỗ hẹp, inline (vd dòng bảng); label và state text tuỳ chọn.", "src": ["carbon"] },
+    { "name": "size", "values": "small / medium", "note": "Mặc định medium; small cho layout dày.", "src": ["primer"] },
+    { "name": "Labeled / Unlabeled", "values": "labeled (mặc định) / unlabeled", "note": "Unlabeled chỉ khi thiếu chỗ và có ngữ cảnh (form label).", "src": ["pf-guide"] },
+    { "name": "isReversed", "values": "true / false", "note": "Đưa label lên trước, switch ra cuối.", "src": ["patternfly"] },
+    { "name": "statusLabelPosition", "values": "start / end", "note": "", "src": ["primer"] },
+    { "name": "isEmphasized", "values": "true / false", "note": "Tăng độ nổi.", "src": ["spectrum"] }
+  ],
+  "naming_props": {
+    "columns": ["Polaris", "Spectrum", "PatternFly", "Primer", "Material Web"],
+    "rows": [
+      { "concept": "Tên component", "values": ["s-switch", "Switch", "Switch", "ToggleSwitch", "md-switch"] },
+      { "concept": "Đang bật", "values": ["checked / defaultChecked", "isSelected / defaultSelected", "isChecked / defaultChecked", "checked / defaultChecked", "selected"] },
+      { "concept": "Sự kiện đổi", "values": ["change · input", "onChange(isSelected)", "onChange(event, checked)", "onChange(on)", "change · input"] },
+      { "concept": "Disabled", "values": ["disabled", "isDisabled", "isDisabled", "disabled", "disabled"] },
+      { "concept": "Read-only", "values": ["—", "isReadOnly", "—", "—", "—"] },
+      { "concept": "Label", "values": ["label · labelAccessibilityVisibility · accessibilityLabel", "children · aria-label", "label · aria-label", "aria-labelledby", "aria-label"] },
+      { "concept": "Mô tả phụ", "values": ["details", "aria-describedby", "—", "aria-describedby (caption)", "—"] },
+      { "concept": "Loading", "values": ["—", "—", "—", "loading · loadingLabel", "—"] }
+    ],
+    "recommendation": "Gợi ý cho app chi tiêu (không phải từ nguồn): một component Toggle với `checked`, `onChange`, `disabled`, `label`, `description`. Ẩn danh mục: label cố định 'Hiện danh mục' hoặc 'Ẩn' không đổi theo trạng thái [atlassian, pf-guide], áp dụng ngay không nút Lưu [carbon]. Danh mục 'Khác': `disabled` vẫn hiện trạng thái đang bật và kèm câu lý do ('Danh mục mặc định, không ẩn được') vì nguồn yêu cầu giải thích disabled [atlassian, polaris]. Toggle opt-in ở màn Xuất: nếu tuỳ chọn chỉ áp dụng khi bấm 'Xuất' thì theo nguồn nên dùng checkbox, không phải toggle [carbon, atlassian, polaris]."
+  },
+  "a11y": [
+    { "text": "Tab focus vào toggle; Enter hoặc Space để gạt. Click được cả switch lẫn label.", "src": ["carbon"] },
+    { "text": "Primer: <button> với aria-pressed true/false; Space gạt, Enter tuỳ chọn; disabled thì không Tab tới được.", "src": ["primer-a11y"] },
+    { "text": "Label không bao giờ đổi theo trạng thái (cả text hiển thị lẫn aria-label); aria-label phải mô tả trạng thái bật.", "src": ["patternfly", "atlassian"] },
+    { "text": "Nối label với toggle bằng id + htmlFor; không có label hiển thị thì bắt buộc aria-label/aria-labelledby.", "src": ["atlassian", "spectrum", "patternfly"] },
+    { "text": "Material Web: md-switch không tự nhận <label>, luôn cần aria-label.", "src": ["material"] },
+    { "text": "Disabled cần giải thích lý do; có thể dùng text ẩn cho screen reader.", "src": ["atlassian", "polaris"] },
+    { "text": "Tương phản chữ 4.5:1, control với nền 3:1, vùng chạm tối thiểu 24×24px, bấm được toàn vùng.", "src": ["primer-a11y"] },
+    { "text": "Small toggle có tick khi on để không phụ thuộc chữ.", "src": ["carbon"] }
+  ],
+  "sources": {
+    "carbon": { "name": "Carbon — Toggle usage", "url": "https://carbondesignsystem.com/components/toggle/usage/" },
+    "atlassian": { "name": "Atlassian — Toggle usage", "url": "https://atlassian.design/components/toggle/usage" },
+    "polaris": { "name": "Polaris (App Home) — Switch", "url": "https://shopify.dev/docs/api/app-home/web-components/forms/switch" },
+    "patternfly": { "name": "PatternFly — Switch (examples/props)", "url": "https://www.patternfly.org/components/switch" },
+    "pf-guide": { "name": "PatternFly — Switch design guidelines", "url": "https://www.patternfly.org/components/switch/design-guidelines" },
+    "primer": { "name": "Primer — ToggleSwitch", "url": "https://primer.style/design/components/toggle-switch" },
+    "primer-a11y": { "name": "Primer — ToggleSwitch accessibility", "url": "https://primer.style/design/components/toggle-switch/accessibility" },
+    "spectrum": { "name": "React Spectrum — Switch", "url": "https://react-spectrum.adobe.com/react-spectrum/Switch.html" },
+    "material": { "name": "Material Web — Switch docs (GitHub)", "url": "https://github.com/material-components/material-web/blob/main/docs/components/switch.md" }
+  },
+  "not_covered": "spectrum.adobe.com/page/switch (404; đã thay bằng React Spectrum, nhưng React Spectrum không nói role/phím). m3.material.io chưa đọc (SPA); Material Web doc không so sánh switch với checkbox. Carbon: trang usage không liệt kê enabled/hover và mâu thuẫn phím (arrow vs Enter/Space). Primer guidelines, Atlassian tab Code chưa đọc. Không nguồn nào nói cụ thể về toggle opt-in trong màn Xuất dữ liệu."
+}

@@ -1,0 +1,32 @@
+{
+  "slug": "rocket-money-delete-category",
+  "app": "Rocket Money",
+  "flow": "Deleting a category",
+  "platform": "ios",
+  "query": "delete category and reassign transactions",
+  "url": "https://mobbin.com/flows/d21573e4-4ea6-4ec2-ab92-ffccad87ae9a",
+  "screen_count": 4,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Categories, Tags & Rules: tab Categories chỉ có \"Holiday Gifts\" + nút \"New Category\"; banner \"This list only shows custom categories. Default categories are not editable.\"",
+      "image": "assets/mobbin/rocket-money-delete-category-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Edit Category: Name*, Category Color (Fig Jam), Icon, Category Group* (Expenses), checkbox Tax Deductible; nút \"Save Updates\" và link \"Delete Category\" ở đáy",
+      "image": "assets/mobbin/rocket-money-delete-category-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Popup \"Delete Holiday Gifts Category\": \"This cannot be undone. Transactions in this category will be reset to their original category.\" [Yes, Delete] [Got it, thanks]",
+      "image": "assets/mobbin/rocket-money-delete-category-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Danh sách trống: minh hoạ + câu giải thích + nút \"New Category\"; toast \"Successfully deleted the category, Holiday Gifts\"",
+      "image": "assets/mobbin/rocket-money-delete-category-4.jpg"
+    }
+  ]
+}

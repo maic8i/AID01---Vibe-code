@@ -1,0 +1,421 @@
+{
+  "slug": "tn03-bao-cao-thang",
+  "code": "TN03",
+  "name": "Báo cáo tháng",
+  "status": "done",
+  "docs": [
+    "docs/de02-theo-doi-chi-tieu-main/docs/TN03-bao-cao-thang/PRD.md",
+    "docs/de02-theo-doi-chi-tieu-main/docs/TN03-bao-cao-thang/SRS.md"
+  ],
+  "flows": [
+    "origin-reports",
+    "copilot-category-detail",
+    "origin-category-detail",
+    "lloyds-date-range"
+  ],
+  "components": [
+    {
+      "name": "MonthSwitcher",
+      "use": "SCR-09 #1 + nút Xuất",
+      "states": "tháng hiện tại (sau disabled), tháng qua",
+      "ev": [
+        "lloyds-date-range:1",
+        "lloyds-date-range:4"
+      ]
+    },
+    {
+      "name": "SummaryCard + chỉ số so sánh",
+      "use": "SCR-09 #2–#3",
+      "states": "tăng, giảm (mũi tên + chữ), ẩn khi không có tháng trước, MSG-20",
+      "ev": [
+        "lloyds-date-range:1",
+        "lloyds-date-range:4",
+        "component:badge"
+      ]
+    },
+    {
+      "name": "SegmentedControl",
+      "use": "SCR-09 #4 Chi/Thu",
+      "states": "selected, unselected",
+      "ev": [
+        "origin-reports:1",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "name": "DonutChart",
+      "use": "SCR-09 #5",
+      "states": "5 lát + Còn lại, lát được chọn, bản thay thế dạng danh sách",
+      "ev": [
+        "origin-reports:1"
+      ]
+    },
+    {
+      "name": "CategoryRow (tiền, %, thanh tỉ lệ, nhãn ngân sách)",
+      "use": "SCR-09 #6",
+      "states": "thường, tô sáng (chạm lát), có ngân sách; \"{n} giao dịch\" dưới tên (như Lloyds)",
+      "ev": [
+        "origin-reports:1",
+        "copilot-category-detail:1",
+        "lloyds-date-range:1",
+        "component:list",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "name": "BarChart chi theo ngày",
+      "use": "SCR-09 #7",
+      "states": "ngày chưa đến để trống, cột chọn + toggletip ngày/tiền (không dùng tooltip hover), đường TB; accessibilityLabel từng cột",
+      "ev": [
+        "component:tooltip"
+      ]
+    },
+    {
+      "name": "Skeleton",
+      "use": "DANG_TAI > 300 ms",
+      "states": "loading",
+      "ev": [
+        "component:skeleton"
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "use": "MSG-17, MSG-18, MSG-19",
+      "states": "chưa có dữ liệu (CTA), tháng trống, loại trống",
+      "ev": [
+        "component:empty-state"
+      ]
+    },
+    {
+      "name": "BottomSheet chi tiết danh mục",
+      "use": "SCR-10",
+      "states": "có / không ngân sách",
+      "ev": [
+        "copilot-category-detail:2",
+        "origin-category-detail:2",
+        "component:modal"
+      ]
+    },
+    {
+      "name": "TransactionRow + DayHeader",
+      "use": "SCR-10 #4",
+      "states": "dùng chung TN01",
+      "ev": [
+        "copilot-category-detail:3"
+      ]
+    }
+  ],
+  "updated": "2026-11-25",
+  "summary": "SCR-09 lấy màn Breakdown của Origin (donut tổng ở giữa, tab Chi/Thu, danh sách tiền + %) cộng cột trạng thái ngân sách của Copilot. SCR-10 dạng sheet như cả hai, header kiểu Copilot (tổng + \"over\" bằng chữ). Chuyển tháng theo Lloyds (‹ › , nút sau mờ). Không app nào có: thẻ tóm tắt so tháng trước, MSG-20, biểu đồ chi theo ngày, gom \"Còn lại\", màn trống.",
+  "goals": [
+    {
+      "text": "Trả lời \"tháng này tiêu nhiều nhất vào đâu\" ≤ 5 giây.",
+      "src": "PRD 1.3"
+    },
+    {
+      "text": "≥ 50% người dùng hoạt động xem báo cáo ≥ 1 lần/tháng.",
+      "src": "PRD 1.3"
+    },
+    {
+      "text": "Mọi con số truy được về danh sách giao dịch.",
+      "src": "PRD 1.3"
+    }
+  ],
+  "scope_in": "Tổng thu, chi, còn lại + so tháng trước; donut + danh sách xếp hạng; cột chi theo ngày; chạm danh mục xem giao dịch; chuyển tháng; chuyển Chi/Thu. (PRD 3.1)",
+  "scope_out": "Báo cáo tuần/quý/năm, xu hướng nhiều tháng, nhận xét AI, xuất ảnh/PDF. (PRD 3.2)",
+  "stories": [
+    {
+      "id": "US1.1",
+      "text": "Xem tóm tắt",
+      "ac": "Thu, chi, còn lại; chênh lệch tiền + % + mũi tên kèm chữ; không có tháng trước → ẩn; tháng hiện tại \"Tháng chưa kết thúc\""
+    },
+    {
+      "id": "US1.2",
+      "text": "Cơ cấu chi",
+      "ac": "Donut 5 lớn nhất + Còn lại; danh sách giảm dần tiền + %; trạng thái ngân sách; đổi sang Thu"
+    },
+    {
+      "id": "US1.3",
+      "text": "Chi theo ngày",
+      "ac": "Cột mỗi ngày; chạm cột hiện ngày + tiền; trung bình/ngày"
+    },
+    {
+      "id": "US2.1",
+      "text": "Giao dịch của danh mục",
+      "ac": "Chạm danh mục → danh sách; tổng, số giao dịch, so tháng trước; chạm giao dịch → sửa, quay lại đã cập nhật"
+    },
+    {
+      "id": "US3.1",
+      "text": "Xem tháng khác",
+      "ac": "Nút trước/sau, không tương lai; tháng trống → màn trống, không vẽ biểu đồ"
+    }
+  ],
+  "overview": [
+    "monthly-report",
+    "category-drilldown",
+    "report-period"
+  ],
+  "direction": [
+    {
+      "text": "Câu trả lời trước: tổng của loại nằm giữa donut, danh sách danh mục giảm dần với tiền và % ngay dưới (Origin).",
+      "src": "PRD 4.1, BR-24, SCR-09 #5–#6",
+      "ev": [
+        "origin-reports:1"
+      ]
+    },
+    {
+      "text": "Chi/Thu là segmented ở đầu phần cơ cấu như tab Expenses/Income của Origin.",
+      "src": "US1.2 AC04, SCR-09 #4",
+      "ev": [
+        "origin-reports:1",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "text": "Trạng thái ngân sách ngay trong danh sách như Copilot, nhưng phải có nhãn chữ (Copilot chỉ dùng màu thanh).",
+      "src": "BR-27, NFR a11y",
+      "ev": [
+        "copilot-category-detail:1",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "text": "Chạm danh mục mở sheet chi tiết; header có tổng + \"over\" bằng chữ như Copilot, thêm \"{n} giao dịch\" và chênh lệch.",
+      "src": "US2.1, SCR-10 #2–#3",
+      "ev": [
+        "copilot-category-detail:2",
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Giao dịch trong sheet nhóm theo ngày (Copilot nhóm theo tháng, Origin phẳng).",
+      "src": "SCR-10 #4",
+      "ev": [
+        "copilot-category-detail:3",
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Chuyển tháng: ‹ tháng › ở header, nút sau mờ ở tháng hiện tại; chip so sánh mũi tên + chữ như Lloyds, thêm %.",
+      "src": "US3.1, BR-21, BR-23",
+      "ev": [
+        "lloyds-date-range:1",
+        "lloyds-date-range:4"
+      ]
+    }
+  ],
+  "skip": [
+    {
+      "text": "Báo cáo 6 tháng, Sankey, Transfers của Origin: ngoài phạm vi (PRD 3.2).",
+      "ev": [
+        "origin-reports:4",
+        "origin-reports:10"
+      ]
+    },
+    {
+      "text": "Biểu đồ cột nhiều tháng và Key metrics năm trong sheet danh mục.",
+      "ev": [
+        "copilot-category-detail:2",
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Donut không gom \"Còn lại\" (hơn 10 lát): trái BR-25.",
+      "ev": [
+        "origin-reports:7"
+      ]
+    },
+    {
+      "text": "Sheet chọn kiểu kỳ (7/30 ngày, chu kỳ tuỳ chỉnh) của Lloyds: ngoài phạm vi.",
+      "ev": [
+        "lloyds-date-range:2"
+      ]
+    }
+  ],
+  "srs_map_cols": {
+    "report": [
+      "origin-reports",
+      "copilot-category-detail"
+    ],
+    "drill": [
+      "copilot-category-detail",
+      "origin-category-detail"
+    ],
+    "period": [
+      "lloyds-date-range"
+    ]
+  },
+  "srs_map": [
+    {
+      "group": "report",
+      "req": "Thẻ tóm tắt thu / chi / còn lại",
+      "src": "US1.1, BR-22",
+      "cells": [
+        "— chỉ chi, màn 1",
+        "— chi + tổng ngân sách, màn 1"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "So tháng trước ▲/▼ tiền + %",
+      "src": "BR-23",
+      "cells": [
+        "—",
+        "—"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "Ghi chú tháng chưa kết thúc (MSG-20)",
+      "src": "US1.1 AC04",
+      "cells": [
+        "—",
+        "—"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "Segmented Chi/Thu",
+      "src": "SCR-09 #4",
+      "cells": [
+        "tab, màn 1",
+        "—"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "Donut tổng ở giữa",
+      "src": "SCR-09 #5",
+      "cells": [
+        "màn 1",
+        "donut nhỏ, màn 1"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "5 lớn nhất + \"Còn lại\"",
+      "src": "BR-25",
+      "cells": [
+        "— >10 lát, màn 7",
+        "?"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "Danh sách tiền + %, giảm dần",
+      "src": "BR-24, SCR-09 #6",
+      "cells": [
+        "màn 1",
+        "— không %, màn 1"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "Trạng thái ngân sách",
+      "src": "BR-27",
+      "cells": [
+        "tab Budget riêng",
+        "thanh, màn 1"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "Chi theo ngày + TB ngày",
+      "src": "US1.3, BR-26",
+      "cells": [
+        "— chỉ theo tháng",
+        "—"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "Chọn tháng / chuyển tháng",
+      "src": "US3.1, BR-21",
+      "cells": [
+        "icon lịch, màn 1 (?)",
+        "?"
+      ]
+    },
+    {
+      "group": "report",
+      "req": "Màn trống MSG-17/18/19",
+      "src": "SCR-09 #8",
+      "cells": [
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "drill",
+      "req": "Chạm danh mục mở chi tiết",
+      "src": "US2.1 AC01",
+      "cells": [
+        "màn 2",
+        "màn 2"
+      ]
+    },
+    {
+      "group": "drill",
+      "req": "Tổng + \"{n} giao dịch\" + so tháng trước",
+      "src": "SCR-10 #2",
+      "cells": [
+        "tổng + over, màn 2",
+        "—"
+      ]
+    },
+    {
+      "group": "drill",
+      "req": "Tiến độ ngân sách",
+      "src": "UC-08 A3",
+      "cells": [
+        "\"$1,159 over\", màn 2",
+        "\"Set a budget\", màn 2"
+      ]
+    },
+    {
+      "group": "drill",
+      "req": "Giao dịch nhóm theo ngày",
+      "src": "SCR-10 #4",
+      "cells": [
+        "theo tháng, màn 3",
+        "— phẳng, màn 2"
+      ]
+    },
+    {
+      "group": "drill",
+      "req": "Chạm giao dịch → sửa → cập nhật",
+      "src": "BR-28",
+      "cells": [
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "period",
+      "req": "Nút trước / sau, không sang tương lai",
+      "src": "US3.1 AC01, BR-21",
+      "cells": [
+        "màn 1, 4"
+      ]
+    },
+    {
+      "group": "period",
+      "req": "So kỳ trước bằng mũi tên + chữ",
+      "src": "BR-23, NFR",
+      "cells": [
+        "chỉ tiền, không %, màn 1"
+      ]
+    },
+    {
+      "group": "period",
+      "req": "Tháng trống MSG-18",
+      "src": "US3.1 AC02",
+      "cells": [
+        "?"
+      ]
+    }
+  ],
+  "srs_map_legend": "— = thấy màn nhưng không có · ? = flow không chụp tới. Bảng 1: báo cáo tháng (UC1). Bảng 2: chi tiết danh mục (UC2). Bảng 3: chuyển kỳ (UC3).",
+  "components_note": "Gợi ý (không phải từ nguồn): dùng lại SegmentedControl, ProgressBar, EmptyState, TransactionRow, DayHeader, MonthSwitcher của TN01/TN02; mới: SummaryCard, DonutChart, BarChart, CategoryRow, Skeleton.",
+  "not_covered": "Chưa có ví dụ: thẻ tóm tắt so tháng trước, MSG-20, biểu đồ chi theo ngày + TB, gom \"Còn lại\" và chạm lát, màn trống MSG-17/18/19, quay lại báo cáo sau khi sửa."
+}

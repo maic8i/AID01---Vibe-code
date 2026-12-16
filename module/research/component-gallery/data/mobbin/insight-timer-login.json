@@ -1,0 +1,32 @@
+{
+  "slug": "insight-timer-login",
+  "app": "Insight Timer",
+  "flow": "Logging in",
+  "platform": "ios",
+  "query": "login",
+  "url": "https://mobbin.com/flows/a9e723c3-9a4b-4578-b1ea-c9b91c1102e6",
+  "screen_count": 4,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Welcome sheet",
+      "image": "assets/mobbin/insight-timer-login-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sign in (trống)",
+      "image": "assets/mobbin/insight-timer-login-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Sign in (đã điền)",
+      "image": "assets/mobbin/insight-timer-login-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Home",
+      "image": "assets/mobbin/insight-timer-login-4.jpg"
+    }
+  ]
+}

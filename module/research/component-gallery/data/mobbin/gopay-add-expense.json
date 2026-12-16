@@ -1,0 +1,72 @@
+{
+  "slug": "gopay-add-expense",
+  "app": "GoPay",
+  "flow": "Adding an expense",
+  "platform": "ios",
+  "query": "expense tracker app adding an expense",
+  "url": "https://mobbin.com/flows/a36b2e5c-e98d-46d5-8900-90d272ad9e1a",
+  "screen_count": 12,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Điểm vào: Expense report tháng, Rp0, nút \"Add expense\"",
+      "image": "assets/mobbin/gopay-add-expense-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Form: ngày ở header \"Today, 17 Mar 2025\", ô số tiền \"Rp\", ô ghi chú, 3 danh mục + More, keypad có \"000\"",
+      "image": "assets/mobbin/gopay-add-expense-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Date picker: hôm nay 17 được chọn, các ngày sau 17 bị làm mờ",
+      "image": "assets/mobbin/gopay-add-expense-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Date picker: chọn 13, hôm nay vẫn có viền",
+      "image": "assets/mobbin/gopay-add-expense-4.jpg"
+    },
+    {
+      "position": 5,
+      "caption": "Form: header đổi thành \"Thu, 13 Mar 2025\"",
+      "image": "assets/mobbin/gopay-add-expense-5.jpg"
+    },
+    {
+      "position": 6,
+      "caption": "Đã gõ số: \"Rp350.000\" có dấu ngăn nghìn",
+      "image": "assets/mobbin/gopay-add-expense-6.jpg"
+    },
+    {
+      "position": 7,
+      "caption": "Sheet ghi chú trống: \"0 characters\", Clear, Submit",
+      "image": "assets/mobbin/gopay-add-expense-7.jpg"
+    },
+    {
+      "position": 8,
+      "caption": "Sheet ghi chú đã gõ: \"16 characters\"",
+      "image": "assets/mobbin/gopay-add-expense-8.jpg"
+    },
+    {
+      "position": 9,
+      "caption": "Form: ghi chú \"Weekly groceries\" hiện trong ô",
+      "image": "assets/mobbin/gopay-add-expense-9.jpg"
+    },
+    {
+      "position": 10,
+      "caption": "Sheet \"Choose category\": lưới 10 danh mục có icon",
+      "image": "assets/mobbin/gopay-add-expense-10.jpg"
+    },
+    {
+      "position": 11,
+      "caption": "Form: Groceries được chọn (dấu tick), đẩy lên đầu hàng gợi ý",
+      "image": "assets/mobbin/gopay-add-expense-11.jpg"
+    },
+    {
+      "position": 12,
+      "caption": "Chi tiết sau khi lưu: số tiền, danh mục, ghi chú, ngày; nút sửa, xoá, chia sẻ",
+      "image": "assets/mobbin/gopay-add-expense-12.jpg"
+    }
+  ]
+}

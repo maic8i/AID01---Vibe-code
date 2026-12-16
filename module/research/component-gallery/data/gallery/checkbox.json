@@ -1,0 +1,1236 @@
+{
+  "slug": "checkbox",
+  "name": "Checkbox",
+  "aliases": [],
+  "description": "An input for choosing from predefined options: when used alone, it gives a binary choice (checked/unchecked); in a group it allows the user to select multiple values from a list of options.",
+  "url": "https://component.gallery/components/checkbox/",
+  "examples": [
+    {
+      "name": "Checkbox",
+      "design_system": "98.css",
+      "url": "https://jdan.github.io/98.css/#checkbox",
+      "tech": [
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/bItPlPbU1OPBKVrb5_AzZlJxyvw4b6AVSWiKL55w5-4_ZXwM9e.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "A11Y Style Guide",
+      "url": "https://a11y-style-guide.com/style-guide/section-forms.html",
+      "tech": [
+        "jQuery"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Unmaintained",
+        "Open source"
+      ],
+      "image": "assets/gallery/N7E2XcOwIuriAeUQLe5lJifmrkq-5Lc6W6iL1UheY8E_ZFggvL.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/lbv7T0ZimX8F_0rvUpD4IoOv9qGgvBBentt07Uowqyk_7D1Ad.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Ariakit",
+      "url": "https://ariakit.org/components/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/Afbb3s3o2VkS2KwFKQTn7AjRfuf9eh7kqVUt_UTI8uQ_Znbqub.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/checkbox/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/Y9zynl7dEZY21h3taSCIjjWi2FX6jnG5bYVxIUNk-6c_Z1gTGST.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Auro",
+      "url": "https://auro.alaskaair.com/components/auro/checkbox",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/u3v9hIcBotacvHxsuRuHHWVbCx2PPb9f6ZlABOZR_0g_YOLQ2.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/checkbox/web-iTrW8zds",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/Fbt-AKqoJ8OvIACNaf3E1RPNPsoTGAvGz1PomJetOFM_1zBA9P.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Base Web",
+      "url": "https://baseweb.design/components/checkbox/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/q9NDNao_0naBg0dRDM1h5pVxp5PObfCol7g-f0eXkP8_1wRoEx.webp"
+    },
+    {
+      "name": "Checkbox card",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/control-card.checkbox-card",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/h8XdEnmcZoa5kXQTeI7EeCtoAoIPUXZ-VMVlTR4eCOI_G2sMl.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/checkbox",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/hUAosByTh5X3s-UmeSXUXVLI6_faJI-VfjF9CX2lIV4_2bNSmC.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/checkbox/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/wts7NkOWpaHccByGqvBMwxuJRe0e2TNLO-Zmr6NX3Qs_Z1P4YXi.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Cauldron",
+      "url": "https://cauldron.dequelabs.com/components/Checkbox",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/I_5lMc0bDS5w8rPk9HEeuHcB5czRQkN99TprukvEjbw_Z1ok6eB.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Cedar",
+      "url": "https://cedar.rei.com/components/checkbox",
+      "tech": [
+        "Vue",
+        "Sass",
+        "CSS Modules"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/jdxjhF6Hr9FfkctVGbj25-oS9VxJlUwSF2by2rxidJ8_Z1s4Vkf.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/checkbox",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/MOOmSUiz0x48G8gNBh0nJV76TOR12NAXoTkloY2D2YQ_Z2gJmKr.webp"
+    },
+    {
+      "name": "Checkbox Card",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/checkbox-card",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/6ubprJtVV4-VVLAgiZaLI1blBpM6Y5ie32x14AEO4Vw_Z9QD7o.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/checkbox",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/JNorr4lScKYWjF_T39RaYLfcBV1F002aP81gIncUCAM_Z23mEXm.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/form-fields-checkbox--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/ohn_c3nApvu7TrPEVygwpAvIvTHs8NuzcNWlT4bilcI_2b6MnM.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/checkbox/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/tvYpUkz7Sl1Z7RzTYBPzxS0FTPqVrllwOjMhCe-6SuU_Z1pvmN6.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/953c37-checkbox/b/5496b9",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/NTabrmQtMudE1gADQ08kJvbjQULnaWMbq2PH5uiSm8E_Z2vNYL0.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Dell Design System",
+      "url": "https://www.delldesignsystem.com/components/checkbox/",
+      "tech": [
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/-s3iFS-Vwd9iQx7upA0D48qGr6Z4NbMSkYSr_7VPxRQ_kGIXO.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Duet Design System",
+      "url": "https://www.duetds.com/components/checkbox/",
+      "tech": [
+        "Angular",
+        "Vue",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/u0b52Pg6uFw-kvm6oxr1c_bsAK8I69nKqHbMSULVSqE_uaPDU.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "eBay MIND Patterns",
+      "url": "https://ebay.gitbook.io/mindpatterns/input/checkbox",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/GbzMFgPmzcTvLVUA1fsl8bI8tyBTt7XqG8i_yu7laAg_Z1e9C4e.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/checkbox",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/eKA_33bOhgRs5xbSlViQwS7Tcd9QBNPOo873L55esg4_1bNgA6.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/forms/selection/checkbox-and-checkbox-group/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/LryayCUOfyDz8ug51PpWXKguEBR5k71WFHT-UGixeJc_GLldp.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/904ea9-checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/gdWD1ko0sqSa5Bu7KUoJgwDH6bbFk_flkH_EmkA-4KY_1QREBT.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Evergreen",
+      "url": "https://evergreen.segment.com/components/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/Fz7vinz0vUiKU6POYLM9aJ7Vo6DVPY6SGufjZ07YOQc_ZVBgTa.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/forms/checkbox/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/rx8QkNAPLKirDI5lqnz5PlArasnTII_VrhSBhvLsTfQ_ZqSCOl.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/checkbox",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/isqNGjDph13pOupbNGy58lwk3stEFZKbqD_gaqs-l1k_swI8f.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/checkbox",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/tdXwKXaiA_sxJ2g4raYOLzhsNOBsJO02QTUGb6d0m7U_Z2nAlnM.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/ATlnBDcdcJgVXvyf3N6tYadtXqR_M7DtYpYbpgWHTKk_Zbtor9.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/checkbox",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/OQbFstuS32tc26Ym4pyIBuQdV9o42UFYzrAWBOYeOno_15kGNN.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/form-inputs/checkbox/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/Jk5PVcnMjEWTG8WDdbfNMuiyWx4mIFK8nX2QBrsXRO0_1IJM9l.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "GOLD Design System",
+      "url": "https://gold.designsystemau.org/components/control-input/#checkbox",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/YR-LrOIQiyGnywT4iOO2ct55DZAOmd7cU3AfAbolWOo_Z1cej2M.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "GOV.UK Design System",
+      "url": "https://design-system.service.gov.uk/components/checkboxes/",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Open source"
+      ],
+      "image": "assets/gallery/lqYHFfKfBcIcAxPT9YtwZokoOgz8PE8osDP6C400B2k_ZX8ba6.webp"
+    },
+    {
+      "name": "CheckBox",
+      "design_system": "Grommet",
+      "url": "https://v2.grommet.io/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/GPpCWXHGSCCodCJYtRyFV4NzPZFbtzPJHJGx-GUlDqI_1qRj1z.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Headless UI",
+      "url": "https://headlessui.com/react/checkbox",
+      "tech": [
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/aHYrg5Yk_6KQKzM2aHOCiiVspUrBRnKLGM-66MdWhQI_Z2qEWFl.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Helios",
+      "url": "https://helios.hashicorp.design/components/form/checkbox",
+      "tech": [
+        "Ember",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/jJx3qkS1KHcnQ9oM3fSMum7F4Qw0RYABkte1Lob-wI4_Z1XV1kV.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "Helsinki Design System",
+      "url": "https://hds.hel.fi/components/checkbox",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/wadOTCnJTiefyILWUHW1vTPqam2lq2EkIfdHPjJyMsw_Z2lkPnJ.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/checkbox",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/msJCgNf4XByUf0Y4Eu7XfgLB3vdHBKSaljY-rb7v724_Z2ddBvK.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Instructure-UI",
+      "url": "https://instructure.design/#Checkbox",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/I51D8S_EEouvmb4GqFSX2FNsWdBpQd4nlZrDWfHTorc_Z1SMxAX.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/checkbox",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/7lG2kCwPg0lxYI9UUq4MX1jIZWnObUEiSmEiBFfg-FM_Z1flhBC.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/checkbox/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/0DOT8pe3FrVn8X9M-X3ZEpzJvsd5VjYN0KrhrQpgKk8_Yva0f.webp"
+    },
+    {
+      "name": "Checkbox Button",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/checkbox-button/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/VWFS8RvWT9769yyXMbpnp-YU80dPbvAaEERwjR881tU_Z18XRqM.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/checkbox/overview",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/Qmm5ozbgbTP9DQwYta_y0jUqgtkO-hIOia8MNMxZNd0_18N53v.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Momentum Design",
+      "url": "https://momentum.design/components/checkbox",
+      "tech": [
+        "React",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/x-9WXrTeY6mOxPw6O_RnN8MgIYpjiAU1B_hRSI4aCRE_t7wYe.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/checkbox",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/xDErwB_k7DE1F5Qa9uA16AWoFwlLHN9RpDfJOehxF6Y_1kRjBT.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "Mozilla Protocol",
+      "url": "https://protocol.mozilla.org/components/detail/checkboxes.html",
+      "tech": [
+        "Handlebars",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/Fi6FuZKsl_pVo07TtWkSxSvYqYcWbEr1iZGcbt8zJQs_ZxRNvF.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/87cb23-checkbox",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/1GQW7zNFIldaYqC3hUwDs7VlOsBUhNyE_VqKCyO4x2k_1bEb9H.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/checkbox/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/pqSDV4uTNUF5Xo-peTRuXkbCkkS_i9vffEvwrsUTPCg_25gYFu.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "NHS Digital service manual",
+      "url": "https://service-manual.nhs.uk/design-system/components/checkboxes",
+      "tech": [
+        "Nunjucks"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Research",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/01QLxC4kuTZKillGUUQITJdK17ldLI7oQw8S104qhzM_WH2Ho.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "No Style Design System",
+      "url": "https://nostyle.onrender.com/components/checkboxes",
+      "tech": [
+        "Sass",
+        "jQuery"
+      ],
+      "features": [
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/3N0SPzm96zsuV7VhMuWUzw0SvVX6rlemrufL_w2H4I8_ZQPg1X.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/checkbox/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/JO6oEgaB9NZusMLYVysVcvT9QSGm1jQzoBZP3mkeMhg_Z1YnpYa.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "ONS Design System",
+      "url": "https://ons-design-system.netlify.app/components/checkboxes/",
+      "tech": [
+        "HTML",
+        "Nunjucks",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/W0vOXvnDhVM1V-wONhIMZBD9Hoxrw6e6bzqAxPdSdMY_Z1Wlari.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "Ontario Design System",
+      "url": "https://designsystem.ontario.ca/components/detail/checkboxes.html",
+      "tech": [
+        "HTML",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/eR2pPUA9Nn1_DwEkrd5NfYWcUf0UsKPP338_gKlKsGc_Z11waWK.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Orbit",
+      "url": "https://orbit.kiwi/components/checkbox/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/cHNvkmkYQvfvNKJR695AQpWJYMKRbVPNNiWwqcI4PTw_Z1YisLi.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/checkbox",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/bfz3d-SM4nCAFfURM-azko1n8npJhU-oHlUSce8iVic_1h86us.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/forms/checkbox",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/AoNfZ0eu0QIoiXjXgzF5AzaAsIl0fh-KsCfoLG0bwXg_1LQekD.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Pharos",
+      "url": "https://pharos.jstor.org/components/checkbox",
+      "tech": [
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Code examples",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/wzD5HAEy39_Nx8n8m2_zS3iuwpPN9UOrsdedGO27zV8_Z25cijV.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/forms/checkbox",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/5IxrFhqsQAzytKjHM2UacNsIyDSMmqpZc4Qw0QZDG6s_1nJLjR.webp"
+    },
+    {
+      "name": "Checkbox Wrapper",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/checkbox-wrapper/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/FIkOgcXB4hO-tmQz_23UXCiwQTgth0LKjdfvpGwtZyo_Z1JhlRk.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/CimeCxYerixyz-lxEGJp6-8PHol4hqqnsiJA564V0yU_ZYmW5x.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/checkbox",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/sM13U912XzMr2eWI8DuYDRaacFiBf4zRohVeJidUJPY_1irzVv.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Radix Primitives",
+      "url": "https://radix-ui.com/primitives/docs/components/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/OACZ1gf1aFvkbs0N79Q8d0sqowX1Xp9joSZ_2rMR_TM_R4h6k.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Reach UI",
+      "url": "https://reach.tech/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Accessibility",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/w3Kf79XDIawedUrikNYAqOq2C3K2LAs-wqYgFs8UDjw_ejYPo.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Forms/Checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/N7_epgMBW763rmoELI3gVarm_2ah7xXXNhAaSNtX1Hw_1rG2L7.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/checkbox/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/tmfyDW91gxDJLKpfDPBUHjAQq4j6Jqo642svxM2PUAU_Z1Aikut.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/forms/checkbox/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/ovMc2VJ-zmJ3DWPFKHxRIcXQRGv0poa6gvfKDaMHNdA_2wu6y4.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Seeds",
+      "url": "https://sproutsocial.com/seeds/components/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/WnwFcvUy8VmBTiuBKfXXvd9gEVkX-L7Svxq1CgGWv_4_HUbxP.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/JEVApMnj_T2iHDqZrI0HaOtFmxKOJ1a5KfwRgYFfeDY_1Nij1s.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/checkbox",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/580JaYbPn7Ru9d2ybawXpAZjqsNq2DzL-drCuTAllGI_Z1bcIYx.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/checkbox",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/XtsxYDUQ6H5tAr45M7MjNxOcntYIOKeAEk3IZ0M0rdw_ZX1TY1.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Source",
+      "url": "https://theguardian.design/2a1e5182b/p/466fad-checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/F3o9ypZ6-DhEUh_MQOJB7TOmaE4r5upFmam8kW3GlYg_Z1hLuEK.webp"
+    },
+    {
+      "name": "Choice card",
+      "design_system": "Source",
+      "url": "https://theguardian.design/2a1e5182b/p/65ffe9-choice-card/t/77b7d6",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/E_WEOVoUSpu7QWRSmKomHilbSSfoAFeY_8AIZJhrM9w_Z1EGlBs.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/checkbox/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/4B0uNQY8ccVIAQVxNm0K8PtBUS4-ha5Pvn_VB1G4Hfw_15xdIe.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Stacks",
+      "url": "https://stackoverflow.design/product/components/checkbox",
+      "tech": [
+        "Stimulus"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/BjJm7ACuQBeXUGZnQuxPqV-LyPxfAejvFhd3Tm6aoi8_AxNxX.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/checkbox",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/S2PGohNwfQfwJ-7eXo7ihZhr3Q7OtPP5b3QOk2K9sCk_Z2mqOTG.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Thumbprint",
+      "url": "https://thumbprint.design/components/checkbox/react/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/ZbZqz4qINSi9rHrulNam_ggJzJke_b2xbEvsK7onTRE_Z1p9mDk.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/forms.html#radios_and_checkboxes",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/bBVcIAmqdmNuRy_6zh8z73l0JrDlScmBnEj1EibJsa8_1K58qq.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/checkbox/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/sD6z5Uy4yoWT3eU2bBIoOWlWPzsMPWxncWv6gLolyr0_Z1TsQRf.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "W3C design system",
+      "url": "https://design-system.w3.org/styles/forms.html#checkboxes",
+      "tech": [
+        "Sass",
+        "Vanilla JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/qut10q5X41iSYA14ife0aKbhkQQyiubXLgyHPVWCRWI_2qxKrL.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/checkbox/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/oLyS4ytjOjGp4nvqyUD6xu6beeFrIwSvx52P1Alm4-s_Zs5NJp.webp"
+    },
+    {
+      "name": "Checkboxes",
+      "design_system": "West Midlands Network Design System",
+      "url": "https://designsystem.tfwm.org.uk/components/checkboxes/",
+      "tech": [
+        "HTML",
+        "Nunjucks",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/tZInkbzfpbP1WHdoMXU8cRfciFhPvklYvI94S3JiRlQ_Z1R5msS.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Wise Design",
+      "url": "https://wise.design/components/checkbox",
+      "tech": [
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/d0D0IG1xE3W91iWKTTHyBdw8dTcP6Dj6yCNB3q4wUS0_ZnP5BC.webp"
+    },
+    {
+      "name": "Checkbox",
+      "design_system": "Workday Canvas Design System",
+      "url": "https://canvas.workday.com/components/inputs/checkbox",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/UibHu3nKPR_C5iWHDo0Itb_gdex_dqUKJtQw6tDnjuI_1QQQbD.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

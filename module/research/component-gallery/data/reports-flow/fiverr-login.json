@@ -1,0 +1,243 @@
+{
+  "slug": "fiverr-login",
+  "updated": "2026-11-25",
+  "purpose": "Đưa người đã có tài khoản vào lại app nhanh nhất, không lẫn với đăng ký.",
+  "steps": [
+    {
+      "step": "Lối vào",
+      "screen": 1,
+      "note": "Tab Profile ở chế độ khách: 2 dòng \"Join Fiverr\" / \"Sign in\" ngang hàng trong danh sách cài đặt."
+    },
+    {
+      "step": "Form trống",
+      "screen": 2,
+      "note": "Sheet full chiều cao, tiêu đề \"Sign In\", logo, \"Welcome to Fiverr\" + 1 câu hướng dẫn, 2 ô, nút \"Continue\", divider \"Or\", 3 nút SSO, \"Join\" / \"Forgot Password\" ở đáy."
+    },
+    {
+      "step": "Form đã điền",
+      "screen": 3,
+      "note": "Email điền xong, mỗi ô có nút xoá (x). Ô password vẫn trống trong ảnh."
+    },
+    {
+      "step": "Sau đăng nhập",
+      "screen": 4,
+      "note": "Dashboard seller: \"Hi Alex Smith, Welcome Back\"."
+    }
+  ],
+  "states": [
+    {
+      "state": "Form trống",
+      "value": "2"
+    },
+    {
+      "state": "Đã điền",
+      "value": "3"
+    },
+    {
+      "state": "Hiện / ẩn password",
+      "value": "—"
+    },
+    {
+      "state": "Nút xoá nội dung ô",
+      "value": "3"
+    },
+    {
+      "state": "Nút submit disabled khi chưa đủ",
+      "value": "?"
+    },
+    {
+      "state": "Loading khi submit",
+      "value": "?"
+    },
+    {
+      "state": "Lỗi sai mật khẩu / email",
+      "value": "?"
+    },
+    {
+      "state": "Thành công (vào app)",
+      "value": "4"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Lối vào",
+      "value": "Dòng \"Sign in\" trong danh sách của tab Profile (chế độ khách), ngang hàng \"Join Fiverr\"",
+      "ev": [
+        "fiverr-login:1"
+      ]
+    },
+    {
+      "name": "Kiểu màn",
+      "value": "Sheet full chiều cao, có nút đóng (x) và tiêu đề \"Sign In\"",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "name": "Thứ tự email vs SSO",
+      "value": "Email/password trước, divider \"Or\", rồi SSO",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "name": "Trình bày SSO",
+      "value": "Apple full-width; Facebook và Google chia đôi một hàng",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "name": "Forgot password",
+      "value": "Link gạch chân ở mép dưới màn, cạnh \"Join\"",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "name": "Ô nhập",
+      "value": "Nền xám, không viền, có nút xoá (x) ở mỗi ô",
+      "ev": [
+        "fiverr-login:3"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Gộp email và SSO trên một màn: không bắt chọn phương thức trước rồi mới hiện form.",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "text": "Sau đăng nhập đưa thẳng về Dashboard với lời chào theo tên (\"Hi Alex Smith, Welcome Back\") — xác nhận đã vào đúng tài khoản.",
+      "ev": [
+        "fiverr-login:4"
+      ]
+    },
+    {
+      "text": "Sheet có nút đóng: đăng nhập là lựa chọn, không phải bức tường.",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Dùng placeholder thay label (\"Email or Username\", \"Password\"): chữ biến mất khi gõ, nên ở màn đã điền không còn biết ô nào là ô nào; một số screen reader bỏ qua placeholder.",
+      "ev": [
+        "fiverr-login:3",
+        "component:text-input",
+        "ref:govuk"
+      ]
+    },
+    {
+      "text": "Nút submit chung chung \"Continue\" trên màn tên \"Sign In\": không nói hành động sẽ xảy ra. Đặt đúng động từ (\"Sign in\").",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "text": "Lệch từ ngữ: lối vào \"Sign in\", tiêu đề \"Sign In\" (khác hoa thường), nút \"Continue\"; đăng ký thì lúc \"Join Fiverr\" lúc \"Join\". Chọn một cặp từ và dùng xuyên suốt.",
+      "ev": [
+        "fiverr-login:1",
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "text": "Đẩy \"Forgot Password\" và \"Join\" xuống mép dưới, xa form, dạng link gạch chân nhỏ: dễ bị bỏ qua đúng lúc cần.",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "text": "Cho 3 nút SSO trọng lượng khác nhau mà không có lý do (một full-width, hai chia đôi): làm như có thứ bậc ưu tiên giữa các nhà cung cấp.",
+      "ev": [
+        "fiverr-login:2"
+      ]
+    },
+    {
+      "text": "Ô password không có nút hiện/ẩn, chỉ có nút xoá: người dùng phải xoá gõ lại khi nghi gõ sai.",
+      "ev": [
+        "fiverr-login:3"
+      ]
+    },
+    {
+      "text": "Lối vào đăng nhập lẫn trong danh sách cài đặt (My interests, Language…), cùng kiểu dòng với các mục khác: khó thấy với người quay lại.",
+      "ev": [
+        "fiverr-login:1"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Lối vào đăng nhập",
+      "value": "Sign in"
+    },
+    {
+      "concept": "Lối vào đăng ký",
+      "value": "Join Fiverr · Join"
+    },
+    {
+      "concept": "Tiêu đề màn",
+      "value": "Sign In"
+    },
+    {
+      "concept": "Nút submit",
+      "value": "Continue"
+    },
+    {
+      "concept": "Quên mật khẩu",
+      "value": "Forgot Password"
+    },
+    {
+      "concept": "Ô định danh",
+      "value": "Email or Username"
+    },
+    {
+      "concept": "SSO",
+      "value": "Sign in with Apple · Facebook · Google"
+    },
+    {
+      "concept": "Divider",
+      "value": "Or"
+    }
+  ],
+  "naming_note": "Gợi ý (không phải từ nguồn): dùng một cặp từ duy nhất \"Sign in\" / \"Create account\", tiêu đề và nút submit cùng chữ \"Sign in\"; sentence case cho mọi nút.",
+  "a11y": [
+    {
+      "text": "Thêm label hiển thị cho ô email và password, nối với ô; placeholder chỉ để gợi ý định dạng.",
+      "ev": [
+        "component:text-input",
+        "ref:govuk"
+      ]
+    },
+    {
+      "text": "Ô email/password cần autocomplete (username, current-password) để autofill và trình quản lý mật khẩu hoạt động (WCAG 2.2 1.3.5). Không kiểm được từ ảnh.",
+      "ev": [
+        "ref:govuk"
+      ]
+    },
+    {
+      "text": "Không chặn dán vào ô password (người dùng trình quản lý mật khẩu). Không kiểm được từ ảnh.",
+      "ev": [
+        "ref:govuk"
+      ]
+    },
+    {
+      "text": "Nút xoá (x) ở mỗi ô cần tên đọc được cho screen reader (ví dụ \"Xoá email\"). Không kiểm được từ ảnh.",
+      "ev": [
+        "fiverr-login:3"
+      ]
+    }
+  ],
+  "sources": {
+    "govuk": {
+      "name": "GOV.UK Design System — Text input",
+      "url": "https://design-system.service.gov.uk/components/text-input/"
+    }
+  },
+  "summary": "Đăng nhập từ tab Profile ở chế độ khách, mở sheet full chiều cao gộp email/password với 3 nút SSO, xong vào thẳng Dashboard. Ít bước, nhưng từ ngữ lẫn lộn (Sign In / Continue / Join) và các link phụ bị đẩy xuống đáy.",
+  "not_covered": "Flow chỉ có 4 màn: không có màn lỗi, loading, quên mật khẩu, 2FA hay SSO đi tiếp đâu. Ô password trống ở màn 3 nên không thấy nó hiển thị mật khẩu thế nào."
+}

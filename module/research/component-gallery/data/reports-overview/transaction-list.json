@@ -1,0 +1,88 @@
+{
+  "slug": "transaction-list",
+  "flow": "Sổ giao dịch, xoá, màn trống (TN01 · UC2, UC3)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "buddy-search-transaction",
+    "monarch-delete-transaction",
+    "klarna-insights-empty"
+  ],
+  "summary": "Ba flow bổ sung cho phần UC2–UC3 của TN01: Buddy có sổ theo tháng + tìm kiếm khớp SCR-03; Monarch xoá từ menu chi tiết, không có Hoàn tác; Klarna giữ khung màn khi trống nhưng thiếu nút hành động. Mỗi app làm một mảng khác nhau nên chỉ so sánh ở mức chung.",
+  "common_good": [
+    {
+      "text": "Sau thao tác (xoá, tìm) danh sách cập nhật ngay trên cùng màn, không mở màn mới.",
+      "ev": [
+        "monarch-delete-transaction:2",
+        "buddy-search-transaction:3"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Thu/chi trong danh sách không có dấu \"+\", chỉ dựa vào màu hoặc không phân biệt.",
+      "ev": [
+        "buddy-search-transaction:1",
+        "monarch-delete-transaction:2"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Xoá + Hoàn tác",
+      "better": null,
+      "text": "Monarch xoá không có toast hay Hoàn tác. Cả 3 flow đều không có ví dụ snackbar Hoàn tác (BR-07).",
+      "ev": [
+        "monarch-delete-transaction:2"
+      ]
+    },
+    {
+      "aspect": "Tìm kiếm trong sổ",
+      "better": "buddy-search-transaction",
+      "text": "Buddy: ô tìm thay MonthSwitcher, dòng tổng kết quả. Monarch: ô Search luôn hiện ở đầu sổ (chưa thấy kết quả).",
+      "ev": [
+        "buddy-search-transaction:3",
+        "monarch-delete-transaction:2"
+      ]
+    },
+    {
+      "aspect": "Màn trống",
+      "better": "klarna-insights-empty",
+      "text": "Klarna: giữ khung + thẻ No transactions found. Hai app còn lại flow không chụp màn trống.",
+      "ev": [
+        "klarna-insights-empty:2"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Sổ giao dịch theo Buddy: MonthSwitcher, 3 ô Thu/Chi/Còn lại, nhóm ngày có tổng; có từ khoá thì ẩn MonthSwitcher + dòng tổng kết quả.",
+      "ev": [
+        "buddy-search-transaction:1",
+        "buddy-search-transaction:3"
+      ]
+    },
+    {
+      "text": "Ô tìm luôn hiện ở đầu sổ như Monarch, không giấu sau icon.",
+      "ev": [
+        "monarch-delete-transaction:2"
+      ]
+    },
+    {
+      "text": "Xoá: giữ mục đỏ + icon như Monarch, nhưng bỏ hỏi xác nhận, thay bằng snackbar \"Đã xoá · Hoàn tác\" 5 giây (BR-07).",
+      "ev": [
+        "monarch-delete-transaction:1",
+        "component:toast"
+      ]
+    },
+    {
+      "text": "Màn trống: giữ khung số 0 như Klarna + thêm nút \"Ghi khoản đầu tiên\".",
+      "ev": [
+        "klarna-insights-empty:2",
+        "component:empty-state"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ 3 flow, đối chiếu với PRD/SRS TN01; không phải kết luận của nguồn.",
+  "not_covered": "Chưa có ví dụ snackbar Hoàn tác, vuốt để xoá trên dòng giao dịch, kết quả tìm rỗng, bộ lọc loại/danh mục."
+}

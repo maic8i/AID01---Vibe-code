@@ -1,0 +1,414 @@
+{
+  "slug": "alert",
+  "updated": "2026-11-25",
+  "summary": "Thông báo trạng thái hệ thống. Các DS tách theo vị trí và thời gian sống: inline (trong nội dung, không tự ẩn), toast/flag (nổi trên nội dung, có thể tự ẩn), banner (đầu trang/khu vực, thường cho thông tin quan trọng hoặc toàn hệ thống). Banner MSG-15/16 của TN02 tự ẩn sau 5 giây và có 1 action, nên về hành vi gần toast/flag hơn banner.",
+  "use_when": [
+    {
+      "text": "Cập nhật/thay đổi trạng thái hệ thống, phản hồi sau một hành động (inline, toast, actionable). Dùng tiết kiệm vì gây gián đoạn.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "text": "Toast: cập nhật/xác nhận không làm gián đoạn luồng (gửi tin, cập nhật xong, hành động hoàn tất).",
+      "src": [
+        "pf"
+      ]
+    },
+    {
+      "text": "Flag: xác nhận, cảnh báo, ghi nhận cần ít tương tác.",
+      "src": [
+        "atl-flag"
+      ]
+    },
+    {
+      "text": "Banner (GOV.UK): thông tin không liên quan trực tiếp tới việc đang làm trên trang; vấn đề toàn dịch vụ; việc riêng của người dùng (hạn, quá hạn thanh toán); kết quả hành động trước.",
+      "src": [
+        "govuk"
+      ]
+    },
+    {
+      "text": "Banner (Primer): làm nổi thông tin quan trọng, hoặc phản hồi sau hành động. Success chỉ dùng khi thành công không dễ thấy trên UI.",
+      "src": [
+        "primer"
+      ]
+    }
+  ],
+  "dont_use": [
+    {
+      "text": "Lỗi validation: dùng error message + error summary, không dùng banner.",
+      "src": [
+        "govuk"
+      ]
+    },
+    {
+      "text": "Tự ẩn cho cảnh báo hoặc lỗi quan trọng.",
+      "src": [
+        "atl-flag"
+      ]
+    },
+    {
+      "text": "Toast là cách duy nhất để thực hiện hành động: phải có đường khác.",
+      "src": [
+        "pf",
+        "carbon"
+      ]
+    },
+    {
+      "text": "Nhiều banner trên một trang cùng lúc: gộp lại hoặc chỉ hiện cái ưu tiên cao nhất.",
+      "src": [
+        "govuk",
+        "primer"
+      ]
+    },
+    {
+      "text": "Thông điệp nghiêm trọng cần hành động ngay: dùng modal dialog (Atlassian) / alertdialog (APG).",
+      "src": [
+        "atl-flag",
+        "apg-alert"
+      ]
+    }
+  ],
+  "vs": [
+    {
+      "component": "Inline vs Toast (Carbon, PatternFly)",
+      "diff": "Inline nằm trong nội dung, gần thứ liên quan, không tự ẩn. Toast nổi góc trên phải, ngắn, theo thời gian, luôn có nút đóng (PatternFly).",
+      "src": [
+        "carbon",
+        "pf"
+      ]
+    },
+    {
+      "component": "Callout (Carbon)",
+      "diff": "Hiện cùng trang, hướng dẫn trước khi làm việc, không phải phản hồi, không đóng được, không aria-live.",
+      "src": [
+        "carbon",
+        "carbon-a11y"
+      ]
+    },
+    {
+      "component": "Flag vs Banner vs Inline message (Atlassian)",
+      "diff": "Flag: xác nhận/cảnh báo ngắn, góc dưới trái, phủ lên nội dung. Banner: mất dữ liệu/chức năng. Inline message: có thông tin quan trọng hoặc cần hành động. Modal: nghiêm trọng, cần xử lý ngay.",
+      "src": [
+        "atl-flag"
+      ]
+    },
+    {
+      "component": "Notification banner vs Warning/Inset text (GOV.UK)",
+      "diff": "Banner cho thông tin ngoài trang hoặc cấp dịch vụ; thông tin liên quan trang cần nhấn mạnh thì dùng warning text / inset text.",
+      "src": [
+        "govuk"
+      ]
+    },
+    {
+      "component": "Banner vs Badge (Polaris)",
+      "diff": "Chỉ báo trạng thái inline trên từng mục: dùng badge.",
+      "src": [
+        "polaris"
+      ]
+    },
+    {
+      "component": "alert vs alertdialog (APG)",
+      "diff": "alert không ngắt việc, không đổi focus; alertdialog dùng khi buộc phải ngắt luồng.",
+      "src": [
+        "apg-alert"
+      ]
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "Icon trạng thái",
+      "note": "Gắn với variant: info, check, warning, error (Carbon, PatternFly). Primer: icon gắn variant, không tắt được.",
+      "src": [
+        "carbon",
+        "pf",
+        "primer"
+      ]
+    },
+    {
+      "part": "Title",
+      "note": "Tóm lý do (Atlassian flag dùng h2). PatternFly: bỏ 'thành công', dùng câu cụt 'Message sent'. Primer: title bắt buộc, có thể ẩn hình.",
+      "src": [
+        "atl-flag",
+        "pf",
+        "primer"
+      ]
+    },
+    {
+      "part": "Body / message",
+      "note": "Carbon: dài hơn 2 dòng thì chuyển sang actionable có 'View more'. Atlassian: quá 5 dòng thì cuộn.",
+      "src": [
+        "carbon",
+        "atl-flag"
+      ]
+    },
+    {
+      "part": "Action",
+      "note": "Carbon: tối đa 1 action, nhãn 1–2 từ. Atlassian flag: tối đa 2 link. Primer/Polaris banner: tối đa 2 nút. Polaris: info/warning/critical nên có CTA với bước cụ thể.",
+      "src": [
+        "carbon",
+        "atl-flag",
+        "primer",
+        "polaris"
+      ]
+    },
+    {
+      "part": "Close (x)",
+      "note": "Bắt buộc với toast, tuỳ chọn với inline (PatternFly). Carbon: bỏ khi thông điệp quan trọng cần đọc. Primer: không có nút đóng nếu đóng nhầm gây bỏ lỡ thông tin quan trọng.",
+      "src": [
+        "pf",
+        "carbon",
+        "primer"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "state": "Tự ẩn (timeout)",
+      "note": "Carbon: toast mặc định giữ, có thể tự ẩn sau 5 giây; nếu tự ẩn thì nội dung phải xem được ở chỗ khác. PatternFly: khuyến nghị 8 giây, không ẩn khi đang hover. Atlassian: không tự ẩn cho cảnh báo/lỗi quan trọng. APG: tránh alert tự biến mất (WCAG 2.2.3).",
+      "src": [
+        "carbon",
+        "pf",
+        "pf-a11y",
+        "atl-flag",
+        "apg-alert"
+      ]
+    },
+    {
+      "state": "Persist tới khi giải quyết",
+      "note": "Inline Carbon không tự ẩn. PatternFly: warning/critical inline chỉ biến mất khi vấn đề được giải quyết. Primer: critical biến mất khi người dùng sửa lỗi.",
+      "src": [
+        "carbon",
+        "pf",
+        "primer"
+      ]
+    },
+    {
+      "state": "Dismissed",
+      "note": "Primer: khi hợp lý thì lưu lựa chọn đóng, không hiện lại. Polaris: trạng thái đóng không tự lưu qua lần tải trang.",
+      "src": [
+        "primer",
+        "polaris"
+      ]
+    },
+    {
+      "state": "Stack / nhiều thông báo",
+      "note": "Mới nhất ở trên (Carbon, PatternFly, Atlassian). PatternFly: quá 3 cái thì có overflow. Atlassian: không trộn flag tự ẩn và không tự ẩn trong cùng stack.",
+      "src": [
+        "carbon",
+        "pf",
+        "atl-flag"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "status / kind",
+      "values": "Carbon: info / success / warning / error",
+      "note": "Lỗi phải có hành động cho người dùng.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "name": "variant (PatternFly)",
+      "values": "default / info / warning / danger (critical) / success / custom",
+      "note": "Warning: lỗi không nghiêm trọng đã xảy ra; danger: lỗi nghiêm trọng hoặc chặn.",
+      "src": [
+        "pf"
+      ]
+    },
+    {
+      "name": "appearance (Atlassian flag)",
+      "values": "default (normal) / info / warning / error / success",
+      "note": "Warning dùng trước một hành động, 'thông báo chứ đừng doạ'; chuyện đã xảy ra là error.",
+      "src": [
+        "atl-flag"
+      ]
+    },
+    {
+      "name": "variant (Primer banner)",
+      "values": "critical / warning / success / info / upsell",
+      "note": "Warning: vấn đề có thể xảy ra.",
+      "src": [
+        "primer"
+      ]
+    },
+    {
+      "name": "tone (Polaris banner)",
+      "values": "auto / info / success / warning / critical",
+      "note": "",
+      "src": [
+        "polaris"
+      ]
+    },
+    {
+      "name": "type (GOV.UK)",
+      "values": "important (mặc định) / success",
+      "note": "Không có warning/error; lỗi đi theo error summary.",
+      "src": [
+        "govuk"
+      ]
+    }
+  ],
+  "naming_props": {
+    "columns": [
+      "Carbon",
+      "PatternFly",
+      "Atlassian",
+      "Primer",
+      "Polaris"
+    ],
+    "rows": [
+      {
+        "concept": "Tên component",
+        "values": [
+          "InlineNotification · ToastNotification · ActionableNotification · Callout",
+          "Alert (inline / plain / toast) · AlertGroup",
+          "Flag · Banner · Section message · Inline message",
+          "Banner",
+          "s-banner"
+        ]
+      },
+      {
+        "concept": "Màu / nghĩa",
+        "values": [
+          "kind: info/success/warning/error",
+          "variant: info/success/warning/danger/custom",
+          "appearance",
+          "variant",
+          "tone"
+        ]
+      },
+      {
+        "concept": "Tự ẩn",
+        "values": [
+          "timeout (toast, 5s)",
+          "timeout (true = 8000ms)",
+          "auto-dismiss flag",
+          "not_covered",
+          "không có prop"
+        ]
+      },
+      {
+        "concept": "Action",
+        "values": [
+          "actionButtonLabel (1 action)",
+          "actionLinks",
+          "actions (≤2)",
+          "primaryAction · secondaryAction",
+          "slot secondary-actions (≤2)"
+        ]
+      },
+      {
+        "concept": "Đóng",
+        "values": [
+          "close x / Esc",
+          "actionClose (bắt buộc với toast)",
+          "dismiss (default flag)",
+          "onDismiss",
+          "dismissible"
+        ]
+      }
+    ]
+  },
+  "a11y": [
+    {
+      "text": "role=\"alert\": thông báo ngắn, quan trọng mà không ngắt việc; không được đổi focus bàn phím. Alert có sẵn trước khi trang tải xong sẽ không được đọc.",
+      "src": [
+        "apg-alert"
+      ]
+    },
+    {
+      "text": "Thông báo không cần hành động: role alert, log hoặc status. Cần hành động: alertdialog.",
+      "src": [
+        "carbon-a11y"
+      ]
+    },
+    {
+      "text": "Vùng live: aria-live=\"polite\" là mặc định, phải có trong DOM từ lúc tải trang; assertive chỉ cho thông tin gấp vì ngắt người dùng.",
+      "src": [
+        "pf-a11y"
+      ]
+    },
+    {
+      "text": "Toast không nhận focus nên khó bấm action; thêm chữ chỉ đường thao tác trong UI.",
+      "src": [
+        "pf-a11y",
+        "pf"
+      ]
+    },
+    {
+      "text": "Tự ẩn: cho đủ thời gian đọc (WCAG 2.2.3); tránh tự ẩn với thứ quan trọng.",
+      "src": [
+        "pf-a11y",
+        "apg-alert",
+        "atl-flag"
+      ]
+    },
+    {
+      "text": "Đọc loại cảnh báo trước title (PatternFly variantLabel \"[variant] alert:\", chỉ cho trình đọc màn hình). Không chỉ dựa vào màu.",
+      "src": [
+        "pf-a11y",
+        "atl-flag",
+        "govuk"
+      ]
+    },
+    {
+      "text": "GOV.UK: banner mặc định role=\"region\" + aria-labelledby; success dùng role=\"alert\".",
+      "src": [
+        "govuk"
+      ]
+    },
+    {
+      "text": "Carbon actionable: lấy focus và giữ tới khi xử lý hoặc đóng; đóng bằng Enter/Space, Esc tuỳ chọn.",
+      "src": [
+        "carbon",
+        "carbon-a11y"
+      ]
+    },
+    {
+      "text": "Gợi ý cho TN02 (không phải từ nguồn): MSG-15/16 tự ẩn 5 giây là ngắn hơn PatternFly (8s) và mâu thuẫn với Atlassian (không tự ẩn cảnh báo quan trọng); cân nhắc dừng đếm khi hover/focus, và vì có thông tin trên SCR-07 nên đáp ứng điều kiện Carbon 'nội dung xem được ở chỗ khác'. Dùng role=\"status\"/aria-live=\"polite\" thay vì alert vì không cần ngắt.",
+      "src": []
+    }
+  ],
+  "sources": {
+    "carbon": {
+      "name": "Carbon — Notification usage",
+      "url": "https://carbondesignsystem.com/components/notification/usage/"
+    },
+    "carbon-a11y": {
+      "name": "Carbon — Notification accessibility",
+      "url": "https://carbondesignsystem.com/components/notification/accessibility/"
+    },
+    "govuk": {
+      "name": "GOV.UK Design System — Notification banner",
+      "url": "https://design-system.service.gov.uk/components/notification-banner/"
+    },
+    "atl-flag": {
+      "name": "Atlassian — Flag usage",
+      "url": "https://atlassian.design/components/flag/usage"
+    },
+    "primer": {
+      "name": "Primer — Banner guidelines",
+      "url": "https://primer.style/product/components/banner/guidelines/"
+    },
+    "pf": {
+      "name": "PatternFly — Alert design guidelines",
+      "url": "https://www.patternfly.org/components/alert/design-guidelines"
+    },
+    "pf-a11y": {
+      "name": "PatternFly — Alert accessibility",
+      "url": "https://www.patternfly.org/components/alert/accessibility"
+    },
+    "polaris": {
+      "name": "Polaris (Shopify App Home) — Banner",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/feedback-and-status-indicators/banner"
+    },
+    "apg-alert": {
+      "name": "W3C ARIA APG — Alert pattern",
+      "url": "https://www.w3.org/WAI/ARIA/apg/patterns/alert/"
+    }
+  },
+  "not_covered": "Atlassian auto-dismiss flag (trang rỗng): chưa có thời gian tự ẩn. Primer banner tab Accessibility chưa đọc (role/aria-live). Carbon không nói chọn alert hay status. Spectrum alert banner / in-line alert chưa đọc. Không DS nào có ví dụ banner hiện sau khi lưu kèm nút đi tới màn khác và tự ẩn cùng lúc; GOV.UK và Polaris không có hướng dẫn tự ẩn."
+}

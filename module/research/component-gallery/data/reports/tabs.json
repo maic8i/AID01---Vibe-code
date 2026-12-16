@@ -1,0 +1,87 @@
+{
+  "slug": "tabs",
+  "updated": "2026-11-25",
+  "summary": "Nhóm nội dung liên quan nhưng khác nhau thành các panel, mỗi lúc hiện một panel, chuyển không rời trang. Nếu chỉ lọc/đổi dạng cùng một nội dung thì dùng content switcher / segmented control, không dùng tabs.",
+  "use_when": [
+    { "text": "Gom nội dung liên quan nhưng khác nhau thành danh mục để giảm tải nhận thức; chuyển view không rời trang (form, settings, dashboard; cả trong modal, card, side panel).", "src": ["carbon"] },
+    { "text": "Chuyển giữa các view trong cùng một ngữ cảnh; dữ liệu độc lập, người dùng không cần xem cạnh nhau; nội dung ngắn hoặc truy cập thường xuyên.", "src": ["atl"] },
+    { "text": "Nội dung tách gọn thành các phần có nhãn rõ, phần đầu quan trọng với đa số người dùng, không cần thấy mọi phần cùng lúc; hợp người dùng thường xuyên.", "src": ["govuk"] },
+    { "text": "Tổ chức thông tin thành dạng dễ quét; giữ số tab ít.", "src": ["pf"] }
+  ],
+  "dont_use": [
+    { "text": "Cùng một nội dung, khác định dạng hoặc đã lọc: dùng content switcher.", "src": ["carbon"] },
+    { "text": "Cần thông tin cùng lúc, ví dụ lọc một bảng.", "src": ["atl"] },
+    { "text": "Người dùng phải so sánh giữa các tab: phải nhớ và chuyển qua lại.", "src": ["govuk", "carbon"] },
+    { "text": "Điều hướng sang trang/trạng thái riêng: tabs không phải navigation.", "src": ["atl", "carbon", "govuk"] },
+    { "text": "Quy trình tuần tự từng bước: dùng progress indicator.", "src": ["carbon", "govuk"] },
+    { "text": "Nhóm không phân biệt rõ hoặc chồng lấn; danh sách dài, nội dung ít dùng, chỗ hẹp.", "src": ["atl"] },
+    { "text": "Thử không dùng tabs trước: cắt nội dung, tách trang, một trang có heading; nhiều phần thì accordion.", "src": ["govuk"] }
+  ],
+  "vs": [
+    { "component": "Content switcher / Segmented control", "diff": "Content switcher đổi view thay thế của nội dung tương tự, thường nằm thấp hơn trong phân cấp, hay đặt bên trong một tab panel. Các tab chia ngữ cảnh lớn và nội dung các panel không chồng lấn.", "src": ["carbon"] },
+    { "component": "Navigation", "diff": "Tabs không dùng để chuyển trang; không dùng vertical tabs thay cho navigation (Carbon dùng left panel của UI shell).", "src": ["carbon", "atl"] },
+    { "component": "Progress indicator", "diff": "Tabs không hỗ trợ tác vụ tuần tự; progress indicator cho tiến trình có thứ tự.", "src": ["carbon"] },
+    { "component": "Accordion / Details", "diff": "Nhiều phần thì accordion (dọc); 1–2 mục ngắn, phụ thì details.", "src": ["govuk"] },
+    { "component": "Dismissible tabs (ngoại lệ lọc)", "diff": "Carbon cho phép dismissible tabs để tập trung vào một tập dữ liệu hoặc kết quả tìm kiếm; không dùng cho thông tin thường dùng/quan trọng.", "src": ["carbon"] }
+  ],
+  "anatomy": [
+    { "part": "Tab list", "note": "Hàng tab. Không xuống nhiều dòng; tràn thì cuộn ngang.", "src": ["carbon", "govuk"] },
+    { "part": "Tab (selected / unselected)", "note": "Luôn một tab được chọn, thường tab đầu. Non-dismissible cần ≥2 tab.", "src": ["carbon", "atl"] },
+    { "part": "Label", "note": "1–2 từ, rõ và cụ thể; các nhóm phân biệt (vd 'for iOS'/'for Android', không 'Part 1'/'Part 2'). Thứ tự: dùng nhiều nhất trước.", "src": ["carbon", "atl", "govuk"] },
+    { "part": "Secondary label", "note": "Tuỳ chọn, chỉ ở contained.", "src": ["carbon"] },
+    { "part": "Indicator / Divider", "note": "Carbon: indicator dưới tab chọn. Atlassian: gạch chân tab chọn + đường kẻ mảnh giữa hàng tab và nội dung.", "src": ["carbon", "atl"] },
+    { "part": "Icon", "note": "Tuỳ chọn, luôn bên phải label (Carbon).", "src": ["carbon"] },
+    { "part": "Scroll button / Overflow menu", "note": "Carbon: nút cuộn khi tràn. PatternFly: overflow menu luôn là tab cuối bên phải, chọn xong đổi tên tab chính theo lựa chọn.", "src": ["carbon", "pf"] },
+    { "part": "Tab panel", "note": "Nội dung của tab chọn. GOV.UK: panel bắt đầu bằng heading lặp lại nhãn tab. Thông tin dùng chung cho mọi tab đặt trên hàng tab.", "src": ["carbon", "govuk", "atl"] }
+  ],
+  "states": [
+    { "state": "Selected / Unselected", "note": "Mỗi lúc một tab selected.", "src": ["carbon", "atl"] },
+    { "state": "Hover", "note": "", "src": ["carbon", "atl", "pf"] },
+    { "state": "Focus", "note": "Focus bàn phím. React Aria: data-focus-visible trên Tab và TabPanel.", "src": ["carbon", "atl", "ra"] },
+    { "state": "Press", "note": "Chỉ Atlassian liệt kê.", "src": ["atl"] },
+    { "state": "Disabled", "note": "Carbon: không bắt buộc tương phản WCAG. PatternFly: thường báo thiếu quyền, tooltip giải thích. GOV.UK: không disable tab, bỏ tab rỗng hoặc giải thích trong panel.", "src": ["carbon", "pf", "govuk"] },
+    { "state": "aria-disabled (vẫn focus được)", "note": "PatternFly: tab vẫn perceivable/focusable, chặn sự kiện bằng JS; `disabled` thì gỡ hẳn khỏi AT.", "src": ["pf-a11y"] }
+  ],
+  "variants": [
+    { "name": "Line / Contained / Vertical", "values": "line (nhẹ, auto-width) / contained (nhấn mạnh, gắn panel; auto-width hoặc grid-aware) / vertical", "note": "Grid-aware contained khi ≤4 tab.", "src": ["carbon"] },
+    { "name": "size", "values": "sm 32 / md 40 / lg 48 / xl 64", "note": "Line text: sm, md (mặc định). Contained mặc định md. Vertical mặc định xl.", "src": ["carbon"] },
+    { "name": "activation", "values": "automatic / manual", "note": "Giống nhau về hình; chọn theo độ trễ load panel.", "src": ["carbon-a11y"] },
+    { "name": "PatternFly variants", "values": "default / filled / boxed / vertical / overflow; primary / secondary", "note": "Filled giãn đầy chiều ngang; boxed cho màn hẹp; secondary cho cấp 2, trong modal/component.", "src": ["pf"] },
+    { "name": "dismissible", "values": "có / không", "note": "Dismissible cần ≥1 tab.", "src": ["carbon"] }
+  ],
+  "naming_props": {
+    "columns": ["React Aria", "Primer (TabPanels)", "PatternFly", "Carbon", "GOV.UK"],
+    "rows": [
+      { "concept": "Tên component", "values": ["Tabs · TabList · Tab · TabPanel", "TabPanels (slot tabs)", "Tabs", "Tabs", "govuk-tabs"] },
+      { "concept": "Đang chọn", "values": ["selectedKey · defaultSelectedKey", "selected (mỗi tab)", "aria-selected", "Selected", "--selected"] },
+      { "concept": "Đổi lựa chọn", "values": ["onSelectionChange", "—", "—", "—", "đổi URL fragment"] },
+      { "concept": "Kích hoạt", "values": ["keyboardActivation: automatic | manual", "—", "Space/Enter (ngầm manual)", "automatic / manual", "—"] },
+      { "concept": "Disabled", "values": ["isDisabled · disabledKeys", "—", "disabled · aria-disabled", "Disabled", "không dùng"] },
+      { "concept": "Hướng", "values": ["orientation", "—", "vertical", "vertical", "—"] },
+      { "concept": "Nhãn cho AT", "values": ["aria-label (TabList)", "label", "aria-label (duy nhất mỗi bộ)", "—", "govuk-tabs__title"] }
+    ],
+    "recommendation": "Từ nguồn: tabs khi các panel là nội dung khác nhau, không chồng lấn [carbon, atl]; lọc hoặc đổi dạng cùng một nội dung (vd lọc một bảng) thì dùng content switcher, không dùng tabs [carbon, atl]. Gợi ý cho app chi tiêu (không phải từ nguồn): Chi/Thu trong TN01–TN04 và TN03 SCR-09 #4 lọc cùng một danh sách/biểu đồ theo loại giao dịch, nên giữ SegmentedControl như SRS, không đổi theo tab 'Expenses / Budget / Income' của Origin. Chỉ dùng Tabs nếu một màn có các panel thật sự khác cấu trúc (vd báo cáo Chi tiêu / Ngân sách), và khi đó segmented Chi/Thu có thể nằm bên trong một tab panel như Carbon mô tả. Nếu làm Tabs: prop `selectedKey`, `onSelectionChange`, `keyboardActivation`, `isDisabled` theo React Aria."
+  },
+  "a11y": [
+    { "text": "Role: tablist bọc tab; mỗi tab role tab (Carbon: <button>); panel role tabpanel. aria-selected true/false; aria-controls trỏ panel; panel aria-labelledby trỏ tab; tablist có aria-label/aria-labelledby.", "src": ["apg", "carbon-a11y", "pf-a11y"] },
+    { "text": "Bàn phím: Trái/Phải chuyển tab, vòng ở hai đầu; Home/End (tuỳ chọn); Tab rời tablist vào panel; chỉ tab chọn có tabindex=0. Ngang thì bỏ qua Lên/Xuống để trang vẫn cuộn.", "src": ["apg", "carbon-a11y", "atl"] },
+    { "text": "Automatic (focus = chọn) khi panel hiện không trễ; manual (Enter/Space mới chọn) khi panel load chậm. React Aria mặc định automatic.", "src": ["apg", "carbon", "carbon-a11y", "ra"] },
+    { "text": "PatternFly khác APG: phím mũi tên chỉ cuộn tablist khi tràn, Space/Enter mới chọn.", "src": ["pf-a11y"] },
+    { "text": "Panel không có phần tử focus được thì panel nhận tabindex=0.", "src": ["apg", "carbon-a11y", "pf-a11y"] },
+    { "text": "GOV.UK v5.5.0 bỏ phím Lên/Xuống vì cản điều hướng screen reader; panel bắt đầu bằng heading trùng nhãn tab; tránh tab xuống dòng.", "src": ["govuk"] },
+    { "text": "Tab chỉ icon cần tên (tooltip); icon cạnh chữ aria-hidden; mỗi tab nhãn duy nhất.", "src": ["pf-a11y"] },
+    { "text": "Tránh lồng phức tạp control tương tác trong tab; tôn trọng reduced-motion.", "src": ["atl"] }
+  ],
+  "sources": {
+    "carbon": { "name": "Carbon — Tabs usage", "url": "https://carbondesignsystem.com/components/tabs/usage/" },
+    "carbon-a11y": { "name": "Carbon — Tabs accessibility", "url": "https://carbondesignsystem.com/components/tabs/accessibility/" },
+    "govuk": { "name": "GOV.UK Design System — Tabs", "url": "https://design-system.service.gov.uk/components/tabs/" },
+    "atl": { "name": "Atlassian — Tabs usage", "url": "https://atlassian.design/components/tabs/usage" },
+    "pf": { "name": "PatternFly — Tabs design guidelines", "url": "https://www.patternfly.org/components/tabs/design-guidelines" },
+    "pf-a11y": { "name": "PatternFly — Tabs accessibility", "url": "https://www.patternfly.org/components/tabs/accessibility" },
+    "ra": { "name": "React Aria — Tabs", "url": "https://react-aria.adobe.com/Tabs" },
+    "primer": { "name": "Primer — TabPanels", "url": "https://primer.style/design/components/tab-panels" },
+    "apg": { "name": "W3C ARIA APG — Tabs pattern", "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/" }
+  },
+  "not_covered": "Primer TabPanels chỉ có prop (label, align, selected), không có when-to-use, so sánh với UnderlineNav/SegmentedControl, keyboard hay ARIA. React Aria không liệt kê phím, role ARIA, đủ render props (isFocused, isPressed chưa xác nhận). PatternFly design guidelines không có anatomy, inset/subtabs, so sánh với toggle group. Atlassian không nói về segmented/toggle. Material (m3.material.io, SPA) và Spectrum chưa đọc. GOV.UK: chưa nghiên cứu với người dùng, chưa có hướng dẫn lọc. Không nguồn nào nói riêng về app di động/iOS."
+}

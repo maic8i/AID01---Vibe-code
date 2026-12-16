@@ -1,0 +1,47 @@
+{
+  "slug": "vivid-set-limit",
+  "app": "Vivid",
+  "flow": "Setting a limit",
+  "platform": "ios",
+  "query": "budget notification warning you are close to your limit",
+  "url": "https://mobbin.com/flows/5091edf4-7f77-4408-b3e3-ce7ecd8358d6",
+  "screen_count": 7,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Spendings tháng 10: €5.00 đã chi, donut theo danh mục; thẻ \"Set Monthly Limit · You will get notifications if exceeded\"",
+      "image": "assets/mobbin/vivid-set-limit-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Màn giới thiệu \"Control your spendings\": minh hoạ + \"Set Monthly Limit to control your spendings and prevent unwanted charges.\" + nút \"Set Limit\"",
+      "image": "assets/mobbin/vivid-set-limit-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Set limit: ô tổng \"0 €\" đang focus, dòng \"Last month €5.00\", keypad số; Save mờ",
+      "image": "assets/mobbin/vivid-set-limit-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Cuộn xuống Categories: mỗi danh mục có ô \"0 €\", Transfers kèm \"Last month €5.00\"",
+      "image": "assets/mobbin/vivid-set-limit-4.jpg"
+    },
+    {
+      "position": 5,
+      "caption": "Gõ hạn mức cho Transfers trên dòng, keypad mở",
+      "image": "assets/mobbin/vivid-set-limit-5.jpg"
+    },
+    {
+      "position": 6,
+      "caption": "Đã nhập 5 €: nút xoá (x) trong ô, \"Clear all\" sáng, Save sáng",
+      "image": "assets/mobbin/vivid-set-limit-6.jpg"
+    },
+    {
+      "position": 7,
+      "caption": "Về Spendings: thẻ \"Monthly limit €5.00\" với thanh đỏ đầy (chi €5.00 = hạn mức)",
+      "image": "assets/mobbin/vivid-set-limit-7.jpg"
+    }
+  ]
+}

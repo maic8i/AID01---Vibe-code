@@ -1,0 +1,230 @@
+{
+  "slug": "monarch-budget",
+  "updated": "2026-11-25",
+  "purpose": "Đặt hạn mức tháng cho từng danh mục chi và xem phần còn lại.",
+  "summary": "Budget tháng là bảng theo nhóm (Fixed/Flexible/Non-Monthly): ô hạn mức nhập ngay trên dòng, cột Remaining dạng pill xanh. Banner đỏ \"Left to budget -$1,250\" luôn dính trên đầu. Không thấy nhãn Sắp vượt/Đã vượt, gợi ý hạn mức (BR-20), \"Còn {n} ngày\", hay sắp xếp theo tiến độ.",
+  "steps": [
+    {
+      "step": "Checklist khởi đầu",
+      "screen": 1,
+      "note": "Dashboard Getting Started, bước \"Create a budget\" đã gạch xong."
+    },
+    {
+      "step": "Mở Budget tháng",
+      "screen": 2,
+      "note": "Header \"July 2025\"; banner đỏ Left to budget -$1,250; Summary 3 nhóm: budget, spent, remaining, thanh tiến độ."
+    },
+    {
+      "step": "Nhập hạn mức trên dòng",
+      "screen": 3,
+      "note": "Mortgage ô $250 → pill $250; Restaurants & Bars ô trống; \"Show 20/19 unbudgeted\"."
+    },
+    {
+      "step": "Cuộn tiếp",
+      "screen": 4,
+      "note": "Non-Monthly: Travel & Vacation $0; Contributions › Goals."
+    }
+  ],
+  "states": [
+    {
+      "state": "Hạn mức đã đặt, còn dư (BINH_THUONG)",
+      "value": "2, 3"
+    },
+    {
+      "state": "Danh mục chưa đặt (ô trống)",
+      "value": "3, 4"
+    },
+    {
+      "state": "Tổng ngân sách vượt thu nhập (Left to budget âm)",
+      "value": "2, 3, 4"
+    },
+    {
+      "state": "SAP_VUOT (≥ 80%)",
+      "value": "?"
+    },
+    {
+      "state": "DA_VUOT / \"Vượt {số tiền}\" cho danh mục",
+      "value": "?"
+    },
+    {
+      "state": "Gợi ý hạn mức (BR-20)",
+      "value": "—"
+    },
+    {
+      "state": "\"Còn {n} ngày\"",
+      "value": "—"
+    },
+    {
+      "state": "Màn trống MSG-13",
+      "value": "?"
+    },
+    {
+      "state": "Banner cảnh báo MSG-15/16",
+      "value": "?"
+    },
+    {
+      "state": "Xoá ngân sách MSG-14",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Nhập hạn mức",
+      "value": "Ô số inline trên từng dòng danh mục, không mở màn riêng (khác SCR-08)",
+      "ev": [
+        "monarch-budget:3",
+        "monarch-budget:4",
+        "component:text-input"
+      ]
+    },
+    {
+      "name": "Hiển thị còn lại",
+      "value": "Pill xanh ở cột Remaining; Summary ghi \"$995 remaining\" kèm \"$5 spent\"",
+      "ev": [
+        "monarch-budget:2",
+        "monarch-budget:3",
+        "component:badge"
+      ]
+    },
+    {
+      "name": "Thanh tiến độ",
+      "value": "Thanh ngang mảnh dưới mỗi nhóm Summary, có vạch mốc",
+      "ev": [
+        "monarch-budget:2",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "name": "Cảnh báo tổng",
+      "value": "Banner đỏ dính đầu màn \"Left to budget -$1,250\" + icon ⓘ",
+      "ev": [
+        "monarch-budget:2",
+        "component:alert"
+      ]
+    },
+    {
+      "name": "Chọn tháng",
+      "value": "Tiêu đề \"July 2025\" + icon lịch; không thấy nút trước/sau, không có số ngày còn lại",
+      "ev": [
+        "monarch-budget:2"
+      ]
+    },
+    {
+      "name": "Ẩn danh mục chưa đặt",
+      "value": "Link \"Show N unbudgeted\" gom danh mục chưa có hạn mức",
+      "ev": [
+        "monarch-budget:3",
+        "monarch-budget:4"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Mỗi dòng có cả hạn mức (Budget) và số còn (Remaining) cạnh nhau; Summary ghi chữ \"spent\" / \"remaining\" sau số, khớp tinh thần \"{đã chi} / {hạn mức}\" và \"Còn {số tiền}\" của SCR-07.",
+      "ev": [
+        "monarch-budget:2",
+        "monarch-budget:3"
+      ]
+    },
+    {
+      "text": "Gom danh mục chưa đặt vào \"Show N unbudgeted\" giúp danh sách ngắn, chỉ hiện cái đang theo dõi. Gần với SCR-08 chỉ liệt kê danh mục chưa có ngân sách.",
+      "ev": [
+        "monarch-budget:3",
+        "monarch-budget:4"
+      ]
+    },
+    {
+      "text": "Số còn lại tô xanh nhưng vẫn có chữ \"remaining\" đi kèm ở Summary: không chỉ dựa vào màu.",
+      "ev": [
+        "monarch-budget:2"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Pill Remaining ở danh sách chỉ có số + màu xanh, không nhãn trạng thái. SRS 4.1 / PRD US2.2 AC02 cần nhãn chữ \"Sắp vượt\", \"Đã vượt\"; chỉ màu thì người mù màu không phân biệt được.",
+      "ev": [
+        "monarch-budget:3",
+        "component:badge"
+      ]
+    },
+    {
+      "text": "Không thấy gợi ý hạn mức: ô Restaurants & Bars để trống. BR-20 / SCR-08 #3 cần chip \"Tháng trước bạn chi {số tiền}\".",
+      "ev": [
+        "monarch-budget:3",
+        "component:text-input"
+      ]
+    },
+    {
+      "text": "Header chỉ có \"July 2025\", không có \"Còn {n} ngày\" (SCR-07 #1, PRD US2.2 AC04).",
+      "ev": [
+        "monarch-budget:2"
+      ]
+    },
+    {
+      "text": "Danh sách xếp theo nhóm cố định (Fixed/Flexible/Non-Monthly), không theo tiến độ. SCR-07 yêu cầu sắp tiến độ giảm dần để danh mục cần chú ý nằm trên.",
+      "ev": [
+        "monarch-budget:3",
+        "monarch-budget:4"
+      ]
+    },
+    {
+      "text": "Banner đỏ \"Left to budget\" là khái niệm phân bổ thu nhập (zero-based), không có trong TN02; mang về sẽ gây cảnh báo đỏ thường trực trái với PRD \"không dùng lời trách móc\". Gợi ý bỏ (không phải từ nguồn).",
+      "ev": [
+        "monarch-budget:2",
+        "component:alert"
+      ]
+    },
+    {
+      "text": "Nhập hạn mức inline trên dòng: không có chỗ cho chip gợi ý, ghi chú lặp lại \"Áp dụng hằng tháng…\" (SCR-08 #4) và nút Xoá (MSG-14). Gợi ý giữ SCR-08 là màn/sheet riêng (không phải từ nguồn).",
+      "ev": [
+        "monarch-budget:3"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Hạn mức",
+      "value": "Budget"
+    },
+    {
+      "concept": "Còn lại",
+      "value": "remaining / Remaining"
+    },
+    {
+      "concept": "Đã chi",
+      "value": "spent"
+    },
+    {
+      "concept": "Chưa đặt ngân sách",
+      "value": "unbudgeted"
+    },
+    {
+      "concept": "Tổng chưa phân bổ",
+      "value": "Left to budget"
+    },
+    {
+      "concept": "Nhóm",
+      "value": "Fixed / Flexible / Non-Monthly"
+    }
+  ],
+  "naming_note": "\"remaining\" ≈ \"Còn\"; không thấy từ tương ứng \"Vượt\" hay \"Sắp vượt\" ở cấp danh mục.",
+  "a11y": [
+    {
+      "text": "Summary có chữ \"spent\" / \"remaining\" đi kèm số, không chỉ màu xanh.",
+      "ev": [
+        "monarch-budget:2"
+      ]
+    },
+    {
+      "text": "Pill Remaining ở danh sách và banner đỏ dựa nhiều vào màu; pill không có nhãn chữ.",
+      "ev": [
+        "monarch-budget:3",
+        "monarch-budget:2"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp danh mục ≥ 80% hoặc vượt hạn mức, nên không biết pill đổi màu/nhãn thế nào (SAP_VUOT/DA_VUOT). Không có màn trống, banner cảnh báo khi ghi giao dịch (MSG-15/16), xoá ngân sách (MSG-14), bàn phím số khi nhập, chuyển tháng. Màn 1 chỉ là checklist, không thuộc luồng đặt ngân sách."
+}

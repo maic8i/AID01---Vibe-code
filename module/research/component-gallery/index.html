@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>UI reference</title>
+<!--
+  TEMPLATE CỐ ĐỊNH. Build không ghi đè file này.
+  Data nằm ở data.js (window.DATA), sinh ra bởi: python3 crawl.py --build
+  Trang:  #/                  tổng hợp
+          #/component/<slug>  1 component (+ report nếu có)
+          #/flow/<slug>       1 flow Mobbin (+ report đánh giá nếu có)
+          #/feature/<slug>    1 tính năng (data/features/<slug>.json): tổng quan → flows → components
+-->
+<style>
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 0; background: #f5f5f7; color: #111; }
+  main { padding: 24px 32px 32px; }
+  .top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 24px; padding: 10px 32px; background: #fff; border-bottom: 1px solid #e5e5e5; }
+  .brand { font-weight: 700; text-decoration: none; }
+  #nav { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex-wrap: wrap; }
+  #nav > a, .menu > summary { padding: 6px 10px; border-radius: 6px; text-decoration: none; cursor: pointer; list-style: none; }
+  .menu > summary::-webkit-details-marker { display: none; }
+  .menu > summary::after { content: " ▾"; font-size: 11px; }
+  #nav > a:hover, .menu > summary:hover { background: #f0f0f0; }
+  #nav > a[aria-current], .menu > summary[aria-current] { background: #111; color: #fff; }
+  #nav small { opacity: .6; }
+  .menu { position: relative; }
+  .menu-list { position: absolute; top: calc(100% + 6px); left: 0; min-width: 240px; max-height: 60vh; overflow-y: auto; background: #fff; border: 1px solid #e5e5e5; border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.08); padding: 6px; }
+  .menu-list a { display: block; padding: 6px 10px; border-radius: 6px; text-decoration: none; }
+  .menu-list a:hover { background: #f0f0f0; }
+  .menu-list a[aria-current] { background: #111; color: #fff; }
+  .menu-list small { color: #0a7; }
+  .menu-list .empty { display: block; padding: 6px 10px; }
+  .fold > summary { list-style: none; cursor: pointer; }
+  .fold > summary::-webkit-details-marker { display: none; }
+  .fold > summary h2 { margin-bottom: 4px; }
+  .fold > summary p { margin: 0 0 8px; }
+  .fold .more { display: inline-block; font-size: 13px; color: #0a7; font-weight: 600; }
+  .fold .more::before { content: "Xem chi tiết ▾"; }
+  .fold[open] .more::before { content: "Thu gọn ▴"; }
+  .fold > summary:focus-visible { outline: 2px solid #0a7; outline-offset: 4px; border-radius: 4px; }
+  a { color: inherit; }
+  .crumb { margin: 0 0 16px; color: #666; }
+  h1 { margin: 0 0 4px; font-size: 32px; }
+  h2 { margin: 32px 0 12px; font-size: 20px; }
+  h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #666; margin: 20px 0 6px; }
+  .meta { color: #666; margin: 0 0 4px; }
+  .tag { display: inline-block; border: 1px solid #ddd; border-radius: 6px; padding: 1px 7px; margin: 2px 4px 2px 0; font-size: 12px; background: #fff; }
+  .tag b { color: #0a7; }
+  input { width: 100%; max-width: 360px; padding: 6px 10px; margin: 20px 0 16px; border: 1px solid #ccc; border-radius: 6px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+  .card { background: #fff; border-radius: 10px; overflow: hidden; border: 1px solid #e5e5e5; display: flex; flex-direction: column; text-decoration: none; }
+  .card[hidden] { display: none; }
+  a.card:hover { border-color: #111; }
+  .shot { aspect-ratio: 4/3; background: #fff; border-bottom: 1px solid #eee; display: flex; align-items: center; justify-content: center; padding: 12px; gap: 6px; }
+  .shot img { max-width: 100%; max-height: 100%; object-fit: contain; min-width: 0; }
+  .shot span { color: #aaa; font-size: 12px; }
+  .card .body { padding: 10px 12px 12px; }
+  .card h4 { margin: 0; font-size: 15px; }
+  .card p { margin: 0 0 4px; color: #666; font-size: 13px; }
+  .card .tag { font-size: 11px; }
+  .flow { display: flex; gap: 16px; overflow-x: auto; padding-bottom: 8px; }
+  .flow figure { margin: 0; flex: none; text-align: center; }
+  .flow img { width: 240px; border-radius: 12px; border: 1px solid #ddd; display: block; }
+  .flow figcaption { font-size: 13px; color: #666; margin-top: 6px; }
+  .empty { color: #666; }
+  .report { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 4px 24px 20px; margin: 24px 0; }
+  .report h2 { margin-top: 24px; }
+  .report ul { margin: 0; padding-left: 20px; }
+  .report li { margin: 4px 0; }
+  .report table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .report th, .report td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #eee; vertical-align: top; }
+  .report th { background: #fafafa; }
+  .report code { background: #f3f3f3; padding: 0 4px; border-radius: 4px; }
+  .src { font-size: 11px; color: #0a7; text-decoration: none; margin-left: 4px; white-space: nowrap; }
+  .callout { background: #fff8e6; border-left: 3px solid #f0b400; padding: 8px 12px; border-radius: 4px; }
+  .toc a { margin-right: 12px; }
+  .ev { display: inline-flex; gap: 4px; margin-left: 6px; vertical-align: middle; }
+  .ev a { display: inline-block; text-decoration: none; }
+  .ev img { height: 44px; border-radius: 4px; border: 1px solid #ddd; display: block; }
+  .ev .src { margin: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .two > div { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 4px 20px 16px; }
+  .two ul { padding-left: 20px; margin: 0; }
+  .two li { margin: 6px 0; }
+  .ok h3 { color: #0a7; }
+  .report h2 .meta { font-size: 13px; font-weight: normal; }
+  .no h3 { color: #c33; }
+  .report td img { height: 120px; border-radius: 6px; border: 1px solid #ddd; display: block; margin-bottom: 4px; }
+  .tag.ft { border-color: #0a7; color: #0a7; font-weight: 600; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 0 0 16px; }
+  .chips input { margin: 0 8px 0 0; }
+  .chips button { font: inherit; font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid #ccc; background: #fff; cursor: pointer; }
+  .chips button[aria-pressed="true"] { background: #111; color: #fff; border-color: #111; }
+  .menu-list .grp { display: block; padding: 8px 10px 2px; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: #888; }
+  .feat-tabs { display: flex; gap: 4px; margin: 0 0 8px; flex-wrap: wrap; }
+  .status { font-size: 11px; padding: 1px 7px; border-radius: 999px; background: #eee; color: #666; }
+  .status.done { background: #e3f6ef; color: #0a7; }
+  .report td.c { white-space: nowrap; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } .top { padding: 10px 16px; gap: 12px; } main { padding: 16px; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#/">UI reference</a>
+  <nav id="nav" aria-label="Điều hướng chính"></nav>
+</header>
+<main id="view"></main>
+
+<script src="data.js"></script>
+<script>
+const DATA = window.DATA || { gallery: [], mobbin: [] };
+const view = document.getElementById("view");
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+const count = arr => Object.entries(arr.reduce((m, k) => (m[k] = (m[k] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]);
+const tags = pairs => pairs.map(([n, k]) => `<span class="tag">${esc(n)} <b>${k}</b></span>`).join("");
+const ext = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+const crumb = label => `<p class="crumb"><a href="#/">← Tổng quan</a> / ${esc(label)}</p>`;
+const table = (head, rows) => `<table><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+  <tbody>${rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+// Tính năng nào dùng flow / component này. Flow: features[].flows. Component: "component:<slug>" trong features[].components[].ev.
+const featsOf = (kind, slug) => (DATA.features || []).filter(x => kind === "flow"
+  ? (x.flows || []).includes(slug)
+  : (x.components || []).some(c => (c.ev || []).includes(`component:${slug}`)));
+const featTags = (kind, slug) => featsOf(kind, slug).map(x => `<span class="tag ft">${esc(x.code)}</span>`).join("");
+// ---------- Report tổng hợp nhiều flow (data/reports-overview/<loại-flow>.json) ----------
+// ev dùng chung evidence(); ảnh nhỏ bấm sang trang flow (ở trang chính không có màn để cuộn tới).
+function overview(o) {
+  const flows = o.flows.map(s => DATA.mobbin.find(x => x.slug === s)).filter(Boolean);
+  const app = slug => esc(DATA.mobbin.find(x => x.slug === slug)?.app ?? slug);
+  const list = items => `<ul>${items.map(i => `<li>${esc(i.text)}${evidence(o, i.ev, true)}</li>`).join("")}</ul>`;
+  // <details> không có "open" → mặc định thu gọn, chỉ hiện tiêu đề + tóm tắt.
+  return `<details class="report fold">
+    <summary>
+      <h3>So sánh app · ${esc(o.flow)} <span class="meta">· ${esc(o.platform)} · ${flows.length} app: ${flows.map(f => esc(f.app)).join(", ")} · cập nhật ${esc(o.updated)}</span></h3>
+      <p>${esc(o.summary)}</p>
+      <span class="more"></span>
+    </summary>
+    <p class="meta">Flow: ${flows.map(f => `<a href="#/flow/${esc(f.slug)}">${esc(f.app)}</a>`).join(", ")}</p>
+    <div class="two">
+      <div class="ok"><h3>Chung: làm tốt</h3>${list(o.common_good)}</div>
+      <div class="no"><h3>Chung: cần tránh</h3>${list(o.common_bad)}</div>
+    </div>
+    <h3>Khác nhau giữa các app</h3>
+    ${table(["Khía cạnh", "Làm tốt hơn", "So sánh"], o.differences.map(d => [`<b>${esc(d.aspect)}</b>`, d.better ? app(d.better) : "—", esc(d.text) + evidence(o, d.ev, true)]))}
+    <h3>Khuyến nghị khi tự thiết kế</h3>${list(o.recommendations)}
+    ${o.recommendations_note ? `<p class="meta">${esc(o.recommendations_note)}</p>` : ""}
+    ${o.not_covered ? `<p class="callout">Chưa đánh giá được: ${esc(o.not_covered)}</p>` : ""}
+  </details>`;
+}
+
+// ---------- Trang tổng: title → report tổng quan → flows → components ----------
+function home() {
+  document.title = "UI reference";
+  const F = DATA.features || [];
+  const section = (title, items, card) => `<h2>${title}</h2>` +
+    (items.length ? `<div class="grid">${items.map(card).join("")}</div>` : `<p class="empty">Chưa có data.</p>`);
+  return `
+ <h1>Tổng quan</h1>
+    <p class="meta">${F.length} tính năng · ${(DATA.overview || []).length} report tổng quan · ${DATA.mobbin.length} flow từ Mobbin · ${DATA.gallery.length} component từ component.gallery${DATA.built_at ? ` · build ${esc(DATA.built_at)}` : ""}</p>
+    ${section("Tính năng", F, x => {
+      const fl = (x.flows || []).map(s => DATA.mobbin.find(m => m.slug === s)).filter(Boolean);
+      return `<a class="card" href="#/feature/${esc(x.slug)}">
+        <div class="shot">${fl.slice(0, 3).map(f => `<img src="${esc(f.screens[0]?.image)}" alt="" loading="lazy">`).join("") || "<span>Chưa crawl</span>"}</div>
+        <div class="body"><h4>${esc(x.code)} · ${esc(x.name)}</h4><p>${fl.length} flow · ${(x.components || []).length} component</p>
+          <span class="status ${x.status === "done" ? "done" : ""}">${x.status === "done" ? "Đã research" : "Chưa làm"}</span>${x.summary ? `<p>${esc(x.summary)}</p>` : ""}</div>
+      </a>`; })}
+    <h2 id="components">Components (component.gallery) · dùng chung</h2>
+    <div class="chips" role="group" aria-label="Lọc component">
+      <input type="search" id="cq" placeholder="Tìm component…" aria-label="Tìm component">
+      ${[["", "Tất cả"], ...F.map(x => [x.code, x.code]), ["none", "Chưa gán"], ["report", "Có report"]].map(([v, l]) => `<button type="button" data-f="${esc(v)}" aria-pressed="${v === ""}">${esc(l)}</button>`).join("")}
+    </div>
+    <div class="grid" id="cgrid">${DATA.gallery.map(c => `
+      <a class="card" href="#/component/${esc(c.slug)}" data-feats="${featsOf("component", c.slug).map(x => x.code).join(" ") || "none"}${c.report ? " report" : ""}">
+        <div class="shot">${c.examples.filter(e => e.image).slice(0, 2).map(e => `<img src="${esc(e.image)}" alt="" loading="lazy">`).join("") || "<span>Không có ảnh</span>"}</div>
+        <div class="body"><h4>${esc(c.name)}</h4><p>${c.examples.length} ví dụ · crawl ${esc(c.crawled_at)}</p>${featTags("component", c.slug)}${c.report ? `<span class="tag">Có report</span>` : `<span class="status">Chưa có report</span>`}<p>${esc(c.description)}</p></div>
+      </a>`).join("")}</div>
+    <p class="empty" id="cnone" hidden>Không có component khớp.</p>`;
+}
+
+// ---------- Report (data/reports/<slug>.json). Mỗi ý có src = key trong r.sources ----------
+function report(c, r) {
+  if (!r) return `<p class="callout">Chưa có report. Xem skill component-research, bước "Viết report".</p>`;
+  const src = keys => (keys || []).map(k => r.sources[k]
+    ? `<a class="src" href="${esc(r.sources[k].url)}" target="_blank" rel="noopener">[${esc(k)}]</a>` : "").join("");
+  const list = items => `<ul>${items.map(i => `<li>${esc(i.text)}${src(i.src)}</li>`).join("")}</ul>`;
+  const n = r.naming_props;
+  return `<section class="report">
+    <h2 id="r-use">Dùng làm gì</h2>
+    <p>${esc(r.summary)}</p>
+    <h3>Dùng khi</h3>${list(r.use_when)}
+    <h3>Không dùng khi</h3>${list(r.dont_use)}
+    <h2 id="r-vs">Khác component khác ở đâu</h2>
+    ${table(["Component", "Khác biệt"], r.vs.map(v => [`<b>${esc(v.component)}</b>`, esc(v.diff) + src(v.src)]))}
+    <h2 id="r-anatomy">Cấu tạo</h2>
+    ${table(["Phần", "Ghi chú"], r.anatomy.map(a => [`<b>${esc(a.part)}</b>`, esc(a.note) + src(a.src)]))}
+    <h2 id="r-states">States</h2>
+    ${table(["State", "Ghi chú", "Có trong"], r.states.map(s => [`<b>${esc(s.state)}</b>`, esc(s.note), src(s.src)]))}
+    <h2 id="r-variants">Variants</h2>
+    ${table(["Trục", "Giá trị", "Ghi chú"], r.variants.map(v => [`<b>${esc(v.name)}</b>${src(v.src)}`, esc(v.values), esc(v.note)]))}
+    <h2 id="r-naming">Naming</h2>
+    <h3>Tên component các DS dùng</h3><p>${tags(count(c.examples.map(e => e.name)))}</p>
+    <h3>Tên prop cho cùng một khái niệm</h3>
+    ${table(["Khái niệm", ...n.columns], n.rows.map(x => [`<b>${esc(x.concept)}</b>`, ...x.values.map(v => `<code>${esc(v)}</code>`)]))}
+    <p class="callout">${esc(n.recommendation)}</p>
+    <h2 id="r-a11y">Accessibility</h2>${list(r.a11y)}
+    <h2 id="r-src">Nguồn</h2>
+    <ul>${Object.entries(r.sources).map(([k, s]) => `<li><b>[${esc(k)}]</b> ${ext(s.url, s.name)}</li>`).join("")}</ul>
+    ${r.not_covered ? `<p class="meta">Chưa lấy được: ${esc(r.not_covered)}</p>` : ""}
+    <p class="meta">Report cập nhật ${esc(r.updated)}</p>
+  </section>`;
+}
+
+// ---------- Trang 1 component ----------
+function component(c) {
+  document.title = `${c.name} — component.gallery`;
+  // Link trong trang dùng onclick cuộn tới id, vì href="#id" sẽ đổi route.
+  const jump = (id, label) => `<a href="javascript:void 0" onclick="document.getElementById('${id}').scrollIntoView()">${label}</a>`;
+  return `
+    ${crumb("component.gallery")}
+    <h1>${ext(c.url, c.name)}</h1>
+    <p>${esc(c.description)}</p>
+    <p>${featTags("component", c.slug) || `<span class="status">Chưa gán tính năng</span>`}</p>
+    <p class="meta">Aliases: ${esc(c.aliases.join(", ") || "(không khai)")} · ${c.examples.length} ví dụ · crawl ${esc(c.crawled_at)}</p>
+    ${c.report ? `<p class="toc">${[["r-use", "Dùng làm gì"], ["r-vs", "So sánh"], ["r-anatomy", "Cấu tạo"], ["r-states", "States"], ["r-variants", "Variants"], ["r-naming", "Naming"], ["r-a11y", "A11y"], ["r-src", "Nguồn"], ["examples", "Ví dụ UI"]].map(([i, l]) => jump(i, l)).join("")}</p>` : ""}
+    ${report(c, c.report)}
+    <h2 id="examples">Ví dụ UI (${c.examples.length})</h2>
+    <h3>Features</h3><p>${tags(count(c.examples.flatMap(e => e.features)))}</p>
+    <input type="search" id="q" placeholder="Lọc theo tên / DS / tech…" aria-label="Lọc ví dụ">
+    <div class="grid">${c.examples.map(e => `
+      <article class="card">
+        <div class="shot">${e.image ? `<img src="${esc(e.image)}" alt="${esc(e.name)} — ${esc(e.design_system)}" loading="lazy">` : "<span>Không có ảnh</span>"}</div>
+        <div class="body">
+          <h4>${ext(e.url, e.name)}</h4>
+          <p>${esc(e.design_system)}${e.tech.length ? " · " + esc(e.tech.join(", ")) : ""}</p>
+          ${e.features.map(f => `<span class="tag">${esc(f)}</span>`).join("")}
+        </div>
+      </article>`).join("")}
+    </div>`;
+}
+
+// ---------- Trang 1 flow (+ report đánh giá nếu có: data/reports-flow/<slug>.json) ----------
+// ev: "<flow-slug>:<màn>" → ảnh nhỏ màn đó · "component:<slug>" → report component · "ref:<key>" → r.sources
+function evidence(r, refs, toPage) {
+  return `<span class="ev">${(refs || []).map(ref => {
+    const [a, b] = ref.split(":");
+    if (a === "component") return `<a class="src" href="#/component/${esc(b)}">[${esc(b)}]</a>`;
+    if (a === "ref") return r.sources?.[b] ? `<a class="src" href="${esc(r.sources[b].url)}" target="_blank" rel="noopener">[${esc(b)}]</a>` : "";
+    const f = DATA.mobbin.find(x => x.slug === a), s = f?.screens.find(x => x.position == b);
+    const go = toPage ? `href="#/flow/${esc(a)}"` : `href="javascript:void 0" onclick="document.getElementById('screen-${esc(a)}-${esc(b)}').scrollIntoView({block:'center'})"`;
+    return s ? `<a ${go} title="${esc(f.app)} · màn ${esc(b)}: ${esc(s.caption)}"><img src="${esc(s.image)}" alt="${esc(f.app)} màn ${esc(b)}"></a>`
+             : `<span class="src">[${esc(ref)}]</span>`;
+  }).join("")}</span>`;
+}
+
+function flowReport(f, r) {
+  if (!r) return `<p class="callout">Chưa có report đánh giá. Xem skill flow-research, bước "Viết report đánh giá".</p>`;
+  const list = items => `<ul>${items.map(i => `<li>${esc(i.text)}${evidence(r, i.ev)}</li>`).join("")}</ul>`;
+  const shot = n => { const s = f.screens.find(x => x.position == n); return s ? `<img src="${esc(s.image)}" alt="Màn ${n}">` : ""; };
+  return `<section class="report">
+    <h2 id="r-use">Dùng làm gì</h2>
+    <p><b>${esc(r.purpose)}</b></p>
+    <p>${esc(r.summary)}</p>
+    <h2 id="r-learn">Học được gì / Cần tránh gì</h2>
+    <div class="two">
+      <div class="ok"><h3>Học được</h3>${list(r.learn)}</div>
+      <div class="no"><h3>Cần tránh</h3>${list(r.avoid)}</div>
+    </div>
+    <h2 id="r-steps">Cấu tạo: các bước</h2>
+    ${table(["Bước", "Màn", "Ghi chú"], r.steps.map(st => [`<b>${esc(st.step)}</b>`, shot(st.screen), esc(st.note)]))}
+    <h2 id="r-states">States</h2>
+    ${table(["State", "Có ở màn"], r.states.map(st => [`<b>${esc(st.state)}</b>`, esc(st.value)]))}
+    <p class="meta">${esc(r.states_legend)}</p>
+    <h2 id="r-variants">Variants: cách app này làm</h2>
+    ${table(["Khía cạnh", "Cách làm"], r.patterns.map(p => [`<b>${esc(p.name)}</b>`, esc(p.value) + evidence(r, p.ev)]))}
+    <h2 id="r-naming">Naming: chữ trên giao diện</h2>
+    ${table(["Khái niệm", "Chữ dùng"], r.naming.map(x => [`<b>${esc(x.concept)}</b>`, `<code>${esc(x.value)}</code>`]))}
+    ${r.naming_note ? `<p class="callout">${esc(r.naming_note)}</p>` : ""}
+    <h2 id="r-a11y">Accessibility</h2>${list(r.a11y)}
+    <h2 id="r-src">Nguồn</h2>
+    <ul>
+      <li>${ext(f.url, `Mobbin — ${f.app}: ${f.flow}`)}</li>
+      ${Object.entries(r.sources || {}).map(([k, s]) => `<li><b>[${esc(k)}]</b> ${ext(s.url, s.name)}</li>`).join("")}
+    </ul>
+    ${r.not_covered ? `<p class="callout">Chưa đánh giá được: ${esc(r.not_covered)}</p>` : ""}
+    <p class="meta">Report cập nhật ${esc(r.updated)}</p>
+  </section>`;
+}
+
+function flow(f) {
+  document.title = `${f.app} — ${f.flow} — Mobbin`;
+  const jump = (id, label) => `<a href="javascript:void 0" onclick="document.getElementById('${id}').scrollIntoView()">${label}</a>`;
+  return `
+    ${crumb("Mobbin")}
+    <h1>${ext(f.url, `${f.app} — ${f.flow}`)}</h1>
+    <p>${featsOf("flow", f.slug).map(x => `<a class="tag ft" href="#/feature/${esc(x.slug)}">${esc(x.code)} ${esc(x.name)}</a>`).join("") || `<span class="status">Chưa gán tính năng</span>`}</p>
+    <p class="meta">${esc(f.platform)} · query "${esc(f.query)}" · ${f.screens.length}/${f.screen_count} màn · crawl ${esc(f.crawled_at)}</p>
+    ${f.note ? `<p class="meta">${esc(f.note)}</p>` : ""}
+    ${f.report ? `<p class="toc">${[["screens", "Các màn"], ["r-use", "Dùng làm gì"], ["r-learn", "Học được / Cần tránh"], ["r-steps", "Các bước"], ["r-states", "States"], ["r-variants", "Variants"], ["r-naming", "Naming"], ["r-a11y", "A11y"], ["r-src", "Nguồn"]].map(([i, l]) => jump(i, l)).join("")}</p>` : ""}
+    <h2 id="screens">Các màn</h2>
+    <div class="flow">${f.screens.map(s => `
+      <figure id="screen-${esc(f.slug)}-${s.position}"><img src="${esc(s.image)}" alt="${esc(f.app)}: ${esc(s.caption)}" loading="lazy"><figcaption>${s.position}. ${esc(s.caption)}</figcaption></figure>`).join("")}
+    </div>
+    ${flowReport(f, f.report)}`;
+}
+
+// ---------- Trang 1 tính năng (data/features/<slug>.json) ----------
+// 3 phần: báo cáo tổng quan (thu gọn được) → các luồng (mỗi nhóm: so sánh app + thẻ flow) → components.
+// ev dùng chung evidence() với toPage = true (bấm ảnh sang trang flow).
+function feature(x) {
+  document.title = `${x.code} ${x.name}`;
+  const fl = (x.flows || []).map(s => DATA.mobbin.find(m => m.slug === s)).filter(Boolean);
+  const ovs = [].concat(x.overview || []).map(k => (DATA.overview || []).find(o => o.slug === k)).filter(Boolean);
+  // srs_map: mỗi dòng có group (key trong srs_map_cols → danh sách flow làm cột). Không có group → cột = x.flows.
+  const cols = x.srs_map_cols || { "": x.flows || [] };
+  const srsTables = Object.entries(cols).map(([g, slugs]) => {
+    const rows = (x.srs_map || []).filter(r => (r.group || "") === g);
+    const apps = slugs.map(s => DATA.mobbin.find(m => m.slug === s)?.app ?? s);
+    return rows.length ? table(["Yêu cầu", "SRS", ...apps], rows.map(r => [`<b>${esc(r.req)}</b>`, `<span class="c">${esc(r.src)}</span>`, ...r.cells.map(esc)])) : "";
+  }).join("");
+  const ev = refs => evidence({}, refs, true);
+  const list = items => `<ul>${(items || []).map(i => `<li>${esc(i.text)}${i.src ? ` <span class="src">${esc(i.src)}</span>` : ""}${ev(i.ev)}</li>`).join("")}</ul>`;
+  const jump = (id, label) => `<a href="javascript:void 0" onclick="const e=document.getElementById('${id}');if(e.tagName==='DETAILS')e.open=true;e.scrollIntoView()">${label}</a>`;
+  const cards = list => `<div class="grid">${list.map(f => `
+      <a class="card" href="#/flow/${esc(f.slug)}">
+        <div class="shot">${f.screens.slice(0, 3).map(s => `<img src="${esc(s.image)}" alt="" loading="lazy">`).join("")}</div>
+        <div class="body"><h4>${esc(f.app)} — ${esc(f.flow)}</h4><p>${esc(f.platform)} · ${f.screens.length}/${f.screen_count} màn</p>${f.report ? `<span class="tag">Có report</span><p>${esc(f.report.summary)}</p>` : ""}</div>
+      </a>`).join("")}</div>`;
+  const docs = `<p class="meta">Tài liệu: ${(x.docs || []).map(d => `<code>${esc(d)}</code>`).join(" · ")}</p>`;
+  if (x.status !== "done") return `${crumb(`${x.code} ${x.name}`)}<h1>${esc(x.code)} · ${esc(x.name)}</h1>${docs}
+    <p class="callout">Chưa research. Data sẽ đổ vào <code>data/features/${esc(x.slug)}.json</code> (cùng schema với TN01) rồi <code>python3 crawl.py --build</code>.</p>`;
+  const compLink = c => (c.ev || []).filter(r => r.startsWith("component:")).map(r => r.split(":")[1]);
+  return `
+    ${crumb(`${x.code} ${x.name}`)}
+    <h1>${esc(x.code)} · ${esc(x.name)}</h1>
+    ${docs}
+    <p class="toc">${[["f-overview", "1. Báo cáo tổng quan"], ["f-flows", "2. Các luồng"], ["f-components", "3. Components đề xuất"]].map(([i, l]) => jump(i, l)).join("")}</p>
+
+    <details class="report fold" id="f-overview">
+      <summary>
+        <h2>1. Báo cáo tổng quan <span class="meta">· cập nhật ${esc(x.updated)}</span></h2>
+        <p><b>${esc(x.summary)}</b></p>
+        <span class="more"></span>
+      </summary>
+      <h3>Mục tiêu (PRD)</h3>${list(x.goals)}
+      <div class="two">
+        <div class="ok"><h3>Trong phạm vi</h3><p>${esc(x.scope_in)}</p></div>
+        <div class="no"><h3>Ngoài phạm vi</h3><p>${esc(x.scope_out)}</p></div>
+      </div>
+      <h3>User story</h3>
+      ${table(["ID", "Nội dung", "AC chính"], (x.stories || []).map(u => [`<b>${esc(u.id)}</b>`, esc(u.text), esc(u.ac)]))}
+      <h3>Nên làm theo hướng nào</h3>${list(x.direction)}
+      <h3>Không lấy từ app mẫu</h3>${list(x.skip)}
+      <h3>Đối chiếu SRS ↔ app mẫu</h3>
+      ${srsTables}
+      <p class="meta">${esc(x.srs_map_legend)}</p>
+      ${x.not_covered ? `<p class="callout">Chưa có ví dụ / chưa lấy được: ${esc(x.not_covered)}</p>` : ""}
+    </details>
+
+    <h2 id="f-flows">2. Các luồng · flows crawl từ Mobbin (${fl.length})</h2>
+    <div class="grid">${ovs.map(o => { const g = fl.filter(f => o.flows.includes(f.slug)); return `
+      <a class="card" href="#/group/${esc(o.slug)}">
+        <div class="shot">${g.slice(0, 4).map(f => `<img src="${esc(f.screens[0]?.image)}" alt="" loading="lazy">`).join("")}</div>
+        <div class="body"><h4>${esc(o.flow)}</h4><p>${g.length} flow · ${g.map(f => esc(f.app)).join(", ")}</p><p>${esc(o.summary)}</p></div>
+      </a>`; }).join("")}</div>
+    ${(rest => rest.length ? (ovs.length ? `<h3>Luồng khác</h3>` : "") + cards(rest) : "")(fl.filter(f => !ovs.some(o => o.flows.includes(f.slug))))}
+
+    <h2 id="f-components">3. Components đề xuất (${(x.components || []).length})</h2>
+    ${x.components_note ? `<p class="meta">${esc(x.components_note)}</p>` : ""}
+    <div class="grid">${(x.components || []).map(c => {
+      // Ảnh: 1 ví dụ của chính component đó trên component.gallery (không dùng màn app: khó nhận ra component nào). Thẻ bấm sang report component.
+      const g = compLink(c).map(s => DATA.gallery.find(k => k.slug === s)).filter(Boolean)[0];
+      const img = (g?.examples || []).find(e => e.image)?.image;
+      const inner = `<div class="shot">${img ? `<img src="${esc(img)}" alt="Ví dụ ${esc(g.name)}" loading="lazy">` : "<span>Chưa có ảnh component</span>"}</div>
+        <div class="body"><h4>${esc(c.name)}</h4><p><b>Dùng ở:</b> ${esc(c.use)}</p><p><b>States:</b> ${esc(c.states)}</p>
+        ${g ? (g.report ? `<span class="tag">Report ${esc(g.name)}</span>` : `<span class="status">${esc(g.name)}: chưa có report</span>`) : `<span class="status">Tự thiết kế · không có trên component.gallery</span>`}</div>`;
+      return g ? `<a class="card" href="#/component/${esc(g.slug)}">${inner}</a>` : `<div class="card">${inner}</div>`;
+    }).join("")}</div>`;
+}
+
+// ---------- Trang 1 nhóm luồng: so sánh app (mở sẵn) + thẻ flow ----------
+function group(o) {
+  const x = (DATA.features || []).find(t => [].concat(t.overview || []).includes(o.slug));
+  document.title = o.flow;
+  const fl = o.flows.map(s => DATA.mobbin.find(m => m.slug === s)).filter(Boolean);
+  return `<p class="crumb"><a href="#/">← Tổng quan</a>${x ? ` / <a href="#/feature/${esc(x.slug)}">${esc(x.code)} ${esc(x.name)}</a>` : ""} / ${esc(o.flow)}</p>
+    <h1>${esc(o.flow)}</h1>
+    <h2>Flows (${fl.length})</h2>
+    <div class="grid">${fl.map(f => `
+      <a class="card" href="#/flow/${esc(f.slug)}">
+        <div class="shot">${f.screens.slice(0, 3).map(s => `<img src="${esc(s.image)}" alt="" loading="lazy">`).join("")}</div>
+        <div class="body"><h4>${esc(f.app)} — ${esc(f.flow)}</h4><p>${esc(f.platform)} · ${f.screens.length}/${f.screen_count} màn</p>${f.report ? `<span class="tag">Có report</span><p>${esc(f.report.summary)}</p>` : ""}</div>
+      </a>`).join("")}</div>
+    ${overview(o).replace('<details class="report fold">', '<details class="report fold" open>')}`;
+}
+
+// ---------- Header nav: dropdown Flows / Components ----------
+function nav(kind, slug) {
+  const menu = (label, key, items, href, text) => `
+    <details class="menu">
+      <summary${kind === key ? ' aria-current="true"' : ""}>${label} <small>${items.filter(x => !x.grp).length}</small></summary>
+      <div class="menu-list">${items.length ? items.map(x => x.grp ? `<span class="grp">${esc(x.grp)}</span>` : `<a href="${href(x)}"${kind === key && x.slug === slug ? ' aria-current="page"' : ""}>${text(x)}</a>`).join("") : `<span class="empty">Chưa có data</span>`}</div>
+    </details>`;
+  document.getElementById("nav").innerHTML =
+    `<a href="#/"${!kind ? ' aria-current="page"' : ""}>Tổng quan</a>` +
+    (DATA.features || []).map(x => `<a href="#/feature/${esc(x.slug)}"${kind === "feature" && x.slug === slug ? ' aria-current="page"' : ""}>${esc(x.code)} ${esc(x.name)}${x.status === "done" ? "" : " <small>trống</small>"}</a>`).join("") +
+    menu("Components", "component", DATA.gallery, c => `#/component/${esc(c.slug)}`, c => `${esc(c.name)}${c.report ? " <small>report</small>" : ""}`);
+  // Bấm ra ngoài hoặc chọn 1 mục thì đóng dropdown
+  document.querySelectorAll(".menu").forEach(m => m.open = false);
+}
+document.addEventListener("click", e => {
+  document.querySelectorAll(".menu[open]").forEach(m => { if (!m.contains(e.target) || e.target.closest("a")) m.open = false; });
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") document.querySelectorAll(".menu[open]").forEach(m => { m.open = false; m.querySelector("summary").focus(); });
+});
+
+// ---------- Router ----------
+function route() {
+  const [, kind, slug] = decodeURIComponent(location.hash).split("/");
+  const c = kind === "component" && DATA.gallery.find(x => x.slug === slug);
+  const f = kind === "flow" && DATA.mobbin.find(x => x.slug === slug);
+  const t = kind === "feature" && (DATA.features || []).find(x => x.slug === slug);
+  const g = kind === "group" && (DATA.overview || []).find(x => x.slug === slug);
+  view.innerHTML = !window.DATA ? `<p class="callout">Thiếu data.js. Chạy <code>python3 crawl.py --build</code>.</p>`
+    : t ? feature(t) : g ? group(g) : c ? component(c) : f ? flow(f)
+    : kind ? (document.title = "Không tìm thấy", crumb("Không tìm thấy")) + `<p class="empty">Không có "${esc(slug)}".</p>` : home();
+  if (window.DATA) if (g) { const p = DATA.features.find(t => [].concat(t.overview || []).includes(g.slug)); nav(p ? "feature" : "none", p?.slug); }
+  else nav(c || f || t ? kind : (kind ? "none" : ""), slug);
+  scrollTo(0, 0);
+  // Lọc component ở trang chính: ô tìm + chip tính năng (AND)
+  const cq = document.getElementById("cq");
+  if (cq) {
+    let tag = "";
+    const apply = () => {
+      const v = cq.value.toLowerCase(); let n = 0;
+      view.querySelectorAll("#cgrid .card").forEach(el => {
+        el.hidden = !(el.textContent.toLowerCase().includes(v) && (!tag || el.dataset.feats.split(" ").includes(tag)));
+        n += !el.hidden;
+      });
+      document.getElementById("cnone").hidden = n > 0;
+    };
+    cq.oninput = apply;
+    view.querySelectorAll(".chips button").forEach(b => b.onclick = () => {
+      tag = b.dataset.f;
+      view.querySelectorAll(".chips button").forEach(x => x.setAttribute("aria-pressed", x === b));
+      apply();
+    });
+  }
+  const q = document.getElementById("q");
+  if (q) q.oninput = () => {
+    const v = q.value.toLowerCase();
+    view.querySelectorAll(".grid .card").forEach(el => el.hidden = !el.textContent.toLowerCase().includes(v));
+  };
+}
+addEventListener("hashchange", route);
+route();
+</script>
+</body>
+</html>

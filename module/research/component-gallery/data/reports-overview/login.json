@@ -1,0 +1,35 @@
+{
+  "slug": "login",
+  "flow": "Login",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": ["fiverr-login", "insight-timer-login"],
+  "summary": "Hai app cùng một khung: sheet đóng được, email/password ở trên, 3 nút SSO ở dưới, xong vào thẳng nội dung. Insight Timer làm tốt hơn ở lối vào (tách rõ đã có tài khoản / tạo mới), nút Show password và vị trí Forgot password. Cả hai cùng mắc lỗi placeholder thay label và lệch từ ngữ giữa tiêu đề với nút submit.",
+  "common_good": [
+    { "text": "Email/password và SSO trên cùng một màn, không bắt chọn phương thức trước.", "ev": ["fiverr-login:2", "insight-timer-login:2"] },
+    { "text": "Form dạng sheet có nút đóng: đăng nhập là lựa chọn, không chặn dùng app.", "ev": ["fiverr-login:2", "insight-timer-login:2"] },
+    { "text": "Sau đăng nhập vào thẳng nội dung có dấu hiệu cá nhân (lời chào theo tên / tiến độ cũ), xác nhận đúng tài khoản.", "ev": ["fiverr-login:4", "insight-timer-login:4"] }
+  ],
+  "common_bad": [
+    { "text": "Ô nhập chỉ có placeholder, không label: khi đã điền thì không còn biết ô nào là ô nào; screen reader có thể bỏ qua.", "ev": ["fiverr-login:3", "insight-timer-login:3", "component:text-input"] },
+    { "text": "Chữ trên nút submit khác tiêu đề màn (\"Sign In\" → \"Continue\"; \"Sign in\" → \"Log in\").", "ev": ["fiverr-login:2", "insight-timer-login:2"] }
+  ],
+  "differences": [
+    { "aspect": "Lối vào", "better": "insight-timer-login", "text": "Insight Timer dùng sheet chào mừng với \"I already have an account\" rõ ràng; Fiverr để \"Sign in\" lẫn trong danh sách cài đặt.", "ev": ["insight-timer-login:1", "fiverr-login:1"] },
+    { "aspect": "Ô password", "better": "insight-timer-login", "text": "Insight Timer có nút \"Show\"; Fiverr chỉ có nút xoá (x), muốn kiểm tra phải gõ lại.", "ev": ["insight-timer-login:3", "fiverr-login:3"] },
+    { "aspect": "Forgot password", "better": "insight-timer-login", "text": "Insight Timer đặt ngay dưới nút submit; Fiverr đẩy xuống mép dưới màn cạnh \"Join\".", "ev": ["insight-timer-login:2", "fiverr-login:2"] },
+    { "aspect": "Trình bày SSO", "better": "insight-timer-login", "text": "Insight Timer cho 3 nút cùng kích thước; Fiverr cho Apple full-width, hai nút còn lại chia đôi.", "ev": ["insight-timer-login:2", "fiverr-login:2"] },
+    { "aspect": "Ô định danh", "better": "fiverr-login", "text": "Fiverr nhận \"Email or Username\" và có nút xoá nhanh; Insight Timer chỉ \"Email\".", "ev": ["fiverr-login:3", "insight-timer-login:2"] },
+    { "aspect": "Nút chính ở lối vào", "better": null, "text": "Insight Timer để \"Create an account\" là nút chính kể cả với người quay lại; Fiverr để hai lối ngang hàng. Không bên nào ưu tiên người đã có tài khoản.", "ev": ["insight-timer-login:1", "fiverr-login:1"] }
+  ],
+  "recommendations": [
+    { "text": "Lối vào: hai nút rõ \"Sign in\" và \"Create account\" ngay khi mở app, đóng được để dùng thử.", "ev": ["insight-timer-login:1"] },
+    { "text": "Một màn đăng nhập: label hiển thị cho từng ô (\"Email\", \"Password\"), placeholder chỉ để gợi ý định dạng.", "ev": ["component:text-input"] },
+    { "text": "Ô password có nút hiện/ẩn với tên đọc được cho screen reader; ô định danh nhận cả email lẫn username nếu hệ thống hỗ trợ.", "ev": ["insight-timer-login:3", "fiverr-login:3"] },
+    { "text": "Nút submit cùng chữ với tiêu đề (\"Sign in\"), \"Forgot password?\" ngay dưới nút.", "ev": ["insight-timer-login:2"] },
+    { "text": "SSO dưới divider, các nút cùng kích thước, cùng mẫu chữ \"Sign in with …\".", "ev": ["insight-timer-login:2"] },
+    { "text": "Sau đăng nhập về đúng chỗ đang dở, có lời chào theo tên.", "ev": ["fiverr-login:4", "insight-timer-login:4"] }
+  ],
+  "recommendations_note": "Khuyến nghị là tổng hợp của mình từ 2 flow và report Text input, không phải quy chuẩn từ nguồn ngoài.",
+  "not_covered": "Mới có 2 app, cùng iOS, mỗi app 4 màn. Chưa thấy màn lỗi, loading, quên mật khẩu, 2FA, SSO đi tiếp. Kéo thêm flow (ví dụ \"login error\", \"forgot password\") để đánh giá các state này."
+}

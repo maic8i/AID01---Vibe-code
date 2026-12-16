@@ -1,0 +1,47 @@
+{
+  "slug": "brex-budget-alert",
+  "app": "Brex",
+  "flow": "Adding an alert",
+  "platform": "ios",
+  "query": "budget notification warning you are close to your limit",
+  "url": "https://mobbin.com/flows/7f7d77a4-50ae-42eb-b306-55d2bf008d0f",
+  "screen_count": 7,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Chi tiết hạn mức chi: mục Alerts chỉ có \"Add alert\"",
+      "image": "assets/mobbin/brex-budget-alert-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet \"Spend limit alerts\": 3 toggle đều tắt — Limit alert (theo % hạn mức), Spend limit expiring soon, Spend limit expired alert",
+      "image": "assets/mobbin/brex-budget-alert-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Bật Limit alert: mặc định 80% ($480.00), slider 1%–100% ($6.00–$600.00); toast \"Budget limit alert: On\"",
+      "image": "assets/mobbin/brex-budget-alert-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Kéo slider xuống 51% ($306.00): toast \"Budget limit alert saved: 51%\"",
+      "image": "assets/mobbin/brex-budget-alert-4.jpg"
+    },
+    {
+      "position": 5,
+      "caption": "Bật Spend limit expiring soon: picker 1–5 ngày trước, đang chọn \"3 days before\"",
+      "image": "assets/mobbin/brex-budget-alert-5.jpg"
+    },
+    {
+      "position": 6,
+      "caption": "Chọn \"1 day before\": toast \"Budget alert saved: 1 day before\"",
+      "image": "assets/mobbin/brex-budget-alert-6.jpg"
+    },
+    {
+      "position": 7,
+      "caption": "Về chi tiết: mục Alerts liệt kê \"Budget approaching limit · Notify at 80%\", \"Budget expiring soon · 1 days before expiration\", \"Budget expired\"; banner vàng \"This limit is currently unavailable for assignment.\"",
+      "image": "assets/mobbin/brex-budget-alert-7.jpg"
+    }
+  ]
+}

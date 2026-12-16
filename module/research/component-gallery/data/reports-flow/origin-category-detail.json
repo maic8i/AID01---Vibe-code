@@ -1,0 +1,179 @@
+{
+  "slug": "origin-category-detail",
+  "updated": "2026-11-25",
+  "purpose": "Từ Breakdown tháng chạm một danh mục để xem chi theo tháng và giao dịch của danh mục đó.",
+  "summary": "Màn 1 giống origin-reports:1 (donut + danh sách danh mục có %). Chạm Shopping mở sheet CATEGORY DETAIL: \"Set a budget\", dải cột theo tháng (May $131 tô cam), sắp xếp NEWEST, danh sách giao dịch. Không thấy tổng tháng ở header riêng, \"{n} giao dịch\", % so tháng trước.",
+  "steps": [
+    {
+      "step": "Breakdown tháng",
+      "screen": 1,
+      "note": "Danh sách danh mục Other, Shopping, Groceries, Personal care."
+    },
+    {
+      "step": "Sheet chi tiết Shopping",
+      "screen": 2,
+      "note": "Set a budget; cột Feb–May; Sort by NEWEST; 3 giao dịch tháng May."
+    }
+  ],
+  "states": [
+    {
+      "state": "CO_DU_LIEU",
+      "value": "1, 2"
+    },
+    {
+      "state": "Danh mục chưa có ngân sách (\"Set a budget\")",
+      "value": "2"
+    },
+    {
+      "state": "Danh mục có ngân sách → thanh tiến độ (UC-08 A3)",
+      "value": "?"
+    },
+    {
+      "state": "Tóm tắt \"{n} giao dịch\" + chênh lệch (SCR-10)",
+      "value": "—"
+    },
+    {
+      "state": "Chạm giao dịch → sửa (US2.1)",
+      "value": "?"
+    },
+    {
+      "state": "Xoá hết giao dịch (UC-08 A2)",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Mở chi tiết",
+      "value": "Sheet trượt lên, tiêu đề CATEGORY DETAIL, nút ×",
+      "ev": [
+        "origin-category-detail:2",
+        "component:modal"
+      ]
+    },
+    {
+      "name": "Ngân sách",
+      "value": "Ô \"Set a budget\" + icon bút chì khi chưa có hạn mức",
+      "ev": [
+        "origin-category-detail:2",
+        "component:button"
+      ]
+    },
+    {
+      "name": "So sánh tháng",
+      "value": "Dải cột Feb–May, mỗi cột có số tiền, tháng hiện tại tô màu danh mục",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "name": "Sắp xếp giao dịch",
+      "value": "Dropdown \"Sort by NEWEST\"",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "name": "Dòng giao dịch",
+      "value": "Icon danh mục + tên + ngày + số tiền",
+      "ev": [
+        "origin-category-detail:2",
+        "component:list"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Chạm danh mục ở danh sách Breakdown mở thẳng chi tiết (US2.1).",
+      "ev": [
+        "origin-category-detail:1",
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Dải cột 4 tháng có số tiền ghi trên mỗi cột: so tháng trước bằng số, không chỉ bằng chiều cao (gần SCR-10 chênh lệch, BR-23).",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Danh mục chưa có ngân sách hiện lối tắt \"Set a budget\" thay cho thanh tiến độ, gần UC-08 A3 (chỉ hiện tiến độ khi có ngân sách).",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Màn 1 có tiền + % cho từng danh mục (BR-24) và tổng giữa donut.",
+      "ev": [
+        "origin-category-detail:1",
+        "component:list"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Header sheet không có tổng tháng, \"{n} giao dịch\", ▲/▼ % so tháng trước (SCR-10, BR-23); người dùng phải đọc cột để tự so.",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Danh sách giao dịch không nhóm theo ngày, ngày nằm dưới tên (SCR-10 cần nhóm theo ngày).",
+      "ev": [
+        "origin-category-detail:2",
+        "component:list"
+      ]
+    },
+    {
+      "text": "Khoảng trống lớn giữa \"Set a budget\" và dải cột; dải cột bị cắt mép trái.",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Chi tiết danh mục",
+      "value": "Category detail"
+    },
+    {
+      "concept": "Đặt ngân sách",
+      "value": "Set a budget"
+    },
+    {
+      "concept": "Sắp xếp",
+      "value": "Sort by Newest"
+    },
+    {
+      "concept": "Cơ cấu chi",
+      "value": "Category breakdown"
+    },
+    {
+      "concept": "Tỉ lệ",
+      "value": "x% of expenses"
+    }
+  ],
+  "naming_note": "Không thấy nhãn cho số giao dịch hay chênh lệch.",
+  "a11y": [
+    {
+      "text": "Cột tháng có số tiền bằng chữ, không chỉ chiều cao + màu.",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Tháng hiện tại phân biệt bằng màu cam, có nhãn tháng nhưng không chữ \"tháng này\".",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Nút × đóng sheet rõ ở góc phải.",
+      "ev": [
+        "origin-category-detail:2"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Chỉ 2 màn. Không chụp: danh mục đã có ngân sách, chạm giao dịch → sửa và quay lại (BR-28), đổi sort, danh sách dài, danh mục không giao dịch, màn tải. Màn 1 trùng nội dung origin-reports:1."
+}

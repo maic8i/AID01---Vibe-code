@@ -1,0 +1,27 @@
+{
+  "slug": "monarch-edit-transaction",
+  "app": "Monarch",
+  "flow": "Transaction detail",
+  "platform": "ios",
+  "query": "editing a transaction in expense tracker app",
+  "url": "https://mobbin.com/flows/5733fcee-477f-474d-98f0-6005e1c24280",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Transactions: nhóm theo ngày \"July 11, 2025\" kèm tổng +$895.00; Salary +$900.00 (xanh), Burger King $5.00",
+      "image": "assets/mobbin/monarch-edit-transaction-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Chạm Salary mở màn chi tiết: +$900.00 lớn màu xanh; các dòng Merchant, History \"1 transaction\", Account, Category, Goal, Date, Notes, Tags — mỗi dòng sửa trực tiếp (mũi tên ▾)",
+      "image": "assets/mobbin/monarch-edit-transaction-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Cuộn xuống: Needs Review, nút \"Mark as needs review\", toggle Hide, Attachments; không có nút Lưu",
+      "image": "assets/mobbin/monarch-edit-transaction-3.jpg"
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "slug": "origin-reports",
+  "updated": "2026-11-25",
+  "purpose": "Xem tổng thu, chi, dòng tiền và cơ cấu chi theo danh mục trong một màn báo cáo cuộn dài.",
+  "summary": "Màn 1 là Breakdown tháng: donut \"$760 Spent this month\" + danh sách danh mục có % và tiền, tab Expenses/Budget/Income. Màn 2–10 là Reports 6 tháng: các khối Cash flow / Expenses / Income / Transfers, mỗi khối đổi được kiểu biểu đồ (cột, cột ghép, Sankey, donut) và có thẻ tổng + VIEW TRANSACTIONS. Không thấy so sánh tháng trước, chọn tháng trước/sau, biểu đồ theo ngày, empty state.",
+  "steps": [
+    {
+      "step": "Breakdown tháng",
+      "screen": 1,
+      "note": "Tab Expenses; donut tổng ở giữa; danh sách Other 71% $539 … SEE MORE."
+    },
+    {
+      "step": "Cash flow 6 tháng (cột âm/dương)",
+      "screen": 2,
+      "note": "Thu trên 0, chi dưới 0, đường net; thẻ 4 số tổng."
+    },
+    {
+      "step": "Đổi sang cột ghép",
+      "screen": 3,
+      "note": "Cùng dữ liệu, cột thu/chi cạnh nhau."
+    },
+    {
+      "step": "Đổi sang Sankey",
+      "screen": 4,
+      "note": "Banner gợi ý xem trên desktop; nhánh danh mục có tiền + %."
+    },
+    {
+      "step": "Cuộn Sankey",
+      "screen": 5,
+      "note": "Danh mục nhỏ tới 0.14%; thẻ tổng phía dưới."
+    },
+    {
+      "step": "Khối Expenses (cột chồng)",
+      "screen": 6,
+      "note": "Total expenses, Avg expenses / mo."
+    },
+    {
+      "step": "Expenses dạng donut",
+      "screen": 7,
+      "note": "Tổng giữa donut, không nhãn lát."
+    },
+    {
+      "step": "Khối Income (cột)",
+      "screen": 8,
+      "note": "Total income, Avg income / mo."
+    },
+    {
+      "step": "Income dạng donut",
+      "screen": 9,
+      "note": "Gần một màu, tổng giữa."
+    },
+    {
+      "step": "Khối Transfers",
+      "screen": 10,
+      "note": "Transfer in/out; ngoài phạm vi TN03."
+    }
+  ],
+  "states": [
+    {
+      "state": "CO_DU_LIEU (tháng hiện tại, Chi)",
+      "value": "1"
+    },
+    {
+      "state": "Đổi Chi/Thu (tab Expenses/Income)",
+      "value": "1 (chỉ thấy tab, chưa thấy màn Income tháng)"
+    },
+    {
+      "state": "Nhiều tháng / xu hướng (ngoài phạm vi PRD 3.2)",
+      "value": "2, 3, 4, 5, 6, 7, 8, 9, 10"
+    },
+    {
+      "state": "Chênh lệch so tháng trước (BR-23)",
+      "value": "—"
+    },
+    {
+      "state": "MSG-20 Tháng chưa kết thúc",
+      "value": "—"
+    },
+    {
+      "state": "Chi theo ngày + TB ngày (US1.3, BR-26)",
+      "value": "—"
+    },
+    {
+      "state": "Chọn tháng trước/sau (BR-21, US3.1)",
+      "value": "?"
+    },
+    {
+      "state": "DANG_TAI skeleton",
+      "value": "?"
+    },
+    {
+      "state": "CHUA_CO_DU_LIEU MSG-17 / THANG_TRONG MSG-18",
+      "value": "?"
+    },
+    {
+      "state": "Loại trống MSG-19",
+      "value": "?"
+    },
+    {
+      "state": "Chạm danh mục → chi tiết (US2.1)",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Tổng trong donut",
+      "value": "Số tổng + nhãn \"Spent this month\" ở giữa donut (SCR-09 donut tổng ở giữa)",
+      "ev": [
+        "origin-reports:1",
+        "origin-reports:7",
+        "origin-reports:9"
+      ]
+    },
+    {
+      "name": "Danh sách danh mục",
+      "value": "Icon tròn màu + tên + \"x% of expenses\" + số tiền, giảm dần; nút SEE MORE",
+      "ev": [
+        "origin-reports:1",
+        "component:list"
+      ]
+    },
+    {
+      "name": "Đổi loại",
+      "value": "Tab Expenses / Budget / Income ngay trên donut",
+      "ev": [
+        "origin-reports:1",
+        "component:tabs"
+      ]
+    },
+    {
+      "name": "Đổi kiểu biểu đồ",
+      "value": "Nhóm nút icon (cột / cột ghép / Sankey / donut) trên mỗi khối",
+      "ev": [
+        "origin-reports:2",
+        "origin-reports:3",
+        "origin-reports:4",
+        "origin-reports:6",
+        "origin-reports:7",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "name": "Thẻ tổng dưới biểu đồ",
+      "value": "Lưới 2×2 hoặc 1×2: Total, Avg / mo; nút VIEW TRANSACTIONS",
+      "ev": [
+        "origin-reports:2",
+        "origin-reports:6",
+        "origin-reports:8",
+        "origin-reports:10",
+        "component:button"
+      ]
+    },
+    {
+      "name": "Nhóm theo",
+      "value": "Dropdown \"View by Category\"",
+      "ev": [
+        "origin-reports:1",
+        "origin-reports:4",
+        "origin-reports:6"
+      ]
+    },
+    {
+      "name": "Banner gợi ý",
+      "value": "ⓘ \"For best view of Sankey, use desktop.\"",
+      "ev": [
+        "origin-reports:4",
+        "component:alert"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Câu trả lời trước biểu đồ: donut ghi rõ \"$760 Spent this month\" và danh sách xếp giảm dần Other 71% → Personal care 1.6%, trả lời \"tiêu nhiều nhất vào đâu\" ngay (PRD 1.3, US1.2).",
+      "ev": [
+        "origin-reports:1"
+      ]
+    },
+    {
+      "text": "Mỗi dòng danh mục có tiền + % bằng chữ, không chỉ dựa màu lát donut (SRS phi chức năng: lát phân biệt bằng nhãn chữ; BR-24).",
+      "ev": [
+        "origin-reports:1",
+        "component:list"
+      ]
+    },
+    {
+      "text": "Tab Expenses/Income đặt ngay trên donut, gần với segmented Chi/Thu của SCR-09 (US1.2).",
+      "ev": [
+        "origin-reports:1",
+        "component:tabs"
+      ]
+    },
+    {
+      "text": "Mỗi khối biểu đồ có thẻ số tổng + trung bình và nút VIEW TRANSACTIONS: con số truy về giao dịch (PRD 1.3, PRD 4).",
+      "ev": [
+        "origin-reports:2",
+        "origin-reports:6",
+        "origin-reports:8",
+        "component:button"
+      ]
+    },
+    {
+      "text": "Sankey ghi tiền + % cho từng danh mục, kể cả danh mục 0.14%: không mất danh mục nhỏ (gần BR-27 \"danh mục vẫn hiện\").",
+      "ev": [
+        "origin-reports:4",
+        "origin-reports:5"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Donut 6 tháng có hơn 10 lát, không gom \"Còn lại\" và không nhãn lát. BR-25 giới hạn 5 lát lớn nhất + \"Còn lại\".",
+      "ev": [
+        "origin-reports:7"
+      ]
+    },
+    {
+      "text": "Không thấy chênh lệch so tháng trước (▲/▼ tiền + %) ở thẻ tóm tắt, cũng không có MSG-20 \"Tháng chưa kết thúc\" (US1.1, BR-23).",
+      "ev": [
+        "origin-reports:1",
+        "origin-reports:2"
+      ]
+    },
+    {
+      "text": "Biểu đồ theo tháng, không có cột theo ngày + đường trung bình/ngày (US1.3, BR-26).",
+      "ev": [
+        "origin-reports:2",
+        "origin-reports:6",
+        "origin-reports:8"
+      ]
+    },
+    {
+      "text": "Phần lớn flow là xu hướng 6 tháng, Sankey, Transfers: ngoài phạm vi MVP (PRD 3.2). Gợi ý chỉ lấy màn 1 làm mẫu (không phải từ nguồn).",
+      "ev": [
+        "origin-reports:2",
+        "origin-reports:4",
+        "origin-reports:10"
+      ]
+    },
+    {
+      "text": "Donut Income gần một màu, các lát khó phân biệt, không có danh sách đi kèm trong màn.",
+      "ev": [
+        "origin-reports:9"
+      ]
+    },
+    {
+      "text": "Cột thu/chi chỉ phân biệt bằng màu xanh/cam, không thấy chú thích chữ trên biểu đồ.",
+      "ev": [
+        "origin-reports:2",
+        "origin-reports:3"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Báo cáo",
+      "value": "Reports / Breakdown & Budget"
+    },
+    {
+      "concept": "Cơ cấu chi",
+      "value": "Category breakdown"
+    },
+    {
+      "concept": "Chi / Thu",
+      "value": "Expenses / Income"
+    },
+    {
+      "concept": "Đã chi trong tháng",
+      "value": "Spent this month"
+    },
+    {
+      "concept": "Tỉ lệ",
+      "value": "x% of expenses"
+    },
+    {
+      "concept": "Còn lại (thu − chi)",
+      "value": "Net cash flow"
+    },
+    {
+      "concept": "Trung bình",
+      "value": "Avg … / mo"
+    },
+    {
+      "concept": "Xem giao dịch",
+      "value": "View transactions"
+    }
+  ],
+  "naming_note": "\"Net cash flow\" ≈ \"Còn lại\" (BR-22) nhưng tính trên 6 tháng; không thấy từ cho \"so với tháng trước\".",
+  "a11y": [
+    {
+      "text": "Danh sách danh mục có tên + % + tiền bằng chữ, thay được cho donut (SRS: biểu đồ có bản thay thế dạng danh sách).",
+      "ev": [
+        "origin-reports:1"
+      ]
+    },
+    {
+      "text": "Donut 6 tháng và cột thu/chi chỉ phân biệt bằng màu, không nhãn chữ trên biểu đồ.",
+      "ev": [
+        "origin-reports:2",
+        "origin-reports:7",
+        "origin-reports:9"
+      ]
+    },
+    {
+      "text": "Sankey có nhãn tên + tiền + % cạnh từng nhánh.",
+      "ev": [
+        "origin-reports:4",
+        "origin-reports:5"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp: chọn tháng (nút lịch màn 1 không mở), tab Budget/Income ở màn Breakdown, chạm lát donut / chạm danh mục, SEE MORE, màn tải, màn trống (MSG-17/18/19), so sánh tháng trước, MSG-20, biểu đồ theo ngày, tooltip khi chạm cột. Màn 2–10 là báo cáo 6 tháng, chỉ tham khảo kiểu thẻ tổng và nút xem giao dịch."
+}

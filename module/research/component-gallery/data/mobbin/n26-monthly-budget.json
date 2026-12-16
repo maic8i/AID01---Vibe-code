@@ -1,0 +1,22 @@
+{
+  "slug": "n26-monthly-budget",
+  "app": "N26",
+  "flow": "Create a monthly budget",
+  "platform": "ios",
+  "query": "budgeting app setting a monthly category budget",
+  "url": "https://mobbin.com/flows/beecde59-c406-42e0-91aa-2aca8158e51c",
+  "screen_count": 2,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Insights: thẻ \"Monthly budget\" và nút \"Create new budget\" khi chưa có ngân sách",
+      "image": "assets/mobbin/n26-monthly-budget-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet \"Monthly budget\": ô Amount, gợi ý \"Average spending of last 3 months: €5.63\", danh sách loại trừ, nút \"Set budget\"",
+      "image": "assets/mobbin/n26-monthly-budget-2.jpg"
+    }
+  ]
+}

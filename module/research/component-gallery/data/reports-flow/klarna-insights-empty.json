@@ -1,0 +1,110 @@
+{
+  "slug": "klarna-insights-empty",
+  "updated": "2026-11-25",
+  "purpose": "Màn tổng quan chi tiêu khi chưa có giao dịch nào.",
+  "summary": "Giữ khung màn (số tiền $0.00, biểu đồ) bằng cột xám làm skeleton, thêm thẻ \"No transactions found\" có câu giải thích và minh hoạ. Có link \"Set budget\" nhưng không có nút ghi giao dịch đầu tiên.",
+  "steps": [
+    {
+      "step": "Vào Insights",
+      "screen": 1,
+      "note": "Từ tab More, ô Insights trong lưới."
+    },
+    {
+      "step": "Màn trống",
+      "screen": 2,
+      "note": "Spent so far $0.00, cột xám, thẻ No transactions found."
+    }
+  ],
+  "states": [
+    {
+      "state": "Màn trống",
+      "value": "2"
+    },
+    {
+      "state": "Có dữ liệu",
+      "value": "?"
+    },
+    {
+      "state": "Nút hành động đầu tiên",
+      "value": "—"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Khung màn khi trống",
+      "value": "Giữ số $0.00 và biểu đồ, cột màu xám làm placeholder",
+      "ev": [
+        "klarna-insights-empty:2"
+      ]
+    },
+    {
+      "name": "Thông báo trống",
+      "value": "Thẻ: tiêu đề đậm + 1 câu giải thích + minh hoạ",
+      "ev": [
+        "klarna-insights-empty:2"
+      ]
+    },
+    {
+      "name": "Hành động",
+      "value": "Link \"Set budget\" dưới số tiền",
+      "ev": [
+        "klarna-insights-empty:2"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Giữ khung màn khi trống: người dùng thấy trước màn sẽ trông thế nào khi có dữ liệu.",
+      "ev": [
+        "klarna-insights-empty:2"
+      ]
+    },
+    {
+      "text": "Thông báo trống ngắn, có tiêu đề + 1 câu nói màn này để làm gì (MSG-06 tương tự).",
+      "ev": [
+        "klarna-insights-empty:2",
+        "component:empty-state"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Không có nút đưa tới hành động chính (ghi giao dịch). SRS SCR-01 cần nút \"Ghi khoản đầu tiên\" ở màn trống.",
+      "ev": [
+        "klarna-insights-empty:2"
+      ]
+    },
+    {
+      "text": "Cột xám giống dữ liệu thật mờ: có thể bị hiểu là đang tải. Gợi ý ghi chú \"Chưa có dữ liệu\" ngay trên biểu đồ (không phải từ nguồn).",
+      "ev": [
+        "klarna-insights-empty:2"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Tiêu đề trống",
+      "value": "No transactions found"
+    },
+    {
+      "concept": "Mô tả",
+      "value": "Get a monthly overview of your deposits and refunds"
+    },
+    {
+      "concept": "Số tiền",
+      "value": "Spent so far"
+    }
+  ],
+  "naming_note": "",
+  "a11y": [
+    {
+      "text": "Thông báo trống bằng chữ, không chỉ bằng minh hoạ.",
+      "ev": [
+        "klarna-insights-empty:2"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp màn có dữ liệu để so sánh, không biết bấm thẻ trống có dẫn đi đâu."
+}

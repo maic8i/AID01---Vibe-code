@@ -1,0 +1,106 @@
+{
+  "slug": "visible-export-csv",
+  "updated": "2026-11-25",
+  "states_legend": "Số = màn thấy state đó · — = thấy màn nhưng không có · ? = flow không chụp tới",
+  "sources": {},
+  "purpose": "Xuất toàn bộ dữ liệu ra CSV và nhận file qua share sheet.",
+  "summary": "Ngắn nhất: 1 dòng \"Export CSV\" kèm mô tả mở được bằng Excel, bấm là mở share sheet với tên file có ngày và loại \"CSV • 6 KB\". Không chọn khoảng, không xem trước số dòng, không chụp phản hồi sau khi lưu.",
+  "steps": [
+    {
+      "step": "Profile → Data export",
+      "screen": 1,
+      "note": ""
+    },
+    {
+      "step": "Bấm Export CSV",
+      "screen": 2,
+      "note": "Có mô tả file"
+    },
+    {
+      "step": "Share sheet",
+      "screen": 3,
+      "note": "Save to Files, Mail…"
+    }
+  ],
+  "states": [
+    {
+      "state": "Share sheet mở",
+      "value": "3"
+    },
+    {
+      "state": "Đang tạo file",
+      "value": "?"
+    },
+    {
+      "state": "Lỗi",
+      "value": "?"
+    },
+    {
+      "state": "Phản hồi sau khi lưu",
+      "value": "?"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Mô tả file",
+      "value": "\"….csv file which can be viewed in … Microsoft Excel\"",
+      "ev": [
+        "visible-export-csv:2"
+      ]
+    },
+    {
+      "name": "Tên file",
+      "value": "Tên app + Data_Export + ngày",
+      "ev": [
+        "visible-export-csv:3"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Share sheet hiện tên file + \"CSV • 6 KB\": người dùng biết đúng định dạng và kích thước trước khi lưu (US1.2).",
+      "ev": [
+        "visible-export-csv:3"
+      ]
+    },
+    {
+      "text": "Mô tả ngay dưới nút nói file mở được bằng bảng tính (SCR-11 #6).",
+      "ev": [
+        "visible-export-csv:2"
+      ]
+    },
+    {
+      "text": "Tên file có ngày xuất — gần BR-34 (SRS cần khoảng từ–đến).",
+      "ev": [
+        "visible-export-csv:3"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Không chọn khoảng / loại, không xem trước số dòng (BR-29, BR-30, SCR-11 #5).",
+      "ev": [
+        "visible-export-csv:2"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Mục",
+      "value": "Data export"
+    },
+    {
+      "concept": "Nút",
+      "value": "Export CSV"
+    }
+  ],
+  "a11y": [
+    {
+      "text": "Mô tả dạng chữ dưới nút, không chỉ icon.",
+      "ev": [
+        "visible-export-csv:2"
+      ]
+    }
+  ],
+  "not_covered": "Không chụp: đang tạo file, lỗi, đóng share sheet, thông báo sau khi lưu."
+}

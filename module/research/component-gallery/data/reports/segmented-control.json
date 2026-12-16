@@ -1,0 +1,210 @@
+{
+  "slug": "segmented-control",
+  "updated": "2026-11-25",
+  "summary": "Chọn 1 trong 2–5 lựa chọn liên quan, áp dụng ngay không cần Lưu. Dùng cho Chi/Thu ở SCR-02 #1 và lọc Loại ở SCR-03.",
+  "use_when": [
+    {
+      "text": "Chọn một lựa chọn trong tập ngắn, liên quan, và áp dụng ngay (\"immediately apply that selection\").",
+      "src": [
+        "primer"
+      ]
+    },
+    {
+      "text": "Đổi cách hiển thị: sort, filter (cần có segment \"tất cả\"), đổi định dạng.",
+      "src": [
+        "primer-g"
+      ]
+    },
+    {
+      "text": "Chuyển giữa các view liên quan, chỉ hiện một phần nội dung mỗi lúc; lọc kiểu \"All, Read, Unread\".",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "dont_use": [
+    {
+      "text": "Quá 5 segment chữ hoặc 6 segment icon.",
+      "src": [
+        "primer-g"
+      ]
+    },
+    {
+      "text": "Cần nút Lưu riêng: lựa chọn phải áp dụng ngay.",
+      "src": [
+        "primer-g"
+      ]
+    },
+    {
+      "text": "Lựa chọn đổi URL / sang trang con: dùng tabs.",
+      "src": [
+        "primer-g",
+        "carbon"
+      ]
+    },
+    {
+      "text": "Input nhị phân yes/no, on/off: dùng toggle.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "vs": [
+    {
+      "component": "Tabs",
+      "diff": "Tabs tách khu vực/trang con; content switcher ở cấp thấp hơn, đổi view của cùng nội dung.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "component": "Toggle",
+      "diff": "Toggle bật/tắt hai trạng thái; switcher không dùng làm input nhị phân.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "component": "RadioGroup / ActionMenu",
+      "diff": "Dùng thay khi số lựa chọn vượt giới hạn hoặc chỗ hẹp.",
+      "src": [
+        "primer-g"
+      ]
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "Segment đã chọn",
+      "note": "Luôn có đúng một segment được chọn.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "part": "Segment",
+      "note": "Vùng bấm được cho mỗi lựa chọn.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "part": "Label",
+      "note": "Chữ hoặc icon; danh từ ngắn, không phải động từ.",
+      "src": [
+        "carbon",
+        "primer-g"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "state": "Selected / Unselected",
+      "note": "Hai trạng thái chính.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "state": "Hover, Focus, Disabled",
+      "note": "Trạng thái tương tác khác.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "state": "selected / defaultSelected (prop)",
+      "note": "Controlled / uncontrolled.",
+      "src": [
+        "primer"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "size",
+      "values": "small 32px, medium 40px, large 48px (Carbon); small, medium (Primer)",
+      "note": "",
+      "src": [
+        "carbon",
+        "primer"
+      ]
+    },
+    {
+      "name": "contrast / variant",
+      "values": "high (mặc định), low (Carbon); default, subtle (Primer)",
+      "note": "",
+      "src": [
+        "carbon",
+        "primer"
+      ]
+    },
+    {
+      "name": "fullWidth",
+      "values": "boolean",
+      "note": "Lấp đầy chiều ngang cha.",
+      "src": [
+        "primer"
+      ]
+    }
+  ],
+  "naming_props": {
+    "columns": [
+      "Primer",
+      "Carbon"
+    ],
+    "rows": [
+      {
+        "concept": "Tên component",
+        "values": [
+          "SegmentedControl",
+          "Content switcher"
+        ]
+      },
+      {
+        "concept": "Đang chọn",
+        "values": [
+          "selected",
+          "Selected"
+        ]
+      },
+      {
+        "concept": "Kích thước",
+        "values": [
+          "size",
+          "small/medium/large"
+        ]
+      }
+    ],
+    "recommendation": "Gợi ý tên SegmentedControl, prop value + onChange, 2 segment Chi/Thu, fullWidth (không phải từ nguồn)."
+  },
+  "a11y": [
+    {
+      "text": "Phải có label dạng chữ, có thể ẩn cho screen reader; ví dụ aria-label.",
+      "src": [
+        "primer-g",
+        "primer"
+      ]
+    },
+    {
+      "text": "Bàn phím: Tab vào, mũi tên trái/phải để di chuyển.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "sources": {
+    "primer": {
+      "name": "Primer SegmentedControl",
+      "url": "https://primer.style/design/components/segmented-control"
+    },
+    "primer-g": {
+      "name": "Primer SegmentedControl guidelines",
+      "url": "https://primer.style/product/components/segmented-control/guidelines/"
+    },
+    "carbon": {
+      "name": "Carbon Content switcher",
+      "url": "https://carbondesignsystem.com/components/content-switcher/usage"
+    }
+  },
+  "not_covered": "Không đọc trang accessibility đầy đủ của Primer; Base Web không đọc. Chưa có hướng dẫn iOS HIG."
+}

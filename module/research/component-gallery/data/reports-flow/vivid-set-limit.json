@@ -1,0 +1,157 @@
+{
+  "slug": "vivid-set-limit",
+  "updated": "2026-11-25",
+  "states_legend": "Số = màn thấy state đó · — = thấy màn nhưng không có · ? = flow không chụp tới",
+  "sources": {},
+  "purpose": "Đặt hạn mức chi tháng (tổng và theo danh mục) để nhận thông báo khi vượt.",
+  "summary": "Gắn lời hứa \"You will get notifications if exceeded\" ngay trên thẻ đặt hạn mức, gợi ý \"Last month €X\" cạnh ô nhập (gần BR-20), nhập hạn mức inline theo danh mục. Sau khi lưu, thẻ \"Monthly limit\" có thanh đỏ khi chi = hạn mức nhưng không có chữ \"đã vượt\" và không chụp được thông báo.",
+  "steps": [
+    {
+      "step": "Thẻ Set Monthly Limit",
+      "screen": 1,
+      "note": "Nói rõ sẽ có thông báo khi vượt"
+    },
+    {
+      "step": "Màn giới thiệu",
+      "screen": 2,
+      "note": "1 CTA Set Limit"
+    },
+    {
+      "step": "Nhập hạn mức tổng",
+      "screen": 3,
+      "note": "Keypad số, gợi ý tháng trước"
+    },
+    {
+      "step": "Nhập theo danh mục",
+      "screen": 5,
+      "note": "Ô inline trên dòng"
+    },
+    {
+      "step": "Lưu",
+      "screen": 6,
+      "note": "Save sáng khi có số"
+    },
+    {
+      "step": "Xem thẻ tiến độ",
+      "screen": 7,
+      "note": "Thanh đỏ"
+    }
+  ],
+  "states": [
+    {
+      "state": "Chưa có hạn mức (empty)",
+      "value": "1, 2"
+    },
+    {
+      "state": "Save disabled",
+      "value": "3, 4, 5"
+    },
+    {
+      "state": "Save enabled",
+      "value": "6"
+    },
+    {
+      "state": "Đã chạm/vượt hạn mức",
+      "value": "7"
+    },
+    {
+      "state": "Sắp vượt (80%)",
+      "value": "?"
+    },
+    {
+      "state": "Thông báo khi vượt",
+      "value": "?"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Gợi ý hạn mức",
+      "value": "\"Last month €5.00\" dưới ô nhập",
+      "ev": [
+        "vivid-set-limit:3",
+        "vivid-set-limit:4"
+      ]
+    },
+    {
+      "name": "Empty state",
+      "value": "Minh hoạ + câu lợi ích + 1 CTA",
+      "ev": [
+        "vivid-set-limit:2",
+        "component:empty-state"
+      ]
+    },
+    {
+      "name": "Tiến độ",
+      "value": "Thanh ngang đổi đỏ",
+      "ev": [
+        "vivid-set-limit:7",
+        "component:progress-bar"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Thẻ đặt hạn mức nói trước hệ quả: \"You will get notifications if exceeded\" — người dùng biết cảnh báo sẽ đến.",
+      "ev": [
+        "vivid-set-limit:1"
+      ]
+    },
+    {
+      "text": "\"Last month €X\" cạnh ô hạn mức tổng và cạnh từng danh mục, giống ý chip gợi ý BR-20.",
+      "ev": [
+        "vivid-set-limit:3",
+        "vivid-set-limit:4"
+      ]
+    },
+    {
+      "text": "Save chỉ sáng khi đã nhập số.",
+      "ev": [
+        "vivid-set-limit:5",
+        "vivid-set-limit:6"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Trạng thái vượt chỉ thể hiện bằng thanh màu đỏ, không có chữ \"Đã vượt\" / số tiền vượt. Trái NFR TN02 (nhãn chữ, không chỉ màu).",
+      "ev": [
+        "vivid-set-limit:7"
+      ]
+    },
+    {
+      "text": "\"Last month\" chỉ là chữ, không chạm để điền (SRS SCR-08 #3 cần chạm để dùng).",
+      "ev": [
+        "vivid-set-limit:3"
+      ]
+    },
+    {
+      "text": "Chỉ hứa thông báo khi \"exceeded\"; không thấy mốc sắp vượt 80% (US3.1 AC01).",
+      "ev": [
+        "vivid-set-limit:1"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Hạn mức",
+      "value": "Monthly Limit / Set limit"
+    },
+    {
+      "concept": "Gợi ý",
+      "value": "Last month €X"
+    },
+    {
+      "concept": "Xoá hết",
+      "value": "Clear all"
+    }
+  ],
+  "a11y": [
+    {
+      "text": "Thanh đỏ ở màn 7 không kèm chữ trạng thái; trình đọc màn hình không có gì để đọc ngoài số €5.00.",
+      "ev": [
+        "vivid-set-limit:7"
+      ]
+    }
+  ],
+  "not_covered": "Không chụp: thông báo thực tế khi vượt, mốc 80%, nội dung thông báo, hành động từ thông báo. Màn 7 có thanh đỏ nhưng không rõ là ≥ 100% hay ngưỡng khác."
+}

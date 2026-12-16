@@ -1,0 +1,526 @@
+{
+  "slug": "checkbox",
+  "updated": "2026-11-25",
+  "summary": "Ô chọn độc lập: chọn 0, 1 hoặc nhiều mục, hoặc một ô bật/tắt đơn (đồng ý điều khoản, 'Nhớ tôi'). Thay đổi chỉ có hiệu lực khi người dùng xác nhận (Submit/Save/Xuất); áp dụng ngay thì dùng toggle/switch, chỉ chọn một thì dùng radio. Có thêm trạng thái indeterminate cho ô cha khi chọn một phần.",
+  "use_when": [
+    {
+      "text": "Chọn nhiều: người dùng chọn 0, 1 hoặc bất kỳ số mục nào; trong form (trang, modal, side panel), lọc và thao tác hàng loạt (batch trong data table).",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "text": "Một ô bật/tắt đơn trong luồng cần bước xác nhận cuối; ví dụ đồng ý điều khoản.",
+      "src": [
+        "carbon",
+        "govuk"
+      ]
+    },
+    {
+      "text": "Lấy xác nhận rõ ràng của người dùng trước khi áp dụng thiết lập.",
+      "src": [
+        "atlassian"
+      ]
+    },
+    {
+      "text": "Một ô bật tính năng/thiết lập đi kèm nút Lưu (vd 'Remember me'). Tối đa 5 lựa chọn, hơn 5 dùng select list.",
+      "src": [
+        "pf-guide"
+      ]
+    },
+    {
+      "text": "Danh sách cha/con: ô cha chọn hoặc bỏ toàn bộ con; chọn một phần thì cha hiện indeterminate.",
+      "src": [
+        "carbon",
+        "pf-guide"
+      ]
+    },
+    {
+      "text": "Đồng ý (điều khoản, chính sách, hành động phá huỷ), chọn hàng loạt cho batch.",
+      "src": [
+        "polaris"
+      ]
+    }
+  ],
+  "dont_use": [
+    {
+      "text": "Chỉ được chọn một trong danh sách: dùng radio (Atlassian thêm: gọn thì dùng dropdown).",
+      "src": [
+        "carbon",
+        "govuk",
+        "atlassian",
+        "pf-guide"
+      ]
+    },
+    {
+      "text": "Thiết lập phải có hiệu lực ngay, không xác nhận: dùng toggle/switch.",
+      "src": [
+        "carbon",
+        "pf-guide",
+        "polaris",
+        "atlassian"
+      ]
+    },
+    {
+      "text": "Không chọn sẵn ô trong câu hỏi: người dùng có thể bỏ sót câu hỏi hoặc gửi sai.",
+      "src": [
+        "govuk"
+      ]
+    },
+    {
+      "text": "Không ràng buộc các ô với nhau (ô này giới hạn ô kia); mỗi ô độc lập.",
+      "src": [
+        "polaris",
+        "carbon"
+      ]
+    },
+    {
+      "text": "Không dùng disabled nếu ô cần ở lại trong tab order cho công nghệ hỗ trợ; dùng validation thay thế.",
+      "src": [
+        "atlassian",
+        "atl-code"
+      ]
+    }
+  ],
+  "vs": [
+    {
+      "component": "Toggle / Switch",
+      "diff": "Toggle áp dụng tức thì, không cần xác nhận; checkbox là một input trong luồng lớn hơn, thường cần bước xác nhận cuối (Submit/Save). Switch không hợp cho chọn tất cả/không/một phần (indeterminate).",
+      "src": [
+        "carbon",
+        "pf-guide",
+        "polaris"
+      ]
+    },
+    {
+      "component": "Radio",
+      "diff": "Radio là nhóm lựa chọn loại trừ nhau, chỉ chọn một. Checkbox độc lập, chọn bất kỳ tổ hợp. Hình dáng khác nhau không đủ báo số lượng được chọn: thêm hint 'Select all that apply'.",
+      "src": [
+        "carbon",
+        "govuk"
+      ]
+    },
+    {
+      "component": "Dropdown / Select list",
+      "diff": "Chọn một, cần gọn: dropdown (Atlassian). Hơn 5 lựa chọn: select list (PatternFly).",
+      "src": [
+        "atlassian",
+        "pf-guide"
+      ]
+    },
+    {
+      "component": "CheckboxGroup",
+      "diff": "Primer: checkbox đơn hiếm dùng; tập ô nên bọc CheckboxGroup, validation và required đặt ở mức nhóm.",
+      "src": [
+        "primer"
+      ]
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "Group label / legend",
+      "note": "Tuỳ chọn ở Carbon; GOV.UK bọc nhóm bằng <fieldset> + <legend>, thường viết dạng câu hỏi, có thể là heading trang (isPageHeading). PatternFly: nhóm cần group label hiển thị.",
+      "src": [
+        "carbon",
+        "govuk",
+        "pf-guide"
+      ]
+    },
+    {
+      "part": "Checkbox input",
+      "note": "Hiện trạng thái; mặc định chưa chọn. Đặt bên trái label.",
+      "src": [
+        "carbon",
+        "govuk"
+      ]
+    },
+    {
+      "part": "Label",
+      "note": "Bên phải ô, bấm label cũng đổi trạng thái. Ngắn, mô tả; không dấu câu cuối (Atlassian); Carbon: dưới 3 từ, dài thì xuống dòng căn trên, không cắt bằng '…'.",
+      "src": [
+        "carbon",
+        "atlassian",
+        "atl-code",
+        "polaris"
+      ]
+    },
+    {
+      "part": "Hint / description / details",
+      "note": "Mô tả phụ nối bằng aria-describedby. GOV.UK: hint mỗi mục một câu ngắn, không link. Polaris `details`, PatternFly `description`, Primer `FormControl.Caption`.",
+      "src": [
+        "govuk",
+        "polaris",
+        "patternfly",
+        "primer"
+      ]
+    },
+    {
+      "part": "Error message",
+      "note": "Thông báo lỗi riêng cho từng trường hợp; GOV.UK: 'Select if [...]' / 'Select [...]'. Primer đặt lỗi ở mức CheckboxGroup.",
+      "src": [
+        "govuk",
+        "atlassian",
+        "primer"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "state": "unselected · selected",
+      "note": "Tên Carbon. Atlassian selected/unselected; prop: checked (Polaris, Primer), isChecked (Atlassian, PatternFly), isSelected (React Spectrum).",
+      "src": [
+        "carbon",
+        "atlassian",
+        "polaris",
+        "primer",
+        "patternfly",
+        "spectrum"
+      ]
+    },
+    {
+      "state": "indeterminate",
+      "note": "Ô cha khi một phần con được chọn. Chỉ là hình ảnh: không đổi giá trị checked (Atlassian, Polaris, React Spectrum). PatternFly dùng isChecked = null. ARIA: aria-checked=\"mixed\".",
+      "src": [
+        "carbon",
+        "atlassian",
+        "atl-code",
+        "polaris",
+        "spectrum",
+        "patternfly",
+        "carbon-a11y"
+      ]
+    },
+    {
+      "state": "focus",
+      "note": "Tab/Shift-Tab di chuyển giữa các ô.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "state": "disabled",
+      "note": "Chặn mọi tương tác; Polaris: kèm `details` nói cách bật lại. Atlassian khuyên tránh nếu ô cần ở lại tab order.",
+      "src": [
+        "carbon",
+        "polaris",
+        "atlassian"
+      ]
+    },
+    {
+      "state": "read-only",
+      "note": "Carbon liệt kê; React Spectrum isReadOnly: chọn được (focus) nhưng không đổi được.",
+      "src": [
+        "carbon",
+        "spectrum"
+      ]
+    },
+    {
+      "state": "error / invalid",
+      "note": "Carbon gọi 'error', Atlassian/Spectrum 'invalid' (isInvalid), PatternFly isValid=false, Polaris `error` (đọc bởi screen reader), Primer validationStatus chỉ để set ARIA.",
+      "src": [
+        "carbon",
+        "atlassian",
+        "atl-code",
+        "spectrum",
+        "patternfly",
+        "polaris",
+        "primer"
+      ]
+    },
+    {
+      "state": "warning",
+      "note": "Chỉ Carbon liệt kê (cả ô đơn lẫn nhóm).",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "state": "required",
+      "note": "Polaris: chỉ ngữ nghĩa, không tự hiện lỗi. Atlassian: đổi style label. React Spectrum isRequired: bắt buộc trước submit.",
+      "src": [
+        "polaris",
+        "atl-code",
+        "spectrum"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "size",
+      "values": "standard / small",
+      "note": "Small (govuk-checkboxes--small) cho bộ lọc tìm kiếm, màn dày dùng lặp lại.",
+      "src": [
+        "govuk"
+      ]
+    },
+    {
+      "name": "size",
+      "values": "không có",
+      "note": "Carbon không liệt kê size; React Spectrum không có prop size; Atlassian tab Code không liệt kê size.",
+      "src": [
+        "carbon",
+        "spectrum",
+        "atl-code"
+      ]
+    },
+    {
+      "name": "AI label",
+      "values": "default / AI label",
+      "note": "Gắn ở group label hoặc từng label, mở popover giải thích.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "name": "layout nhóm",
+      "values": "vertical / horizontal",
+      "note": "Ưu tiên dọc để dễ đọc.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "name": "isEmphasized",
+      "values": "true / false",
+      "note": "Tăng độ nổi.",
+      "src": [
+        "spectrum"
+      ]
+    },
+    {
+      "name": "labelPosition",
+      "values": "start / end",
+      "note": "Mặc định end.",
+      "src": [
+        "patternfly"
+      ]
+    },
+    {
+      "name": "behaviour: exclusive",
+      "values": "'None' option",
+      "note": "Mục 'Không có' đặt cuối sau divider 'or'; JS bỏ chọn các ô khác.",
+      "src": [
+        "govuk"
+      ]
+    },
+    {
+      "name": "conditional reveal",
+      "values": "items[].conditional.html",
+      "note": "Chỉ hiện câu hỏi phụ đơn giản; show/hide không phải lúc nào cũng được đọc (fail WCAG 4.1.2).",
+      "src": [
+        "govuk"
+      ]
+    }
+  ],
+  "naming_props": {
+    "columns": [
+      "Atlassian",
+      "Polaris",
+      "Primer",
+      "PatternFly",
+      "React Spectrum"
+    ],
+    "rows": [
+      {
+        "concept": "Tên component",
+        "values": [
+          "Checkbox",
+          "s-checkbox",
+          "Checkbox (+ CheckboxGroup)",
+          "Checkbox",
+          "Checkbox"
+        ]
+      },
+      {
+        "concept": "Đang chọn",
+        "values": [
+          "isChecked / defaultChecked",
+          "checked / defaultChecked",
+          "checked / defaultChecked",
+          "isChecked",
+          "isSelected / defaultSelected"
+        ]
+      },
+      {
+        "concept": "Indeterminate",
+        "values": [
+          "isIndeterminate",
+          "indeterminate / defaultIndeterminate",
+          "indeterminate",
+          "isChecked = null",
+          "isIndeterminate"
+        ]
+      },
+      {
+        "concept": "Sự kiện đổi",
+        "values": [
+          "onChange(e, analyticsEvent)",
+          "change · input",
+          "onChange(event)",
+          "onChange(event, checked)",
+          "onChange(isSelected)"
+        ]
+      },
+      {
+        "concept": "Disabled",
+        "values": [
+          "isDisabled",
+          "disabled",
+          "disabled",
+          "isDisabled",
+          "isDisabled"
+        ]
+      },
+      {
+        "concept": "Lỗi",
+        "values": [
+          "isInvalid",
+          "error",
+          "validationStatus",
+          "isValid",
+          "isInvalid"
+        ]
+      },
+      {
+        "concept": "Bắt buộc",
+        "values": [
+          "isRequired",
+          "required",
+          "— (mức group)",
+          "isRequired",
+          "isRequired"
+        ]
+      },
+      {
+        "concept": "Label",
+        "values": [
+          "label",
+          "label · labelAccessibilityVisibility · accessibilityLabel",
+          "FormControl.Label",
+          "label · aria-label",
+          "children · aria-label"
+        ]
+      },
+      {
+        "concept": "Mô tả phụ",
+        "values": [
+          "—",
+          "details",
+          "FormControl.Caption",
+          "description · body",
+          "aria-describedby"
+        ]
+      },
+      {
+        "concept": "Giá trị gửi form",
+        "values": [
+          "name · value",
+          "name · value",
+          "value",
+          "—",
+          "name · value"
+        ]
+      }
+    ],
+    "recommendation": "Gợi ý cho màn Xuất CSV (TN04 SCR-11 #6b) (không phải từ nguồn): XÁC NHẬN kết luận của report toggle — 'Kèm danh mục và ngân sách' nên là Checkbox, không phải toggle. Lý do từ nguồn: tuỳ chọn chỉ có hiệu lực khi bấm 'Xuất CSV' = một input trong luồng cần bước xác nhận cuối [carbon]; checkbox cần hành động Submit/Save riêng, switch thì lưu ngay [pf-guide]; thiết lập có hiệu lực ngay mới dùng switch [polaris]; checkbox để lấy xác nhận trước khi áp dụng [atlassian]. Props tối thiểu: `checked` (mặc định false, khớp 'mặc định tắt'), `onChange`, `label`, `description`, `disabled`. Label ngắn, không dấu câu cuối [atlassian]; có thể thêm description ngắn kiểu 'Thêm cột danh mục và ngân sách vào file' [govuk, polaris]. Chưa cần indeterminate, size, error vì chỉ có một ô và không bắt buộc. Không chọn sẵn là đúng với GOV.UK [govuk]."
+  },
+  "a11y": [
+    {
+      "text": "Tab/Shift-Tab di chuyển giữa các ô, Space để đổi; mỗi ô độc lập, theo mẫu HTML native.",
+      "src": [
+        "carbon",
+        "carbon-a11y"
+      ]
+    },
+    {
+      "text": "Cả ô và label đều bấm được; label bắt buộc trong code kể cả khi ẩn trực quan.",
+      "src": [
+        "carbon",
+        "atl-code"
+      ]
+    },
+    {
+      "text": "Không có label hiển thị (vd chọn dòng bảng) thì bắt buộc aria-label hoặc aria-labelledby.",
+      "src": [
+        "spectrum"
+      ]
+    },
+    {
+      "text": "Nhóm ô bọc <fieldset> + <legend> để screen reader đọc tên nhóm; hint nối bằng aria-describedby.",
+      "src": [
+        "carbon-a11y",
+        "govuk"
+      ]
+    },
+    {
+      "text": "Indeterminate: aria-checked=\"mixed\"; ở nhiều DS chỉ là hình ảnh, app phải tự quản lý trạng thái 'một phần'.",
+      "src": [
+        "carbon-a11y",
+        "atl-code",
+        "spectrum"
+      ]
+    },
+    {
+      "text": "Lỗi không chỉ báo bằng màu (isInvalid chỉ đổi màu), phải có cách khác; Polaris `details` và `error` được screen reader đọc.",
+      "src": [
+        "spectrum",
+        "polaris"
+      ]
+    },
+    {
+      "text": "Ưu tiên validation hơn disabled để người dùng screen reader tới được ô và nghe lý do.",
+      "src": [
+        "atlassian"
+      ]
+    },
+    {
+      "text": "Conditional reveal: show/hide không phải lúc nào cũng được thông báo, fail WCAG 2.2 4.1.2.",
+      "src": [
+        "govuk"
+      ]
+    }
+  ],
+  "sources": {
+    "carbon": {
+      "name": "Carbon — Checkbox usage",
+      "url": "https://carbondesignsystem.com/components/checkbox/usage/"
+    },
+    "carbon-a11y": {
+      "name": "Carbon — Checkbox accessibility",
+      "url": "https://carbondesignsystem.com/components/checkbox/accessibility/"
+    },
+    "govuk": {
+      "name": "GOV.UK — Checkboxes",
+      "url": "https://design-system.service.gov.uk/components/checkboxes/"
+    },
+    "atlassian": {
+      "name": "Atlassian — Checkbox usage",
+      "url": "https://atlassian.design/components/checkbox/usage"
+    },
+    "atl-code": {
+      "name": "Atlassian — Checkbox code",
+      "url": "https://atlassian.design/components/checkbox/code"
+    },
+    "polaris": {
+      "name": "Polaris (App Home) — Checkbox",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/forms/checkbox"
+    },
+    "primer": {
+      "name": "Primer — Checkbox",
+      "url": "https://primer.style/design/components/checkbox"
+    },
+    "pf-guide": {
+      "name": "PatternFly — Checkbox design guidelines",
+      "url": "https://www.patternfly.org/components/forms/checkbox/design-guidelines"
+    },
+    "patternfly": {
+      "name": "PatternFly — Checkbox (examples/props)",
+      "url": "https://www.patternfly.org/components/forms/checkbox"
+    },
+    "spectrum": {
+      "name": "React Spectrum — Checkbox",
+      "url": "https://react-spectrum.adobe.com/react-spectrum/Checkbox.html"
+    }
+  },
+  "not_covered": "spectrum.adobe.com/page/checkbox (404; thay bằng React Spectrum, nhưng React Spectrum không so sánh với switch và không nêu phím). Tab Accessibility của Primer và PatternFly chưa đọc. Primer không so sánh checkbox với ToggleSwitch/Radio. PatternFly guidelines không nói disabled/error. Carbon usage không nêu size; tab a11y không nói error/read-only/disabled. Atlassian: không có size, isRequired không rõ có aria-required. m3.material.io chưa đọc (SPA). Không nguồn nào nói riêng về tuỳ chọn trong màn Xuất dữ liệu."
+}

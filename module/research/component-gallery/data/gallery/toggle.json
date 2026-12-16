@@ -1,0 +1,875 @@
+{
+  "slug": "toggle",
+  "name": "Toggle",
+  "aliases": [
+    "Switch",
+    "Lightswitch",
+    "Toggle button"
+  ],
+  "description": "A control used to switch between two states: often on or off.",
+  "url": "https://component.gallery/components/toggle/",
+  "examples": [
+    {
+      "name": "Toggle",
+      "design_system": "A11Y Style Guide",
+      "url": "https://a11y-style-guide.com/style-guide/section-forms.html#kssref-forms-toggles",
+      "tech": [
+        "jQuery"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Unmaintained",
+        "Open source"
+      ],
+      "image": "assets/gallery/ZuGupMS2OIEMtvxdsy6inDicaIlneM4vdQ3EGzTS5co_Z1nGWrI.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Ant Design",
+      "url": "https://ant.design/components/switch",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility issues",
+        "Open source"
+      ],
+      "image": "assets/gallery/rTO7LZktluE6c5D7UinMgKVuwrRZXUzfDh5-eo8_Yrg_fg9tr.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Atlassian Design System",
+      "url": "https://atlassian.design/components/toggle/examples",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/FsBY6vKWUzQqXXmvZtMG0oAwFPlL2zRExza-Jr4_0OY_ZAkOGW.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Backpack",
+      "url": "https://www.skyscanner.design/latest/components/switch/web-9C2Ktc8M",
+      "tech": [
+        "Mobile",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/AWc34Q62chAw11FKzzuEYbWbMv4YtUDUVaq6qB7X210_Zb4Bx9.webp"
+    },
+    {
+      "name": "Switch card",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/control-card.switch-card",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/doyoJeox5tyJLapuMPgDhyFSR7Ib_pXe7YqJ0rRzVfQ_ZRxdaQ.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Blueprint",
+      "url": "https://blueprintjs.com/docs/#core/components/switch",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/cHKIuU7qpHXnGfINu1R20nnie5SutvDSF1UdvkLLU8M_Z1b06Ko.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Carbon Design System",
+      "url": "https://carbondesignsystem.com/components/toggle/usage/",
+      "tech": [
+        "React",
+        "Vanilla JS",
+        "Angular",
+        "Vue",
+        "Svelte",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/sRYVXLdsbklfAsnbMo39I0MA8lATzaewl-VNaY2_fiM_ZSj1ju.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Cedar",
+      "url": "https://cedar.rei.com/components/switch",
+      "tech": [
+        "Vue",
+        "Sass",
+        "CSS Modules"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/av6aDRLD8ThT6ZFzBMxdgWfaY9PTfoDSjTxOBid5FHk_Z1y98s.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Chakra UI",
+      "url": "https://chakra-ui.com/docs/components/switch",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/yRy5ipW2rlx-_j3p8aCGJ0-NDToHq58ywfblZNFTt28_1vhbgU.webp"
+    },
+    {
+      "name": "Toggle Switch",
+      "design_system": "Clarity Design System",
+      "url": "https://clarity.design/documentation/toggle-switch",
+      "tech": [
+        "CSS",
+        "Angular",
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/bF_rjQZzsA5TnYke6bTmyjLs2g1y3npKB8_j-FtTtgc_UdNNt.webp"
+    },
+    {
+      "name": "ToggleSwitch",
+      "design_system": "Coral",
+      "url": "https://design.talend.com/?path=/docs/form-fields-toggleswitch--docs",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/PO2UOMnY9AAbWvQwegL7WvpVsbEw5SmTgJzN-0suop8_Zmy6mb.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Crayons",
+      "url": "https://crayons.freshworks.com/components/core/toggle/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/gBW2sWkWzfaYyZzFO0PxFQ5rHOJV2Gau5j6dkqC6Pvc_Z2aM03w.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Decathlon Design System",
+      "url": "https://www.decathlon.design/726f8c765/p/99628d-toggle/b/239443",
+      "tech": [
+        "CSS",
+        "React",
+        "Svelte",
+        "Vue",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/fEtiB24DN1LMipTLirNpLlOcNKa6eWUaDQVx17uhO1M_2h4RLR.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Duet Design System",
+      "url": "https://www.duetds.com/components/toggle/",
+      "tech": [
+        "Angular",
+        "Vue",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/BfQh2D7wgeTT68GBsy2-9rKXHq71FZKV_qUf7riUcGE_Z1t07dg.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "eBay MIND Patterns",
+      "url": "https://ebay.gitbook.io/mindpatterns/input/switch",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/1GCREotlNXXa4nQ4aiV-MzDRll6wazKONjH2K26afgc_vRrqF.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "eBay Playbook",
+      "url": "https://playbook.ebay.com/design-system/components/switch",
+      "tech": [
+        "HTML",
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/XM_td_tBXoRLIdolcRgnBbxK5QTzbwh98EEw2NmzDjQ_2aklXi.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Elastic UI framework",
+      "url": "https://eui.elastic.co/docs/components/forms/selection/switch/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/D75iG91b3cdDTZE9H8EPqSOQdw3ZU2qhwZGPMO1bl6U_1Q7Y0k.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Elisa Design System",
+      "url": "https://designsystem.elisa.fi/9b207b2c3/p/63a7cb-toggle",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/rdg4cZUUJqgBXJWkMEsjflnaeUgL7ytOq7n1iRvyR6E_1NDfe1.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Evergreen",
+      "url": "https://evergreen.segment.com/components/switch",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Open source"
+      ],
+      "image": "assets/gallery/a-Db4c2A4QD4mpvnKkEy13MCPZrwKHNpff3sN0DjFdA_ZsWnIq.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Flowbite",
+      "url": "https://flowbite.com/docs/forms/toggle/",
+      "tech": [
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/Y9oWqzim9GAZNGMRX8NRsOtb_0W_3QOtIhpSiakAuW8_1mb9Bu.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Fluent UI",
+      "url": "https://developer.microsoft.com/en-us/fluentui#/controls/web/toggle",
+      "tech": [
+        "React",
+        "Web Components",
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/5iMJ0z2W10wHvyS-c71_--wVgyQWOWl_g6BZMH7fymE_ZCypp.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Forma 36",
+      "url": "https://f36.contentful.com/components/switch",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/s-mhUxIwDbVqQMaOGsUHM7G0eeXf14JyWMbCVV0ajPA_ZD46un.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Geist Design System",
+      "url": "https://vercel.com/geist/toggle",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples"
+      ],
+      "image": "assets/gallery/eHI5vyZlYXpBjHrz4MDqCT2cKxRS42OMffuxLTqxa30_1JGOfk.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "generic-components",
+      "url": "https://genericcomponents.netlify.app/generic-switch/demo/index.html",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/Uo1EA4NsVfz2s9jUJcPdlLoZbIojc5mPIp5ARH2dOAM_Z1gX4VW.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Gestalt",
+      "url": "https://gestalt.pinterest.systems/web/switch",
+      "tech": [
+        "React",
+        "CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/4Ipk6c_1-dm7JE5fJ-kxRREm5NRwZ1JJVRD-QQsMG2w_Z2nw2Hx.webp"
+    },
+    {
+      "name": "Toggle Switch",
+      "design_system": "giffgaff design system",
+      "url": "https://www.giffgaff.design/components/for-web/switch/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/buHyu56-IJPlMkaQg51_hoD-kBU6J4nhYB2uqv0itr8_gqq9Q.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Headless UI",
+      "url": "https://headlessui.com/react/switch",
+      "tech": [
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/OI94Gdg3V65klTLQV_Rj8PV0GTi5Po0P5uJn1Ox7DJI_9h3hP.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Helios",
+      "url": "https://helios.hashicorp.design/components/form/toggle",
+      "tech": [
+        "Ember",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/PDWpv74Lb0P34ak0FNENuJoY2WTF2S64B8mQAHWrFlo_WKwfL.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "HeroUI",
+      "url": "https://www.heroui.com/docs/components/switch",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/JMUQbK7UEMcQH9XmFkrMT7e-fComkIdjUfwPzcm6mOs_Z1fi1zc.webp"
+    },
+    {
+      "name": "Toggle button",
+      "design_system": "Inclusive Components",
+      "url": "https://inclusive-components.design/toggle-button/",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Code examples",
+        "Accessibility",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/-0SI_uP0cjMEFCEBe9c3DrvxRsYSf0xxsHYOToV7klc_ZxTIls.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Jøkul Designsystem",
+      "url": "https://jokul.fremtind.no/komponenter/toggleswitch",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/rpHY8k8DOg35QIHigSlrVQX-jh-x8irYZRN_O7MA-DU_Z1BqzXH.webp"
+    },
+    {
+      "name": "Checkbox Toggle",
+      "design_system": "Lightning Design System",
+      "url": "https://www.lightningdesignsystem.com/components/checkbox-toggle/",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/S3DwyS7d4hQPtFYd-zFxsxrOn0rl7K1EhPwZ_nZb7yQ_1Ntdab.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Material Design",
+      "url": "https://m3.material.io/components/switch/overview",
+      "tech": [
+        "Mobile",
+        "Web Components",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source",
+        "Accessibility"
+      ],
+      "image": "assets/gallery/9fm_5JLGqG2LYp49RxHr2kTR5vhZUmfjtnkKsNOsyAU_Z13gEkX.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Momentum Design",
+      "url": "https://momentum.design/components/toggle",
+      "tech": [
+        "React",
+        "Web Components"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/AzedXkB27WWWwlcmeitXsgDg1xA8Pa3L4xuzWGxkaWs_Z5CvLX.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Morningstar Product System",
+      "url": "https://design.morningstar.com/systems/product/components/switch",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/gaSPHCE5l7RTnqF04CKwXDlmXJe4kjnm3_HMJ0NqEtU_23GWeg.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Nessie",
+      "url": "https://design.ns.nl/4a05a30ad/p/075a59-toggle",
+      "tech": [
+        "Web Components",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples"
+      ],
+      "image": "assets/gallery/Up7D-HGSTHyk75S-FpQN_J1QdlIA2j-Pcssp-2QBglc_YEy9h.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "NewsKit",
+      "url": "https://www.newskit.co.uk/components/switch/",
+      "tech": [
+        "React",
+        "CSS-in-JS"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Open source"
+      ],
+      "image": "assets/gallery/1HK81tOeREL5s9Tkv4HXfu16JYBAiFDJnGQHee9mdSU_NSf8B.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Nord Design System",
+      "url": "https://nordhealth.design/components/toggle/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/k_8k870IvcUqwNziPaIMcyu3qPjkS8ON56U5LCZgkAw_ZwqQNq.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Pajamas",
+      "url": "https://design.gitlab.com/components/toggle",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/GVCkXmgVG3hlJGHPtXdmacCzc6AaAS5Ycyexfgmfw2Q_Z2auEJr.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "PatternFly",
+      "url": "https://www.patternfly.org/components/switch",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Open source",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/npxGpB6abBCTrXLecAgcO9WT8i99Y_65r0ESB1ELYSA_1ppuxc.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Polaris",
+      "url": "https://shopify.dev/docs/api/app-home/web-components/forms/switch",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/KGGk8YOG3ZdsSnNhbJzNQXCbDMnQQTxhWcd409ILAR4_1mGNkk.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Porsche Design System",
+      "url": "https://designsystem.porsche.com/v3/components/switch/examples",
+      "tech": [
+        "Web Components",
+        "Angular",
+        "React",
+        "Vue"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/bDXmr2zNjPFyXM_qLnFsl01vDtfzSnq9xwaJWZC22lE_ZTr7o3.webp"
+    },
+    {
+      "name": "Toggle switch",
+      "design_system": "Primer",
+      "url": "https://primer.style/design/components/toggle-switch",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/mxBNLnFOrzxU421UkCYs_YkDNxZSL7RRMbA2P_NGPzA_ZqU1xz.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "Quasar Framework",
+      "url": "https://quasar.dev/vue-components/toggle",
+      "tech": [
+        "Vue"
+      ],
+      "features": [
+        "Accessibility issues",
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/L9wKiZg-mKPdxcxP3Av56bPSsnobGIciTZkrNDzcTvg_DaCAr.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Radix Primitives",
+      "url": "https://radix-ui.com/primitives/docs/components/switch",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/_DH75ZTIXu58PTZ-fV9zL6hjXH0gFHr07VL98grepyo_1HA24U.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Red Hat design system",
+      "url": "https://ux.redhat.com/elements/switch/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/lIGUEkWMHHY0rTv12zxLUBy5IX4KqxuDFtusGXouQfo_2796YH.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Ruter Components",
+      "url": "https://components.ruter.as/#/Components/Forms/Switch",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/HdYvollmLSKScGMQUukEJ4k-cr9hI75TS5si6oLG-Xs_ZlzESr.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Sainsbury's Design System",
+      "url": "https://design-systems.sainsburys.co.uk/components/switch/",
+      "tech": [
+        "React",
+        "Sass"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Code examples",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/W_hMi-WhN3zdsYTTRM-KBRKVi4DjKaTMguFbDljP3_0_Z1s9ep0.webp"
+    },
+    {
+      "name": "Slide toggle",
+      "design_system": "SEB Design Library",
+      "url": "https://designlibrary.sebgroup.com/components/slide-toggle/",
+      "tech": [
+        "Sass",
+        "React",
+        "Angular"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines"
+      ],
+      "image": "assets/gallery/DVYR5k_Dtb8kNrn-w-CZ0q-DTda0xCdD-6D2_-4q89I_Z27g931.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Seeds",
+      "url": "https://sproutsocial.com/seeds/components/switch",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/FiqbSa59ZVoVQwFPoR4QvXUe56GLQn6K5VNjdSysvH4_P4gEE.webp"
+    },
+    {
+      "name": "Slide Toggle",
+      "design_system": "Seek style guide",
+      "url": "https://seek-oss.github.io/seek-style-guide/slidetoggle",
+      "tech": [
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/jY0da3gcrwFz-xjUkCNPJwfL3R4bRmZMsEK-Bee8QFQ_Z2cmF7v.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "shadcn/ui",
+      "url": "https://ui.shadcn.com/docs/components/switch",
+      "tech": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/ojedPDJ1UCjuSuhIQHJUhbiTytyhu8VZaxLzMDEXy-M_ZgSr6n.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Shoelace",
+      "url": "https://shoelace.style/components/switch",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Code examples",
+        "Open source"
+      ],
+      "image": "assets/gallery/wzsl9dWOatjClhOW2hlEuDkH4ckvtrIAMYPx9ZSXZc8_Z1MokdI.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Spectrum",
+      "url": "https://spectrum.adobe.com/page/switch/",
+      "tech": [
+        "CSS",
+        "Web Components",
+        "React"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Tone of voice",
+        "Open source"
+      ],
+      "image": "assets/gallery/EuR-MuyQs-gQCt3Gdsmwv31ykKWOo4pE9SBtBA1UiuU_EFH0X.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/switch",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/4ovvNXP43FT4sGdhCrx-v1ALQbrqGxPkRE3aVLnWy50_ZsVdmP.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "SubZero",
+      "url": "https://www.subzero.axis.bank.in/components/toggle",
+      "tech": [
+        "false"
+      ],
+      "features": [
+        "Accessibility issues"
+      ],
+      "image": "assets/gallery/03mJxi5J5nqeNy9wGyb1t99v2fyCztJ6Fn_gCw4WCPE_1f28mI.webp"
+    },
+    {
+      "name": "Toggle",
+      "design_system": "uStyle",
+      "url": "https://ustyle.guide/pattern-library/forms.html#toggle",
+      "tech": [
+        "Sass"
+      ],
+      "features": [
+        "Tone of voice",
+        "Code examples",
+        "Usage guidelines",
+        "Open source",
+        "Unmaintained"
+      ],
+      "image": "assets/gallery/BVl4hEHZEAehFeMocGVW5SEdHSQl0WH-8Mn3NwIUr-E_GBdQI.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Visa Product Design System",
+      "url": "https://design.visa.com/components/switch/",
+      "tech": [
+        "Angular",
+        "React",
+        "CSS",
+        "Mobile"
+      ],
+      "features": [
+        "Code examples",
+        "Usage guidelines",
+        "Accessibility",
+        "Open source"
+      ],
+      "image": "assets/gallery/YS_bnkwOn3c-w8S-8nqDvCnwrDIIpzdJdLcW1jkcFzc_20xSIq.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Web Awesome",
+      "url": "https://webawesome.com/docs/components/switch/",
+      "tech": [
+        "Web Components"
+      ],
+      "features": [
+        "Open source",
+        "Code examples"
+      ],
+      "image": "assets/gallery/huJnugt67wYBZpqTJUqUKB1fb2tkuUzN_4Irz7vqa6Y_Z264AX6.webp"
+    },
+    {
+      "name": "Switch",
+      "design_system": "Wise Design",
+      "url": "https://wise.design/components/switch",
+      "tech": [
+        "Mobile"
+      ],
+      "features": [
+        "Usage guidelines",
+        "Tone of voice"
+      ],
+      "image": "assets/gallery/ERBrDa14QbxwymN403cb20RLl9-V0P4VW9qF_NkkiWA_ZjIh9w.webp"
+    }
+  ],
+  "crawled_at": "2026-11-25"
+}

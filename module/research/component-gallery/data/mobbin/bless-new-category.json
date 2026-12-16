@@ -1,0 +1,47 @@
+{
+  "slug": "bless-new-category",
+  "app": "bless.",
+  "flow": "Creating a new category",
+  "platform": "ios",
+  "query": "expense tracker creating a custom category",
+  "url": "https://mobbin.com/flows/510404e3-207c-44aa-a0ea-5b8387401ad3",
+  "screen_count": 7,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Lưới danh mục, ô \"+\" cuối lưới để thêm",
+      "image": "assets/mobbin/bless-new-category-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Form thêm: ô biểu tượng \"?\", ô \"Category name\" kèm ví dụ, lưới biểu tượng theo nhóm; SAVE mờ",
+      "image": "assets/mobbin/bless-new-category-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Đã gõ tên \"Body care\": SAVE sáng lên",
+      "image": "assets/mobbin/bless-new-category-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Đã chọn biểu tượng: xem trước hiện ở ô trên cùng",
+      "image": "assets/mobbin/bless-new-category-4.jpg"
+    },
+    {
+      "position": 5,
+      "caption": "Cuộn lưới biểu tượng: nhóm \"Office & School\"",
+      "image": "assets/mobbin/bless-new-category-5.jpg"
+    },
+    {
+      "position": 6,
+      "caption": "Chế độ sửa sau khi lưu: \"Body care\" đã ở cuối lưới, mỗi ô có nút \"⋯\"; nhãn \"HIDDEN\" ở đáy",
+      "image": "assets/mobbin/bless-new-category-6.jpg"
+    },
+    {
+      "position": 7,
+      "caption": "Lưới sau khi lưu: \"Body care\" được thêm vào cuối",
+      "image": "assets/mobbin/bless-new-category-7.jpg"
+    }
+  ]
+}

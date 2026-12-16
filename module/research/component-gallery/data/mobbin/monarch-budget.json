@@ -1,0 +1,32 @@
+{
+  "slug": "monarch-budget",
+  "app": "Monarch",
+  "flow": "Budget",
+  "platform": "ios",
+  "query": "budgeting app setting a monthly category budget",
+  "url": "https://mobbin.com/flows/cc857e71-901a-427c-a4f2-3f31faa5bc01",
+  "screen_count": 4,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Dashboard: checklist Getting Started, có bước \"Create a budget\"",
+      "image": "assets/mobbin/monarch-budget-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Budget tháng: banner đỏ \"Left to budget -$1,250\"; Summary: thanh tiến độ, \"$5 spent\", \"$995 remaining\"",
+      "image": "assets/mobbin/monarch-budget-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Danh sách theo nhóm: ô budget nhập ngay trên dòng, cột Remaining dạng pill xanh; \"Show 19 unbudgeted\"",
+      "image": "assets/mobbin/monarch-budget-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Cuộn tiếp: nhóm Non-Monthly (Travel & Vacation ô $0, pill có icon lặp), \"Show 11 unbudgeted\"; mục Contributions › Goals, Other debt $0",
+      "image": "assets/mobbin/monarch-budget-4.jpg"
+    }
+  ]
+}

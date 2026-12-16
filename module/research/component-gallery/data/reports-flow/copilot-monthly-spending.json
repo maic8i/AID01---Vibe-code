@@ -1,0 +1,194 @@
+{
+  "slug": "copilot-monthly-spending",
+  "updated": "2026-11-25",
+  "purpose": "Xem tổng chi tháng so với ngân sách và từng danh mục đã vượt hay còn.",
+  "summary": "Dashboard có hàng vòng tiến độ theo danh mục, dưới mỗi vòng ghi \"$N over\" (đỏ) hoặc \"$N left\" (cam/xanh). Màn Monthly spending có cột tháng vượt tô đỏ trên đường hạn mức và bảng SPENT / BUDGET / OVER|UNDER. Có 3 mức màu nhưng nhãn chữ chỉ 2 (left/over), không thấy \"Còn {n} ngày\" hay chỗ đặt hạn mức.",
+  "steps": [
+    {
+      "step": "Dashboard",
+      "screen": 1,
+      "note": "\"$577 left\" out of $2,927 budgeted; đường chi có nhãn \"$99 under\"; BUDGETS: 5 vòng tiến độ."
+    },
+    {
+      "step": "Monthly spending",
+      "screen": 2,
+      "note": "$4,279.87 spent, \"$1,353 over\" chấm đỏ; cột tháng, đường $2,927; Monthly metrics theo danh mục."
+    }
+  ],
+  "states": [
+    {
+      "state": "BINH_THUONG (vòng xanh, \"left\")",
+      "value": "1"
+    },
+    {
+      "state": "SAP_VUOT (vòng cam gần đầy, \"left\")",
+      "value": "1"
+    },
+    {
+      "state": "DA_VUOT (vòng đỏ, \"over\")",
+      "value": "1, 2"
+    },
+    {
+      "state": "Nhãn chữ \"Sắp vượt\"",
+      "value": "—"
+    },
+    {
+      "state": "\"Còn {n} ngày\"",
+      "value": "—"
+    },
+    {
+      "state": "Đặt / sửa hạn mức (SCR-08)",
+      "value": "?"
+    },
+    {
+      "state": "Màn trống MSG-13",
+      "value": "?"
+    },
+    {
+      "state": "Banner cảnh báo MSG-15/16",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Tiến độ danh mục",
+      "value": "Vòng tròn quanh emoji danh mục, màu đỏ / cam / xanh",
+      "ev": [
+        "copilot-monthly-spending:1",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "name": "Còn / vượt",
+      "value": "Số tiền + chữ \"left\" hoặc \"over\" dưới mỗi vòng",
+      "ev": [
+        "copilot-monthly-spending:1"
+      ]
+    },
+    {
+      "name": "Tổng tháng",
+      "value": "\"$577 left\" / \"out of $2,927 budgeted\"; nhãn \"$99 under\" trên đường chi",
+      "ev": [
+        "copilot-monthly-spending:1"
+      ]
+    },
+    {
+      "name": "Lịch sử theo tháng",
+      "value": "Cột từng tháng, cột vượt tô đỏ, đường hạn mức có nhãn $2,927",
+      "ev": [
+        "copilot-monthly-spending:2"
+      ]
+    },
+    {
+      "name": "Bảng theo danh mục",
+      "value": "SPENT / BUDGET / OVER hoặc UNDER, số vượt có chấm đỏ",
+      "ev": [
+        "copilot-monthly-spending:2"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Mỗi vòng có chữ \"over\" hoặc \"left\" ngay dưới số tiền, không chỉ dựa vào màu đỏ. Khớp \"Còn {số tiền}\" / \"Vượt {số tiền}\" (SRS 4.1, PRD US2.2 AC03).",
+      "ev": [
+        "copilot-monthly-spending:1"
+      ]
+    },
+    {
+      "text": "Có 3 mức màu: xanh (còn nhiều), cam (vòng gần đầy, ví dụ $1.52 left), đỏ (vượt). Gần với BINH_THUONG / SAP_VUOT / DA_VUOT của BR-18; ngưỡng đổi màu không thấy trong ảnh.",
+      "ev": [
+        "copilot-monthly-spending:1"
+      ]
+    },
+    {
+      "text": "Vòng vượt tô đầy đỏ và nằm đầu hàng (2 vòng over đứng trước 3 vòng left), gần với sắp xếp theo tiến độ của SCR-07; chỉ 5 mục nên chưa chắc là quy tắc.",
+      "ev": [
+        "copilot-monthly-spending:1"
+      ]
+    },
+    {
+      "text": "Bảng tháng ghi đủ đã chi, hạn mức và phần chênh cho từng danh mục, khớp SCR-07 #2 \"{đã chi} / {hạn mức}\".",
+      "ev": [
+        "copilot-monthly-spending:2"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Cam (gần vượt) và xanh (bình thường) cùng chữ \"left\"; chỉ màu phân biệt. PRD US2.2 AC02 cần nhãn chữ \"Sắp vượt\" ở mốc 80%.",
+      "ev": [
+        "copilot-monthly-spending:1",
+        "component:badge"
+      ]
+    },
+    {
+      "text": "Màn tháng dùng chấm đỏ nhỏ cạnh số làm cảnh báo vượt; người mù màu đỏ–xanh khó phân biệt cột đỏ với cột xanh. Gợi ý thêm nhãn \"Đã vượt\" (không phải từ nguồn).",
+      "ev": [
+        "copilot-monthly-spending:2"
+      ]
+    },
+    {
+      "text": "Không thấy \"Còn {n} ngày\" ở cả hai màn (SCR-07 #1).",
+      "ev": [
+        "copilot-monthly-spending:1",
+        "copilot-monthly-spending:2"
+      ]
+    },
+    {
+      "text": "Vòng tròn chỉ có emoji, không có tên danh mục; phải đoán danh mục từ hình. SCR-07 #2 cần biểu tượng + tên.",
+      "ev": [
+        "copilot-monthly-spending:1"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Còn lại",
+      "value": "$N left"
+    },
+    {
+      "concept": "Vượt",
+      "value": "$N over"
+    },
+    {
+      "concept": "Dưới hạn mức (tổng)",
+      "value": "$N under / UNDER"
+    },
+    {
+      "concept": "Hạn mức",
+      "value": "budgeted / BUDGET"
+    },
+    {
+      "concept": "Đã chi",
+      "value": "SPENT"
+    },
+    {
+      "concept": "Mục",
+      "value": "BUDGETS · MONTHLY SPENDING · MONTHLY METRICS"
+    }
+  ],
+  "naming_note": "left / over / under tương ứng Còn / Vượt; không có từ cho \"Sắp vượt\".",
+  "a11y": [
+    {
+      "text": "Có chữ \"over\" / \"left\" dưới vòng tiến độ, ngoài màu.",
+      "ev": [
+        "copilot-monthly-spending:1"
+      ]
+    },
+    {
+      "text": "Vòng danh mục chỉ có emoji, không tên: khó đọc bằng screen reader nếu không có label riêng.",
+      "ev": [
+        "copilot-monthly-spending:1"
+      ]
+    },
+    {
+      "text": "Cột vượt chỉ khác bằng màu đỏ; chấm đỏ cạnh số không có chữ.",
+      "ev": [
+        "copilot-monthly-spending:2"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Flow chỉ 2 màn xem: không có bước đặt / sửa / xoá hạn mức (SCR-08, BR-20, MSG-14), màn trống (MSG-13), cảnh báo khi ghi giao dịch (MSG-15/16), chọn tháng. Không biết ngưỡng % đổi sang cam. Bảng Monthly metrics không xếp theo tiến độ hay không chưa rõ (Household > Rent > Home > Utilities theo số vượt, nhưng chỉ thấy 4 dòng)."
+}

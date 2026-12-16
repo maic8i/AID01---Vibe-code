@@ -1,0 +1,129 @@
+{
+  "slug": "ynab-edit-transaction",
+  "updated": "2026-11-25",
+  "states_legend": "Số = màn thấy state đó · — = thấy màn nhưng không có · ? = flow không chụp tới",
+  "sources": {},
+  "purpose": "Chạm vào giao dịch trong sổ để sửa hoặc xoá.",
+  "summary": "Chạm dòng mở lại chính form thêm, điền sẵn dữ liệu (đúng SCR-02 chế độ sửa): segmented Outflow/Inflow, số tiền lớn đổi màu, mọi trường sửa được; \"Delete Transaction\" đỏ ở cuối form + Save nổi. Không thấy thông báo khi đổi sang tháng khác (MSG-08) hay Hoàn tác sau khi xoá.",
+  "steps": [
+    {
+      "step": "Chạm giao dịch trong sổ",
+      "screen": 1,
+      "note": ""
+    },
+    {
+      "step": "Form sửa điền sẵn",
+      "screen": 2,
+      "note": "Cùng bố cục form thêm"
+    },
+    {
+      "step": "Lưu hoặc xoá",
+      "screen": 3,
+      "note": "Delete ở cuối, Save nổi"
+    }
+  ],
+  "states": [
+    {
+      "state": "Form chế độ sửa (điền sẵn)",
+      "value": "2"
+    },
+    {
+      "state": "Nút Xoá chỉ ở chế độ sửa",
+      "value": "3"
+    },
+    {
+      "state": "Đổi ngày sang tháng khác (MSG-08)",
+      "value": "?"
+    },
+    {
+      "state": "Hỏi bỏ thay đổi khi Cancel",
+      "value": "?"
+    },
+    {
+      "state": "Sau khi lưu / xoá",
+      "value": "?"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Thêm = sửa",
+      "value": "Một form cho cả hai chế độ",
+      "ev": [
+        "ynab-edit-transaction:2"
+      ]
+    },
+    {
+      "name": "Chi/Thu",
+      "value": "Segmented − Outflow / + Inflow",
+      "ev": [
+        "ynab-edit-transaction:2",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "name": "Xoá",
+      "value": "Nút chữ đỏ cuối form",
+      "ev": [
+        "ynab-edit-transaction:3",
+        "component:button"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Dùng lại form thêm cho chế độ sửa, dữ liệu điền sẵn, sửa được mọi trường — khớp US3.1 AC01 và SCR-02 chế độ sửa.",
+      "ev": [
+        "ynab-edit-transaction:2"
+      ]
+    },
+    {
+      "text": "Số tiền chi màu đỏ kèm dấu \"−\", segmented ghi cả dấu (− Outflow / + Inflow): không chỉ dựa vào màu.",
+      "ev": [
+        "ynab-edit-transaction:2"
+      ]
+    },
+    {
+      "text": "\"Delete Transaction\" tách riêng ở cuối, màu đỏ, xa nút Save — khớp SCR-02 #8 (Xoá chỉ ở chế độ sửa).",
+      "ev": [
+        "ynab-edit-transaction:3"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Save nổi đè lên nội dung cuối form; khi cuộn có thể che trường cuối.",
+      "ev": [
+        "ynab-edit-transaction:3"
+      ]
+    },
+    {
+      "text": "Nhiều trường ngoài phạm vi TN01 (Account, Cleared, Flag, Repeat) làm form dài; TN01 không có nhiều ví, định kỳ (PRD 3.2).",
+      "ev": [
+        "ynab-edit-transaction:2"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Màn sửa",
+      "value": "Transaction"
+    },
+    {
+      "concept": "Chi / Thu",
+      "value": "Outflow / Inflow"
+    },
+    {
+      "concept": "Xoá",
+      "value": "Delete Transaction"
+    }
+  ],
+  "a11y": [
+    {
+      "text": "Segmented có ký hiệu − / + kèm chữ, số tiền có dấu: phân biệt chi/thu không cần màu.",
+      "ev": [
+        "ynab-edit-transaction:2"
+      ]
+    }
+  ],
+  "not_covered": "Không chụp: sau khi Save (toast?), đổi ngày sang tháng khác (MSG-08), Cancel khi đã sửa (MSG-03), xác nhận / Hoàn tác khi xoá."
+}

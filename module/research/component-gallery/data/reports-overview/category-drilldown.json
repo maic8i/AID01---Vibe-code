@@ -1,0 +1,75 @@
+{
+  "slug": "category-drilldown",
+  "flow": "Truy chi tiết danh mục (TN03 · UC2)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "copilot-category-detail",
+    "origin-category-detail"
+  ],
+  "summary": "Cả hai mở chi tiết danh mục dạng sheet từ danh sách báo cáo. Copilot có tổng chi + \"$X over\" và giao dịch nhóm theo tháng; Origin có dải cột theo tháng và \"Set a budget\" khi chưa có ngân sách. Không app nào có \"{n} giao dịch\" và chênh lệch so với tháng trước như SCR-10 #2.",
+  "common_good": [
+    {
+      "text": "Chạm danh mục mở sheet chi tiết, không rời màn báo cáo.",
+      "ev": [
+        "copilot-category-detail:2",
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "text": "Có biểu đồ cột theo tháng để thấy tháng này so với các tháng trước.",
+      "ev": [
+        "copilot-category-detail:2",
+        "origin-category-detail:2"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không có số giao dịch và chênh lệch so với tháng trước ở đầu sheet (SCR-10 #2).",
+      "ev": [
+        "copilot-category-detail:2",
+        "origin-category-detail:2"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Tổng + trạng thái ngân sách",
+      "better": "copilot-category-detail",
+      "text": "Copilot: \"$1,309.40\" + \"$1,159 over\" (chữ). Origin: không có tổng ở header, chỉ \"Set a budget\".",
+      "ev": [
+        "copilot-category-detail:2",
+        "origin-category-detail:2"
+      ]
+    },
+    {
+      "aspect": "Giao dịch nhóm theo ngày/tháng",
+      "better": "copilot-category-detail",
+      "text": "Copilot nhóm theo tháng; Origin danh sách phẳng, sắp NEWEST.",
+      "ev": [
+        "copilot-category-detail:3",
+        "origin-category-detail:2"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "SCR-10 dạng sheet: header tên + tháng, thẻ tổng + \"{n} giao dịch\" + chênh lệch, thanh ngân sách nếu có (UC-08 A3), list nhóm theo ngày.",
+      "ev": [
+        "copilot-category-detail:2",
+        "copilot-category-detail:3",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "text": "Bỏ biểu đồ nhiều tháng và số liệu năm (ngoài phạm vi PRD 3.2).",
+      "ev": [
+        "copilot-category-detail:2",
+        "origin-category-detail:2"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ report flow và SRS TN03; không phải từ nguồn.",
+  "not_covered": "Không flow nào chụp: chạm giao dịch → sửa → quay lại báo cáo cập nhật (BR-28), xoá hết giao dịch tự về SCR-09 (UC-08 A2)."
+}

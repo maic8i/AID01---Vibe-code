@@ -1,0 +1,85 @@
+{
+  "slug": "export-errors",
+  "flow": "Xử lý khi có sự cố (TN04 · US1.3)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "bluesky-export-data",
+    "finch-export-data",
+    "craft-export-document"
+  ],
+  "summary": "Mobbin không có flow nào chụp màn lỗi xuất file (MSG-23 hết dung lượng, MSG-24 Thử lại). Ba flow dưới chỉ phủ phần \"đang tạo file\" của US1.3: Bluesky và Finch đổi nút sang vòng xoay để chặn bấm lại; Craft có hộp tiến trình có số + nút huỷ. Finch có câu cảnh báo trước khi xuất, cùng mục đích MSG-26.",
+  "common_good": [
+    {
+      "text": "Khi đang tạo file, nút xuất bị thay bằng trạng thái loading — không bấm lần hai được (US1.3 AC01).",
+      "ev": [
+        "bluesky-export-data:3",
+        "finch-export-data:3",
+        "craft-export-document:2"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không chụp được lỗi tạo file hay nút Thử lại (US1.3 AC02).",
+      "ev": [
+        "bluesky-export-data:3",
+        "finch-export-data:3",
+        "craft-export-document:2"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Tiến trình đọc được bằng chữ",
+      "better": "craft-export-document",
+      "text": "Craft \"Exporting… Item 4 of Total 5\"; Bluesky và Finch chỉ vòng xoay.",
+      "ev": [
+        "craft-export-document:2",
+        "bluesky-export-data:3",
+        "finch-export-data:3"
+      ]
+    },
+    {
+      "aspect": "Huỷ khi đang tạo",
+      "better": "craft-export-document",
+      "text": "Craft có nút ×; Bluesky, Finch không thấy.",
+      "ev": [
+        "craft-export-document:2"
+      ]
+    },
+    {
+      "aspect": "Cảnh báo trước khi xuất",
+      "better": "finch-export-data",
+      "text": "Finch: \"Warning: This is not a backup file…\" — kiểu MSG-26.",
+      "ev": [
+        "finch-export-data:2"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Nút \"Xuất CSV\" ở trạng thái loading kèm chữ \"Đang tạo file…\" (aria-live polite), khoá chip/segmented/ngày như Carbon InlineLoading.",
+      "ev": [
+        "bluesky-export-data:3",
+        "component:spinner",
+        "component:button"
+      ]
+    },
+    {
+      "text": "MSG-23/24 tự thiết kế: dialog 2 nút [Thử lại] [Đóng], giữ nguyên lựa chọn (US1.3 AC02).",
+      "ev": [
+        "component:modal"
+      ]
+    },
+    {
+      "text": "MSG-26 một lần duy nhất trước lần xuất đầu tiên, nội dung nói về dữ liệu nhạy cảm (khác Finch hiện mọi lần).",
+      "ev": [
+        "finch-export-data:2",
+        "component:modal"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình; không phải từ nguồn. Phần lỗi chưa có ví dụ trên Mobbin.",
+  "not_covered": "Đã tìm 3 lượt (\"export failed error try again\", \"not enough storage space error alert\", \"export data file save to files share sheet\"): không có màn lỗi xuất file. MSG-23, MSG-24, E4 (xuống nền khi đang tạo) phải tự thiết kế."
+}

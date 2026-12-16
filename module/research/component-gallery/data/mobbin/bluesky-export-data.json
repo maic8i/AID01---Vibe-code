@@ -1,0 +1,37 @@
+{
+  "slug": "bluesky-export-data",
+  "app": "Bluesky Social",
+  "flow": "Exporting data",
+  "platform": "ios",
+  "query": "export data file save to files share sheet",
+  "url": "https://mobbin.com/flows/017b9b79-68ce-438f-b7b2-0ecce40cba1e",
+  "screen_count": 5,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Account: dòng \"Export my data\" giữa các mục tài khoản",
+      "image": "assets/mobbin/bluesky-export-data-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet \"Export My Data\": giải thích nội dung file (CAR file, không gồm ảnh và dữ liệu riêng tư) + nút \"Download CAR file\"; ghi chú beta",
+      "image": "assets/mobbin/bluesky-export-data-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Nút đổi sang \"Download CAR file\" mờ kèm vòng xoay (đang tạo file)",
+      "image": "assets/mobbin/bluesky-export-data-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Share sheet: file \"repo\", 16 KB; AirDrop, Mail, Notes, Journal; Copy, New Quick Note, Save to Files",
+      "image": "assets/mobbin/bluesky-export-data-4.jpg"
+    },
+    {
+      "position": 5,
+      "caption": "Về Account: toast trên đầu \"File saved successfully!\" có icon tích",
+      "image": "assets/mobbin/bluesky-export-data-5.jpg"
+    }
+  ]
+}

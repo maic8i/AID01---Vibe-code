@@ -1,0 +1,99 @@
+{
+  "slug": "budget",
+  "flow": "Ngân sách tháng (TN02 · UC2)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "rocket-money-add-budget",
+    "copilot-monthly-spending",
+    "monarch-budget",
+    "n26-monthly-budget"
+  ],
+  "summary": "Rocket Money gần SRS nhất: chọn danh mục chưa có ngân sách, mức trung bình điền sẵn, toast, \"$X left\" / \"$X over\". Copilot cho cách xem nhanh nhiều danh mục bằng vòng tiến độ + chữ over/left. Monarch nhập hạn mức ngay trên dòng; N26 chỉ có ngân sách tổng (ngoài phạm vi). Không app nào có nhãn \"Sắp vượt\" 80% hay banner cảnh báo khi lưu giao dịch.",
+  "common_good": [
+    {
+      "text": "Còn lại / đã chi hiển thị bằng số kèm thanh hoặc vòng tiến độ.",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "copilot-monthly-spending:1",
+        "monarch-budget:2"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không có nhãn chữ cho mức \"sắp vượt\"; mức này (nếu có) chỉ phân biệt bằng màu.",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "copilot-monthly-spending:1",
+        "monarch-budget:3"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Gợi ý hạn mức",
+      "better": "rocket-money-add-budget",
+      "text": "Rocket Money hiện \"$X Average\" mỗi danh mục và điền sẵn; N26 chỉ là dòng chữ TB 3 tháng; Monarch không thấy gợi ý. SRS muốn chip chạm để dùng, làm tròn 50.000 ₫.",
+      "ev": [
+        "rocket-money-add-budget:2",
+        "rocket-money-add-budget:3",
+        "n26-monthly-budget:2",
+        "monarch-budget:3"
+      ]
+    },
+    {
+      "aspect": "Phạm vi ngân sách",
+      "better": "rocket-money-add-budget",
+      "text": "Rocket Money, Copilot, Monarch theo danh mục; N26 một ngân sách tổng (trái BR-17).",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "n26-monthly-budget:2"
+      ]
+    },
+    {
+      "aspect": "Vượt bằng chữ",
+      "better": "copilot-monthly-spending",
+      "text": "Copilot ghi \"over\" dưới từng vòng, vòng đỏ; Rocket Money ghi \"$104 over\" nhưng vòng vẫn xanh, chỉ thêm chấm cam.",
+      "ev": [
+        "copilot-monthly-spending:1",
+        "rocket-money-add-budget:6"
+      ]
+    },
+    {
+      "aspect": "Nhập hạn mức",
+      "better": null,
+      "text": "Monarch nhập inline (nhanh, nhưng không chỗ cho chip gợi ý / Xoá); Rocket Money sheet riêng với −/+ và biểu đồ kéo.",
+      "ev": [
+        "monarch-budget:3",
+        "rocket-money-add-budget:4"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "SCR-08 là sheet riêng: danh mục chọn từ danh sách chưa có ngân sách, ô số, chip \"Tháng trước bạn chi …\" chạm để điền, ghi chú lặp hằng tháng, Lưu.",
+      "ev": [
+        "rocket-money-add-budget:2",
+        "rocket-money-add-budget:3"
+      ]
+    },
+    {
+      "text": "Thẻ SCR-07: thanh tiến độ + \"Còn/Vượt {số tiền}\" + nhãn trạng thái chữ ở cả 80% lẫn 100%; sắp theo tiến độ giảm dần.",
+      "ev": [
+        "copilot-monthly-spending:1",
+        "rocket-money-add-budget:6",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "text": "Lưu xong: toast xác nhận như Rocket Money.",
+      "ev": [
+        "rocket-money-add-budget:5",
+        "component:toast"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ bốn report flow và SRS TN02, không phải từ nguồn.",
+  "not_covered": "Không flow nào chụp: banner MSG-15/16 sau khi lưu giao dịch, xoá ngân sách MSG-14, tháng đã qua chỉ đọc, ghi chú lặp hằng tháng, lỗi nhập hạn mức ≤ 0."
+}

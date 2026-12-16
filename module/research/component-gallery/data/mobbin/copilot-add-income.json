@@ -1,0 +1,32 @@
+{
+  "slug": "copilot-add-income",
+  "app": "Copilot",
+  "flow": "Adding income",
+  "platform": "ios",
+  "query": "expense tracker app adding income",
+  "url": "https://mobbin.com/flows/7ae0a9ee-b089-4593-894d-e28b0ee9b6f0",
+  "screen_count": 4,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Sổ giao dịch (tab Transactions), nút + nổi góc dưới phải",
+      "image": "assets/mobbin/copilot-add-income-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet thêm giao dịch: tab Regular / Income / Transfer, đang ở Income; tên giao dịch + $0.00, bàn phím chữ",
+      "image": "assets/mobbin/copilot-add-income-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Đã nhập tên \"Cash\", số tiền $10 màu xanh; keypad số, toggle Expense / Income dưới nút Save",
+      "image": "assets/mobbin/copilot-add-income-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Sau lưu: về sổ, \"Cash $10.00\" xanh ở nhóm TODAY",
+      "image": "assets/mobbin/copilot-add-income-4.jpg"
+    }
+  ]
+}

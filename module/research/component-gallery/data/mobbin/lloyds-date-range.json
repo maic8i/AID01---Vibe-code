@@ -1,0 +1,32 @@
+{
+  "slug": "lloyds-date-range",
+  "app": "Lloyds Mobile Banking",
+  "flow": "Editing a date range",
+  "platform": "ios",
+  "query": "switch month in spending report previous next month",
+  "url": "https://mobbin.com/flows/09b7e7eb-6596-4364-8c2e-75068077e244",
+  "screen_count": 4,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Spending insights kỳ \"23 Jul - 29 Jul\": nút ‹ bên trái, nút › mờ (kỳ hiện tại), icon lịch góc phải; tab Categories / Retailers & payees / Payment types; \"Total spent £305.43\"; chip \"↓ £4,556 less than the previous 7 days\"; danh mục kèm \"{n} transactions\" và số tiền",
+      "image": "assets/mobbin/lloyds-date-range-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Sheet \"Edit date range\": radio Calendar month, Custom monthly cycle, The last 30 days, The last 7 days (đang chọn), One-off date range; nút Save",
+      "image": "assets/mobbin/lloyds-date-range-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Chọn \"Calendar month\"",
+      "image": "assets/mobbin/lloyds-date-range-3.jpg"
+    },
+    {
+      "position": 4,
+      "caption": "Về Spending insights: kỳ \"July\", nút › vẫn mờ; thẻ \"Paid in and spent\" 2 cột: Total paid in + £6,076.53, Total spent £5,869.82",
+      "image": "assets/mobbin/lloyds-date-range-4.jpg"
+    }
+  ]
+}

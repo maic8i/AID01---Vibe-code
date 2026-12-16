@@ -1,0 +1,161 @@
+{
+  "slug": "buddy-search-transaction",
+  "updated": "2026-11-25",
+  "purpose": "Tìm giao dịch theo từ khoá trong sổ giao dịch.",
+  "summary": "Sổ theo tháng có MonthSwitcher, ô Income/Expenses/Balance, nhóm theo ngày kèm tổng. Bấm kính lúp: ô tìm thay MonthSwitcher; có kết quả thì hiện \"4 transactions · −$415\" và ngày trên từng dòng. Khớp gần đúng SCR-03 + BR-36 của TN01.",
+  "steps": [
+    {
+      "step": "Sổ theo tháng",
+      "screen": 1,
+      "note": "December 2023 · 11 transactions; Income $3,000 / Expenses $1,500 / Balance $1,500; nhóm Today −$500; FAB +."
+    },
+    {
+      "step": "Mở tìm kiếm",
+      "screen": 2,
+      "note": "Ô Search transactions thay vị trí MonthSwitcher, bàn phím mở."
+    },
+    {
+      "step": "Có kết quả",
+      "screen": 3,
+      "note": "\"Gift\" → 4 transactions −$415; mỗi dòng có ngày; nút xoá chữ."
+    }
+  ],
+  "states": [
+    {
+      "state": "Sổ theo tháng",
+      "value": "1"
+    },
+    {
+      "state": "Ô tìm trống, đang focus",
+      "value": "2"
+    },
+    {
+      "state": "Có kết quả",
+      "value": "3"
+    },
+    {
+      "state": "Không có kết quả",
+      "value": "?"
+    },
+    {
+      "state": "Lọc theo loại / danh mục",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Chuyển tháng",
+      "value": "Mũi tên trái/phải quanh tên tháng + số giao dịch",
+      "ev": [
+        "buddy-search-transaction:1"
+      ]
+    },
+    {
+      "name": "Tổng tháng",
+      "value": "3 ô Income / Expenses / Balance",
+      "ev": [
+        "buddy-search-transaction:1"
+      ]
+    },
+    {
+      "name": "Nhóm theo ngày",
+      "value": "Tiêu đề ngày + tổng ngày nối bằng chấm",
+      "ev": [
+        "buddy-search-transaction:1"
+      ]
+    },
+    {
+      "name": "Tìm kiếm",
+      "value": "Ô tìm thay MonthSwitcher; kết quả gộp mọi tháng, dòng tổng số + tổng tiền",
+      "ev": [
+        "buddy-search-transaction:2",
+        "buddy-search-transaction:3"
+      ]
+    },
+    {
+      "name": "Dòng giao dịch",
+      "value": "Icon tròn màu theo danh mục, tên + danh mục, số tiền; khi tìm thêm ngày",
+      "ev": [
+        "buddy-search-transaction:1",
+        "buddy-search-transaction:3"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Có từ khoá thì ô tìm thay MonthSwitcher, kết quả không bị giới hạn trong tháng: đúng BR-36.",
+      "ev": [
+        "buddy-search-transaction:2",
+        "buddy-search-transaction:3"
+      ]
+    },
+    {
+      "text": "Dòng tổng kết quả \"4 transactions · −$415\" ngay trên danh sách (SRS SCR-03 #8).",
+      "ev": [
+        "buddy-search-transaction:3"
+      ]
+    },
+    {
+      "text": "Khi tìm, mỗi dòng thêm ngày vì không còn tiêu đề ngày để dựa vào.",
+      "ev": [
+        "buddy-search-transaction:3"
+      ]
+    },
+    {
+      "text": "Tiêu đề ngày kèm tổng ngày (SRS SCR-03 #2).",
+      "ev": [
+        "buddy-search-transaction:1"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Thu/chi trong danh sách không có dấu, cùng màu đen: không phân biệt được (SRS cần \"+\" cho thu).",
+      "ev": [
+        "buddy-search-transaction:1"
+      ]
+    },
+    {
+      "text": "Ô tìm ẩn sau icon kính lúp ở header, phải bấm mới thấy. Gợi ý ô tìm luôn hiện ở đầu sổ (không phải từ nguồn).",
+      "ev": [
+        "buddy-search-transaction:1"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Tab",
+      "value": "SPENDING / LIST"
+    },
+    {
+      "concept": "Tổng tháng",
+      "value": "INCOME / EXPENSES / BALANCE"
+    },
+    {
+      "concept": "Ô tìm",
+      "value": "Search transactions"
+    },
+    {
+      "concept": "Kết quả",
+      "value": "{n} transactions"
+    }
+  ],
+  "naming_note": "",
+  "a11y": [
+    {
+      "text": "Danh mục có tên chữ dưới tên giao dịch, không chỉ icon màu.",
+      "ev": [
+        "buddy-search-transaction:3"
+      ]
+    },
+    {
+      "text": "Số tiền thu/chi chỉ khác nhau bằng ngữ cảnh, không có ký hiệu.",
+      "ev": [
+        "buddy-search-transaction:1"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp: không có kết quả, bộ lọc loại/danh mục (SRS SCR-03 #7), huỷ tìm kiếm."
+}

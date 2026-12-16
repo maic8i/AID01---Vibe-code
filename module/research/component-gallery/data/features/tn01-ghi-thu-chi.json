@@ -1,0 +1,607 @@
+{
+  "slug": "tn01-ghi-thu-chi",
+  "code": "TN01",
+  "name": "Ghi thu chi",
+  "status": "done",
+  "updated": "2026-11-25",
+  "docs": [
+    "docs/de02-theo-doi-chi-tieu-main/docs/TN01-ghi-thu-chi/PRD.md",
+    "docs/de02-theo-doi-chi-tieu-main/docs/TN01-ghi-thu-chi/SRS.md"
+  ],
+  "summary": "Chọn SCR-02 kiểu \"keypad trên màn\" như GoPay (số tiền trước, \"000\", gợi ý danh mục một chạm), cộng segmented Chi/Thu + toast của Rocket Money và số tiền đổi màu theo loại của Copilot. Cả 3 app đều thiếu các rule SRS bắt buộc: đọc số bằng chữ, Lưu disabled, lỗi vượt giới hạn, Hoàn tác khi xoá, màn trống.",
+  "goals": [
+    {
+      "text": "Ghi một khoản chi ≤ 10 giây từ lúc bấm \"+\".",
+      "src": "PRD 1.3"
+    },
+    {
+      "text": "≥ 3 giao dịch / người dùng hoạt động / ngày.",
+      "src": "PRD 1.3"
+    },
+    {
+      "text": "Sửa, xoá không làm mất dữ liệu ngoài ý muốn.",
+      "src": "PRD 1.3"
+    }
+  ],
+  "scope_in": "Thêm chi/thu (số tiền, danh mục, ngày, ghi chú); keypad có \"000\"; gợi ý danh mục gần đây; sửa, xoá có Hoàn tác 5 giây; Tổng quan tháng; Sổ giao dịch theo ngày, tìm kiếm, lọc. (PRD 3.1)",
+  "scope_out": "Nhiều ví, giao dịch định kỳ, ảnh hoá đơn, nhập từ SMS/ngân hàng. (PRD 3.2)",
+  "stories": [
+    {
+      "id": "US1.1",
+      "text": "Ghi nhanh khoản chi",
+      "ac": "\"+\" mọi tab; keypad bật sẵn; Chi + hôm nay; ngăn nghìn, \"000\"; 4 gợi ý danh mục; Lưu chỉ bật khi số tiền > 0 và có danh mục"
+    },
+    {
+      "id": "US1.2",
+      "text": "Ghi khoản thu",
+      "ac": "Nút chuyển ở đầu màn; thu khác màu và có \"+\""
+    },
+    {
+      "id": "US1.3",
+      "text": "Ghi bù ngày đã qua",
+      "ac": "Hôm nay, Hôm qua, lịch; không chọn ngày tương lai"
+    },
+    {
+      "id": "US2.1",
+      "text": "Tổng quan tháng",
+      "ac": "Thu, chi, còn lại; 5 giao dịch gần nhất; màn trống"
+    },
+    {
+      "id": "US2.2",
+      "text": "Sổ giao dịch",
+      "ac": "Nhóm theo ngày, tổng mỗi ngày; chuyển tháng, không sang tương lai"
+    },
+    {
+      "id": "US3.1",
+      "text": "Sửa",
+      "ac": "Chạm là sửa; đổi sang tháng khác có thông báo"
+    },
+    {
+      "id": "US3.2",
+      "text": "Xoá",
+      "ac": "Vuốt trái hoặc nút Xoá; \"Đã xoá\" + Hoàn tác 5 giây"
+    }
+  ],
+  "overview": [
+    "add-transaction",
+    "transaction-list",
+    "edit-delete-transaction"
+  ],
+  "flows": [
+    "gopay-add-expense",
+    "copilot-add-income",
+    "rocket-money-add-transaction",
+    "buddy-search-transaction",
+    "monarch-delete-transaction",
+    "klarna-insights-empty",
+    "ynab-edit-transaction",
+    "monarch-edit-transaction"
+  ],
+  "direction": [
+    {
+      "text": "PRD đặt ≤ 10 giây và \"số tiền trước tiên\". GoPay mở form là gõ số trên keypad riêng; Copilot số lớn nhưng focus vào tên trước; Rocket Money bắt nhập Name trước.",
+      "src": "PRD 1.3, 4.1",
+      "ev": [
+        "gopay-add-expense:2",
+        "copilot-add-income:2",
+        "rocket-money-add-transaction:2"
+      ]
+    },
+    {
+      "text": "Keypad có \"000\": 350.000 chỉ 4 chạm. SRS yêu cầu đúng phím này; Copilot chỉ có \".\".",
+      "src": "SRS SCR-02 #6",
+      "ev": [
+        "gopay-add-expense:6",
+        "copilot-add-income:3"
+      ]
+    },
+    {
+      "text": "Gợi ý danh mục một chạm + sheet lưới khi cần thêm, giống BR-04 / SCR-04.",
+      "src": "SRS BR-04",
+      "ev": [
+        "gopay-add-expense:2",
+        "gopay-add-expense:10"
+      ]
+    },
+    {
+      "text": "Date picker làm mờ ngày tương lai, giữ viền ở hôm nay: chặn BR-05 mà không cần báo lỗi.",
+      "src": "SRS BR-05",
+      "ev": [
+        "gopay-add-expense:3",
+        "gopay-add-expense:4",
+        "component:datepicker"
+      ]
+    },
+    {
+      "text": "Chi/Thu là một segmented ở đầu form (không 2 bộ chọn như Copilot); chọn Thu thì số tiền đổi màu + \"+\".",
+      "src": "SRS SCR-02 #1, PRD US1.2",
+      "ev": [
+        "rocket-money-add-transaction:2",
+        "copilot-add-income:3",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "text": "Sau lưu về màn trước + toast tóm tắt (= MSG-02), không mở màn chi tiết như GoPay.",
+      "src": "SRS UC-01 bước 7",
+      "ev": [
+        "rocket-money-add-transaction:4",
+        "component:toast"
+      ]
+    },
+    {
+      "text": "Sửa (UC3): chạm dòng mở lại SCR-02 điền sẵn, nút Xoá đỏ cuối form như YNAB; không sửa inline lưu ngay như Monarch vì mất Lưu/Huỷ.",
+      "src": "PRD US3.1, SRS SCR-02 #7–#8",
+      "ev": [
+        "ynab-edit-transaction:2",
+        "ynab-edit-transaction:3",
+        "monarch-edit-transaction:2"
+      ]
+    }
+  ],
+  "skip": [
+    {
+      "text": "Phím + − × ÷ của GoPay: SRS chỉ cần 0–9, \"000\", xoá lùi.",
+      "ev": [
+        "gopay-add-expense:2"
+      ]
+    },
+    {
+      "text": "Ghi chú mở sheet riêng (GoPay): thêm một bước; dùng ô inline.",
+      "ev": [
+        "gopay-add-expense:7"
+      ]
+    },
+    {
+      "text": "Name bắt buộc, 2 nút Save (Rocket Money); focus vào tên khi mở sheet (Copilot).",
+      "ev": [
+        "rocket-money-add-transaction:2",
+        "rocket-money-add-transaction:3",
+        "copilot-add-income:2"
+      ]
+    }
+  ],
+  "srs_map": [
+    {
+      "req": "Segmented Chi/Thu",
+      "src": "SCR-02 #1",
+      "cells": [
+        "— (chỉ có chi)",
+        "màn 2, 3 (2 bộ chọn)",
+        "màn 2"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Số tiền lớn, ngăn nghìn",
+      "src": "BR-01",
+      "cells": [
+        "màn 6",
+        "màn 3",
+        "ô thường, màn 3"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Đọc số bằng chữ",
+      "src": "BR-01",
+      "cells": [
+        "—",
+        "—",
+        "—"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Keypad 0–9 / 000 / xoá lùi",
+      "src": "SCR-02 #6",
+      "cells": [
+        "màn 2 (thừa phép tính)",
+        "màn 3 (\".\" thay \"000\")",
+        "—"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "4 gợi ý danh mục + \"Tất cả\"",
+      "src": "BR-04",
+      "cells": [
+        "3 + More, màn 2",
+        "?",
+        "dropdown, màn 2"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Sheet chọn danh mục",
+      "src": "SCR-04",
+      "cells": [
+        "màn 10",
+        "?",
+        "?"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Ngày mặc định hôm nay, chặn tương lai",
+      "src": "BR-05",
+      "cells": [
+        "màn 2, 3",
+        "màn 2 (chặn: ?)",
+        "màn 2 (chặn: ?)"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Lối tắt Hôm nay / Hôm qua",
+      "src": "AC US1.3",
+      "cells": [
+        "— (chỉ lịch)",
+        "?",
+        "?"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Ghi chú tuỳ chọn ≤ 200",
+      "src": "BR-06",
+      "cells": [
+        "màn 7–8 (đếm ký tự)",
+        "— (có tên, không ghi chú)",
+        "—"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Lưu disabled khi thiếu",
+      "src": "AC05",
+      "cells": [
+        "?",
+        "— (SAVE luôn đậm)",
+        "— (nút lớn luôn đậm)"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Toast sau lưu",
+      "src": "MSG-02",
+      "cells": [
+        "— (mở màn chi tiết)",
+        "— (về sổ, không toast)",
+        "màn 4"
+      ],
+      "group": "add"
+    },
+    {
+      "req": "Thu có dấu \"+\", không chỉ màu",
+      "src": "a11y",
+      "cells": [
+        "?",
+        "— (chỉ màu xanh, màn 4)",
+        "màn 1"
+      ],
+      "group": "add"
+    },
+    {
+      "group": "list",
+      "req": "Nhóm theo ngày + tổng ngày",
+      "src": "SCR-03 #2",
+      "cells": [
+        "màn 1",
+        "màn 2 (ngày + tổng)",
+        "?"
+      ]
+    },
+    {
+      "group": "list",
+      "req": "Chuyển tháng, không sang tương lai",
+      "src": "US2.2",
+      "cells": [
+        "màn 1 (chặn: ?)",
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "list",
+      "req": "Tìm kiếm, ẩn chuyển tháng khi có từ khoá",
+      "src": "BR-36",
+      "cells": [
+        "màn 2, 3",
+        "ô Search màn 2 (kết quả: ?)",
+        "?"
+      ]
+    },
+    {
+      "group": "list",
+      "req": "Dòng tổng kết quả",
+      "src": "SCR-03 #8",
+      "cells": [
+        "màn 3",
+        "?",
+        "?"
+      ]
+    },
+    {
+      "group": "list",
+      "req": "Lọc theo loại / danh mục",
+      "src": "SCR-03 #7",
+      "cells": [
+        "?",
+        "icon lọc màn 2 (nội dung: ?)",
+        "?"
+      ]
+    },
+    {
+      "group": "list",
+      "req": "Vuốt trái để xoá",
+      "src": "US3.2",
+      "cells": [
+        "?",
+        "—",
+        "?"
+      ]
+    },
+    {
+      "group": "list",
+      "req": "Xoá + Hoàn tác 5 giây",
+      "src": "BR-07, MSG-05",
+      "cells": [
+        "?",
+        "— (xoá không thông báo)",
+        "?"
+      ]
+    },
+    {
+      "group": "list",
+      "req": "Màn trống + nút hành động",
+      "src": "MSG-06, MSG-07",
+      "cells": [
+        "?",
+        "?",
+        "màn 2 (không có nút)"
+      ]
+    },
+    {
+      "group": "list",
+      "req": "Thu có dấu \"+\"",
+      "src": "a11y",
+      "cells": [
+        "— (màn 1)",
+        "— (màn 2)",
+        "—"
+      ]
+    },
+    {
+      "group": "edit",
+      "req": "Chạm dòng mở màn sửa, điền sẵn",
+      "src": "US3.1 AC01, UC-02 bước 2",
+      "cells": [
+        "màn 2",
+        "màn 2"
+      ]
+    },
+    {
+      "group": "edit",
+      "req": "Sửa được mọi trường",
+      "src": "US3.1 AC01",
+      "cells": [
+        "màn 2",
+        "màn 2, 3 (inline)"
+      ]
+    },
+    {
+      "group": "edit",
+      "req": "Dùng lại SCR-02 (form thêm)",
+      "src": "SCR-02",
+      "cells": [
+        "màn 2",
+        "— màn chi tiết riêng"
+      ]
+    },
+    {
+      "group": "edit",
+      "req": "Nút Lưu",
+      "src": "SCR-02 #7",
+      "cells": [
+        "Save nổi, màn 3",
+        "— lưu ngay"
+      ]
+    },
+    {
+      "group": "edit",
+      "req": "Nút Xoá chỉ ở chế độ sửa",
+      "src": "SCR-02 #8, US3.2 AC01",
+      "cells": [
+        "màn 3",
+        "?"
+      ]
+    },
+    {
+      "group": "edit",
+      "req": "Đổi tháng → MSG-08",
+      "src": "US3.1 AC02, A4",
+      "cells": [
+        "?",
+        "?"
+      ]
+    }
+  ],
+  "srs_map_legend": "— = thấy màn nhưng không có · ? = flow không chụp tới. Bảng 1: thêm giao dịch. Bảng 2: sổ, xoá, màn trống. Bảng 3: sửa giao dịch.",
+  "components": [
+    {
+      "name": "AmountDisplay",
+      "use": "SCR-02 #2, #2b",
+      "states": "empty (ẩn dòng chữ), filled, error (MSG-01); ngăn nghìn + \"₫\"; đổi màu + \"+\" khi Thu",
+      "ev": [
+        "gopay-add-expense:6",
+        "copilot-add-income:3",
+        "component:text-input"
+      ]
+    },
+    {
+      "name": "TransactionForm (chế độ thêm / sửa)",
+      "use": "SCR-02: một form cho cả thêm và sửa (US3.1)",
+      "states": "thêm (trống), sửa (điền sẵn, có nút Xoá), có thay đổi chưa lưu → MSG-03 khi đóng",
+      "ev": [
+        "ynab-edit-transaction:2",
+        "ynab-edit-transaction:3",
+        "monarch-edit-transaction:2"
+      ]
+    },
+    {
+      "name": "NumericKeypad",
+      "use": "SCR-02 #6",
+      "states": "phím 0–9, \"000\", xoá lùi; pressed; nhãn đọc màn hình; ≥ 44 pt",
+      "ev": [
+        "gopay-add-expense:2",
+        "copilot-add-income:3"
+      ]
+    },
+    {
+      "name": "SegmentedControl",
+      "use": "SCR-02 #1 (Chi/Thu), SCR-03 lọc Loại",
+      "states": "selected / unselected, focus, disabled; fullWidth",
+      "ev": [
+        "rocket-money-add-transaction:2",
+        "ynab-edit-transaction:2",
+        "component:segmented-control"
+      ]
+    },
+    {
+      "name": "CategoryChip + hàng gợi ý",
+      "use": "SCR-02 #3",
+      "states": "Dựng như selectable/filter chip, không phải badge: default, hover, focus, selected (viền + tick, không chỉ màu), disabled. Chip \"Tất cả\" là loại operational (mở sheet). Multi-select ở lọc SCR-03",
+      "ev": [
+        "gopay-add-expense:2",
+        "component:badge"
+      ]
+    },
+    {
+      "name": "CategoryGrid trong BottomSheet",
+      "use": "SCR-04",
+      "states": "item icon + tên; link \"Quản lý danh mục\"; chỉ còn \"Khác\"",
+      "ev": [
+        "gopay-add-expense:10"
+      ]
+    },
+    {
+      "name": "DateField + DatePicker",
+      "use": "SCR-02 #4",
+      "states": "lối tắt Hôm nay / Hôm qua; lịch tháng; ngày tương lai disabled; hôm nay có viền",
+      "ev": [
+        "gopay-add-expense:3",
+        "component:datepicker"
+      ]
+    },
+    {
+      "name": "TextInput (ghi chú)",
+      "use": "SCR-02 #5, tìm kiếm SCR-03",
+      "states": "empty, focus, filled, đếm 200 ký tự",
+      "ev": [
+        "gopay-add-expense:7",
+        "component:text-input"
+      ]
+    },
+    {
+      "name": "Toast / Snackbar",
+      "use": "MSG-02, MSG-08 / MSG-05 + Hoàn tác",
+      "states": "tự đóng; snackbar 1 action, 5 giây; MSG-08 khi sửa đổi sang tháng khác",
+      "ev": [
+        "rocket-money-add-transaction:4",
+        "component:toast"
+      ]
+    },
+    {
+      "name": "TransactionRow",
+      "use": "SCR-01 #3, SCR-03 #3–4",
+      "states": "icon + danh mục, ghi chú 1 dòng, số tiền \"−\"/\"+\"; swiped (lộ Xoá)",
+      "ev": [
+        "rocket-money-add-transaction:1",
+        "copilot-add-income:4",
+        "buddy-search-transaction:3"
+      ]
+    },
+    {
+      "name": "DayHeader",
+      "use": "SCR-03 #2",
+      "states": "\"{thứ}, {dd/mm}\" + tổng chi, thu",
+      "ev": [
+        "copilot-add-income:4",
+        "buddy-search-transaction:1"
+      ]
+    },
+    {
+      "name": "Button",
+      "use": "Lưu, Xoá (chữ đỏ cuối form ở chế độ sửa), \"Ghi khoản đầu tiên\"",
+      "states": "primary, disabled (thiếu số tiền/danh mục), destructive text",
+      "ev": [
+        "ynab-edit-transaction:3",
+        "monarch-delete-transaction:1",
+        "component:button"
+      ]
+    },
+    {
+      "name": "Dialog",
+      "use": "MSG-03 bỏ nhập dở, MSG-04 lưu thất bại",
+      "states": "2 nút [Tiếp tục nhập] [Bỏ]; 1 nút. Không dùng cho xoá (dùng Hoàn tác)",
+      "ev": [
+        "component:modal"
+      ]
+    },
+    {
+      "name": "SearchBar",
+      "use": "SCR-03 #6",
+      "states": "empty, focus, có chữ + nút xoá; có từ khoá thì ẩn MonthSwitcher",
+      "ev": [
+        "buddy-search-transaction:2",
+        "buddy-search-transaction:3",
+        "component:search-input"
+      ]
+    },
+    {
+      "name": "MonthSwitcher + SummaryCard",
+      "use": "SCR-01 #2, SCR-03 #1",
+      "states": "trước/sau, sau disabled ở tháng hiện tại; Thu/Chi/Còn lại, còn lại âm",
+      "ev": [
+        "buddy-search-transaction:1"
+      ]
+    },
+    {
+      "name": "EmptyState",
+      "use": "SCR-01 (MSG-06/07), SCR-03",
+      "states": "tiêu đề + 1 câu + nút \"Ghi khoản đầu tiên\"; giữ khung số 0",
+      "ev": [
+        "klarna-insights-empty:2",
+        "component:empty-state"
+      ]
+    },
+    {
+      "name": "TabBar + FAB \"+\"",
+      "use": "Điều hướng chung",
+      "states": "tab active; FAB ở mọi tab",
+      "ev": [
+        "buddy-search-transaction:1",
+        "copilot-add-income:1"
+      ]
+    }
+  ],
+  "components_note": "Thứ tự build gợi ý (không phải từ nguồn): AmountDisplay, NumericKeypad, SegmentedControl, Button → Chip, Grid, DatePicker, TextInput → Toast/Snackbar → TransactionRow, DayHeader, SearchBar, MonthSwitcher → EmptyState, Dialog, TabBar.",
+  "not_covered": "Không có ví dụ cho: đọc số bằng chữ, Lưu disabled, lỗi vượt giới hạn, snackbar Hoàn tác, vuốt để xoá, kết quả tìm rỗng, bộ lọc loại/danh mục.",
+  "srs_map_cols": {
+    "add": [
+      "gopay-add-expense",
+      "copilot-add-income",
+      "rocket-money-add-transaction"
+    ],
+    "list": [
+      "buddy-search-transaction",
+      "monarch-delete-transaction",
+      "klarna-insights-empty"
+    ],
+    "edit": [
+      "ynab-edit-transaction",
+      "monarch-edit-transaction"
+    ]
+  }
+}

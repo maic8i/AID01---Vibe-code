@@ -1,0 +1,141 @@
+{
+  "slug": "toast",
+  "updated": "2026-11-25",
+  "summary": "Thông báo ngắn, không modal, theo thời gian. Dùng cho MSG-02, MSG-08 (toast) và MSG-05 (snackbar có Hoàn tác).",
+  "use_when": [
+    {
+      "text": "Phản hồi ngắn sau một hành động, không chặn màn (\"non-modal, time-based\").",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "text": "Cần một hành động (vd Hoàn tác): dùng biến thể actionable, chỉ một action.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "dont_use": [
+    {
+      "text": "Thông báo dài hơn 2 dòng.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "text": "Lạm dụng: notification gây gián đoạn, dùng tiết kiệm.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "text": "Lỗi cần giữ trong luồng form: dùng inline notification (không tự đóng).",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "vs": [
+    {
+      "component": "Inline notification",
+      "diff": "Nằm trong luồng, gần nội dung liên quan, không tự đóng.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "component": "Actionable notification",
+      "diff": "Có nút/link; nên giữ đến khi người dùng đóng.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "anatomy": [
+    {
+      "part": "Nội dung",
+      "note": "Tối đa 2 dòng.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "part": "Action",
+      "note": "Một nút tertiary ở cuối (chỉ biến thể actionable).",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "part": "Nút đóng",
+      "note": "Tuỳ chọn; toast phải dễ đóng.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "state": "Hiện / tự đóng",
+      "note": "Mặc định giữ; có thể tự đóng sau 5 giây.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "state": "Actionable",
+      "note": "Nhận focus khi hiện; giữ đến khi người dùng đóng.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "variants": [
+    {
+      "name": "kind",
+      "values": "toast, inline, actionable",
+      "note": "",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "naming_props": {
+    "columns": [
+      "Carbon",
+      "component.gallery (đếm tên)"
+    ],
+    "rows": [
+      {
+        "concept": "Tên",
+        "values": [
+          "Toast notification",
+          "Toast 28 · Snackbar 5"
+        ]
+      }
+    ],
+    "recommendation": "Gợi ý: Toast cho MSG-02/08 (tự đóng), Snackbar cho MSG-05 có \"Hoàn tác\" tự đóng sau 5 giây theo BR-07 (không phải từ nguồn). Lưu ý Carbon khuyên toast có action nên giữ đến khi đóng — mâu thuẫn với BR-07, cần chốt."
+  },
+  "a11y": [
+    {
+      "text": "Toast actionable nhận focus khi hiện; Tab giữa action và nút đóng; Esc để đóng.",
+      "src": [
+        "carbon"
+      ]
+    },
+    {
+      "text": "Nếu tự đóng, cần chỗ khác để xem lại thông tin.",
+      "src": [
+        "carbon"
+      ]
+    }
+  ],
+  "sources": {
+    "carbon": {
+      "name": "Carbon Notification usage",
+      "url": "https://carbondesignsystem.com/components/notification/usage/"
+    }
+  },
+  "not_covered": "Spectrum toast (404), Base Web snackbar và Material snackbar (trang SPA rỗng) không đọc được. Chỉ có một nguồn docs."
+}

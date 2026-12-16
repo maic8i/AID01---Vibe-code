@@ -1,0 +1,27 @@
+{
+  "slug": "visible-export-csv",
+  "app": "Visible",
+  "flow": "Data export",
+  "platform": "ios",
+  "query": "export data file save to files share sheet",
+  "url": "https://mobbin.com/flows/0467eee9-eacd-4437-98e3-fbd45919475b",
+  "screen_count": 3,
+  "crawled_at": "2026-11-25",
+  "screens": [
+    {
+      "position": 1,
+      "caption": "Profile: nhóm Health Report PDF, Data export cùng các mục cài đặt",
+      "image": "assets/mobbin/visible-export-csv-1.jpg"
+    },
+    {
+      "position": 2,
+      "caption": "Màn Data export: 1 dòng \"Export CSV\" + mô tả \"Export your Visible data in the form of a .csv file which can be viewed in most spreadsheet software, such as Microsoft Excel.\"",
+      "image": "assets/mobbin/visible-export-csv-2.jpg"
+    },
+    {
+      "position": 3,
+      "caption": "Share sheet iOS: file \"Visible_Data_Export_2024-12-9…\", \"CSV • 6 KB\"; AirDrop, Messages, Mail, Notes; Copy, New Quick Note, Save to Files, Save to Dropbox",
+      "image": "assets/mobbin/visible-export-csv-3.jpg"
+    }
+  ]
+}

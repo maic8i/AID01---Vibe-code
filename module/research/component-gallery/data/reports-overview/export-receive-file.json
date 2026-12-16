@@ -1,0 +1,86 @@
+{
+  "slug": "export-receive-file",
+  "flow": "Nhận file (TN04 · US1.2)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "bluesky-export-data",
+    "visible-export-csv",
+    "buddy-export-csv"
+  ],
+  "summary": "Cả 3 app trao file cho share sheet iOS (Save to Files, Mail, AirDrop…), không tự lưu vào chỗ khó tìm — đúng PRD 4.4. Bluesky đi trọn vòng: sheet giải thích → nút loading → share sheet → toast \"File saved successfully!\". Visible đặt tên file có ngày và hiện \"CSV • 6 KB\". Không flow nào cho thấy nội dung file có dữ liệu (BOM, thoát ký tự) hay đóng share sheet mà không lưu.",
+  "common_good": [
+    {
+      "text": "Bấm xuất là mở share sheet hệ điều hành, người dùng tự chọn lưu hay gửi.",
+      "ev": [
+        "bluesky-export-data:4",
+        "visible-export-csv:3",
+        "buddy-export-csv:3"
+      ]
+    },
+    {
+      "text": "Share sheet hiện tên file và kích thước trước khi lưu.",
+      "ev": [
+        "bluesky-export-data:4",
+        "visible-export-csv:3",
+        "buddy-export-csv:3"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không chụp lúc đóng share sheet mà không chọn gì (UC-09 A3).",
+      "ev": [
+        "bluesky-export-data:4",
+        "visible-export-csv:3",
+        "buddy-export-csv:3"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Tên file",
+      "better": "visible-export-csv",
+      "text": "Visible \"Visible_Data_Export_2024-12-9…\" (có ngày); Buddy \"buddy_export\"; Bluesky \"repo\".",
+      "ev": [
+        "visible-export-csv:3",
+        "buddy-export-csv:3",
+        "bluesky-export-data:4"
+      ]
+    },
+    {
+      "aspect": "Phản hồi sau khi lưu",
+      "better": "bluesky-export-data",
+      "text": "Bluesky về màn cũ + toast; hai app kia không chụp.",
+      "ev": [
+        "bluesky-export-data:5"
+      ]
+    },
+    {
+      "aspect": "Trạng thái đang tạo file",
+      "better": "bluesky-export-data",
+      "text": "Bluesky: nút mờ + vòng xoay; Visible, Buddy không chụp.",
+      "ev": [
+        "bluesky-export-data:3"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "Xuất → nút loading → share sheet → đóng xong về SCR-11 + toast MSG-25 \"Đã xuất {n} giao dịch\" (nêu số dòng thay vì \"saved\").",
+      "ev": [
+        "bluesky-export-data:3",
+        "bluesky-export-data:5",
+        "component:toast"
+      ]
+    },
+    {
+      "text": "Tên file chi-tieu_{yyyymmdd}-{yyyymmdd}.csv như Visible nhưng có cả hai mốc ngày (BR-34).",
+      "ev": [
+        "visible-export-csv:3"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ 3 report flow và SRS TN04; không phải từ nguồn.",
+  "not_covered": "Không có ví dụ: nội dung file có dữ liệu (UTF-8 BOM, cột, thoát ký tự BR-31–33), đóng share sheet không lưu (A3), xoá file tạm (BR-35), BR-37 chia sẻ 3 file cùng lúc."
+}

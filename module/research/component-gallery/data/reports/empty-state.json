@@ -1,0 +1,75 @@
+{
+  "slug": "empty-state",
+  "updated": "2026-11-25",
+  "summary": "Khối thay cho nội dung khi vùng đó không có gì để hiện: lần đầu dùng, tìm không ra, lỗi/không quyền, đã xong hết. Gồm hình (tuỳ chọn), tiêu đề, mô tả, tối đa 1 hành động chính. Chỉ có 1 hướng đi rõ, không để người dùng vào ngõ cụt.",
+  "use_when": [
+    { "text": "Không có gì để hiện trong view: board không task, inbox đã dọn, search không có kết quả. Đặt full màn hoặc trong panel/bảng/container.", "src": ["atl"] },
+    { "text": "Lần đầu dùng / chưa có dữ liệu: nói cái gì sẽ xuất hiện và cách tạo ra nó.", "src": ["carbon", "pf", "primer-g"] },
+    { "text": "Search/filter không ra kết quả: gợi ý sửa từ khoá/bộ lọc.", "src": ["carbon", "pf", "atl"] },
+    { "text": "Có dữ liệu nhưng không hiện được: lỗi hệ thống, thiếu quyền, cần cấu hình. Mục tiêu: người dùng tự sửa được.", "src": ["carbon", "pf", "eui"] },
+    { "text": "Xong một quy trình (đã làm hết việc, wizard xong): tone ăn mừng.", "src": ["atl", "pf"] },
+    { "text": "Loading và 404 cũng dùng cùng khung (EUI: bỏ iconType, truyền component loading vào icon).", "src": ["eui"] }
+  ],
+  "dont_use": [
+    { "text": "Gộp nhiều lựa chọn vào một empty state: chọn cái quan trọng nhất.", "src": ["carbon"] },
+    { "text": "Nhiều nút CTA trên một trang (ví dụ sai của Atlassian: 2 nút primary 'Add files' + 'Use API').", "src": ["atl"] },
+    { "text": "Chỗ quá nhỏ cho heading/illustration: làm custom bằng typography, hoặc chỉ dùng text.", "src": ["atl", "carbon"] },
+    { "text": "Full-page empty state không kèm toolbar/filter: không có gì để tìm.", "src": ["pf"] },
+    { "text": "Ngõ cụt: luôn đưa đường đi tiếp nếu có.", "src": ["carbon", "carbon-search"] }
+  ],
+  "vs": [
+    { "component": "Blankslate (Primer)", "diff": "Tên khác của empty state: 'placeholder để nói vì sao thiếu nội dung'. Có border khi dùng chung màn với nội dung khác.", "src": ["primer", "primer-g"] },
+    { "component": "Empty prompt (EUI)", "diff": "Cùng khung, phủ cả loading, error (color=\"danger\"), 404, no permission, license upgrade.", "src": ["eui"] },
+    { "component": "Bảng/list rỗng", "diff": "Carbon: empty state thay thế phần tử (bảng bỏ header/footer) để screen reader không đọc cả bảng trước khi tới thông báo.", "src": ["carbon"] },
+    { "component": "Card empty state (PatternFly)", "diff": "Size XS đặt ở ô card đầu/cuối làm lối thêm card; vẫn nên có nút primary trên toolbar.", "src": ["pf"] }
+  ],
+  "anatomy": [
+    { "part": "Illustration / icon (tuỳ chọn)", "note": "Không tương tác, khớp tình huống. Atlassian: spot illustration, không resize; bỏ nếu chật. PatternFly: icon xám, đỏ cho lỗi, xanh cho success. EUI: tối đa 1 illustration/trang.", "src": ["atl", "carbon", "pf", "eui"] },
+    { "part": "Title / heading (bắt buộc)", "note": "Ngắn, mô tả trạng thái; ưu tiên câu tích cực ('Start by adding data assets'). EUI: bọc heading, nên <h2>.", "src": ["atl", "carbon", "eui"] },
+    { "part": "Description / body", "note": "Vì sao rỗng + bước tiếp theo (+ lợi ích). Ngắn, không lặp tiêu đề.", "src": ["atl", "pf", "carbon", "primer-g"] },
+    { "part": "Primary action", "note": "1 nút, dẫn vào luồng tạo mới. Có thể là link trong body hoặc trỏ tới UI có sẵn (dạy vị trí).", "src": ["primer-g", "carbon", "pf"] },
+    { "part": "Secondary action / footer", "note": "Link phụ dưới nút (Learn more, docs). EUI: có CTA thì link learn-more vào footer.", "src": ["primer-g", "carbon", "eui", "atl"] }
+  ],
+  "states": [
+    { "state": "Getting started / first use / No data", "note": "PatternFly size XL, icon rocket. Tone khích lệ, giáo dục. Title 'No … yet' chứ không 'not found' (đọc như lỗi hệ thống).", "src": ["pf", "atl", "carbon"] },
+    { "state": "No results", "note": "PatternFly size Small, icon search: 'No results found' / 'Adjust your filters and try again.' Tone trung tính. Cho phép 1 nút secondary đứng riêng.", "src": ["pf", "atl", "carbon"] },
+    { "state": "Back-end failure / Error", "note": "Icon đỏ; ngôn ngữ thường, không mã lỗi; nói rõ vấn đề + cách sửa; không đùa.", "src": ["pf", "carbon", "eui"] },
+    { "state": "No access · Required configuration", "note": "Nói cách xin quyền / bước cấu hình đầu tiên.", "src": ["pf", "carbon"] },
+    { "state": "Success", "note": "Icon xanh, 'You're all set', tránh chữ 'success'.", "src": ["pf", "atl"] },
+    { "state": "Loading", "note": "EUI dùng cùng component, đổi icon thành loading.", "src": ["eui"] }
+  ],
+  "variants": [
+    { "name": "width", "values": "wide (464px, mặc định) / narrow (304px)", "note": "narrow cho container nhỏ hơn mặc định.", "src": ["atl"] },
+    { "name": "size", "values": "XS / Small / Large / XL", "note": "XS card; Small bảng, modal, wizard; Large full page; XL chỉ getting started, success full page.", "src": ["pf"] },
+    { "name": "narrow · spacious · border · size", "values": "boolean ×3 · small / medium / large", "note": "border khi chung màn với nội dung khác; narrow co theo container query.", "src": ["primer", "primer-g"] },
+    { "name": "layout · color · titleSize", "values": "vertical / horizontal · PanelColor (transparent, subdued, danger…) · xxxs…l", "note": "vertical cho 1–2 câu; horizontal cho mô tả dài, nhiều CTA, cần illustration.", "src": ["eui"] }
+  ],
+  "naming_props": {
+    "columns": ["Atlassian", "Primer", "PatternFly", "EUI"],
+    "rows": [
+      { "concept": "Tên component", "values": ["Empty state", "Blankslate", "Empty state", "EuiEmptyPrompt"] },
+      { "concept": "Hình", "values": ["Illustration", "Blankslate.Visual", "Icon", "iconType / icon"] },
+      { "concept": "Tiêu đề", "values": ["Header", "Blankslate.Heading (as)", "Heading", "title · titleSize"] },
+      { "concept": "Mô tả", "values": ["Description", "Blankslate.Description", "Body", "body"] },
+      { "concept": "Hành động", "values": ["Primary / secondary / tertiary link", "PrimaryAction · SecondaryAction (href)", "Primary · Secondary buttons", "actions · footer"] },
+      { "concept": "Kích thước", "values": ["width: wide / narrow", "narrow · spacious · size", "XS / Small / Large / XL", "layout · paddingSize"] }
+    ],
+    "recommendation": "Một component EmptyState với prop `kind` = firstUse / noResults / error (map từ PatternFly getting started / no results / back-end failure [pf]), `title`, `message`, `primaryAction` (≤1) + `secondaryAction` link tuỳ chọn [primer-g, carbon]. SCR-01 (MSG-06/07): firstUse, 1 CTA 'Ghi khoản đầu tiên', tone khích lệ [atl, carbon]. SCR-03 tháng rỗng: noResults/no data nhỏ, có thể không CTA [pf]. Search không ra: noResults, tone trung tính, gợi ý đổi từ khoá, vẫn hiện số kết quả 0 [carbon-search, atl]. Gợi ý giữ header/thanh chọn tháng và tổng 0đ quanh khối rỗng thay vì thay cả màn (không phải từ nguồn; Carbon chỉ nói thay phần tử bảng)."
+  },
+  "a11y": [
+    { "text": "Illustration thường trang trí: alt rỗng, không đặt thông tin trong ảnh; ảnh mang nghĩa thì có text thay thế.", "src": ["carbon", "atl", "primer-g"] },
+    { "text": "Tiêu đề là heading thật (EUI khuyên <h2>; Primer chỉnh bằng `as`).", "src": ["eui", "primer"] },
+    { "text": "Thay cả cấu trúc bảng bằng empty state để screen reader tới thông báo nhanh.", "src": ["carbon"] },
+    { "text": "Ngôn ngữ đơn giản, không jargon; link text nói rõ đích đến.", "src": ["atl", "carbon"] }
+  ],
+  "sources": {
+    "atl": { "name": "Atlassian — Empty state usage", "url": "https://atlassian.design/components/empty-state/usage" },
+    "primer": { "name": "Primer — Blankslate", "url": "https://primer.style/design/components/blankslate" },
+    "primer-g": { "name": "Primer — Blankslate guidelines", "url": "https://primer.style/product/components/blankslate/guidelines/" },
+    "pf": { "name": "PatternFly — Empty state design guidelines", "url": "https://www.patternfly.org/components/empty-state/design-guidelines" },
+    "carbon": { "name": "Carbon — Empty states pattern", "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/" },
+    "carbon-search": { "name": "Carbon — Search pattern", "url": "https://carbondesignsystem.com/patterns/search-pattern/" },
+    "eui": { "name": "Elastic UI — Empty prompt", "url": "https://eui.elastic.co/docs/components/display/empty-prompt/" }
+  },
+  "not_covered": "Apple HIG không có trang empty state (trang Searching không nói no-results; ContentUnavailableView chưa tra). Material, GOV.UK, Polaris, Fluent không có trong examples gallery, chưa đọc. Atlassian tab Code (tên prop) chưa đọc. Không DS nào nói rõ giữ skeleton layout (header, tổng tiền) quanh empty state trong màn đã có dữ liệu một phần."
+}

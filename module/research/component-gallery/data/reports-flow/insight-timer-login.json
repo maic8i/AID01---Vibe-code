@@ -1,0 +1,243 @@
+{
+  "slug": "insight-timer-login",
+  "updated": "2026-11-25",
+  "purpose": "Đưa người đã có tài khoản vào lại app nhanh nhất, không lẫn với đăng ký.",
+  "steps": [
+    {
+      "step": "Lối vào",
+      "screen": 1,
+      "note": "Sheet chào mừng đè lên Home: \"Create an account\" (nút chính) và \"I already have an account\" (nút phụ)."
+    },
+    {
+      "step": "Form trống",
+      "screen": 2,
+      "note": "Sheet, tiêu đề \"Sign in\", 2 ô, nút \"Log in\", \"Forgot password?\" ngay dưới, rồi 3 nút SSO."
+    },
+    {
+      "step": "Form đã điền",
+      "screen": 3,
+      "note": "Email + password (dạng chấm) điền xong; ô password có nút \"Show\"."
+    },
+    {
+      "step": "Sau đăng nhập",
+      "screen": 4,
+      "note": "Home, giữ nguyên tiến độ \"It's day 2 of 14\"."
+    }
+  ],
+  "states": [
+    {
+      "state": "Form trống",
+      "value": "2"
+    },
+    {
+      "state": "Đã điền",
+      "value": "3"
+    },
+    {
+      "state": "Hiện / ẩn password",
+      "value": "3"
+    },
+    {
+      "state": "Nút xoá nội dung ô",
+      "value": "—"
+    },
+    {
+      "state": "Nút submit disabled khi chưa đủ",
+      "value": "?"
+    },
+    {
+      "state": "Loading khi submit",
+      "value": "?"
+    },
+    {
+      "state": "Lỗi sai mật khẩu / email",
+      "value": "?"
+    },
+    {
+      "state": "Thành công (vào app)",
+      "value": "4"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Lối vào",
+      "value": "Sheet chào mừng đè lên Home ngay khi mở app: \"Create an account\" (chính) và \"I already have an account\" (phụ)",
+      "ev": [
+        "insight-timer-login:1"
+      ]
+    },
+    {
+      "name": "Kiểu màn",
+      "value": "Sheet có nút đóng (x), tiêu đề \"Sign in\"",
+      "ev": [
+        "insight-timer-login:2"
+      ]
+    },
+    {
+      "name": "Thứ tự email vs SSO",
+      "value": "Email/password và nút \"Log in\" trước, SSO bên dưới, không có chữ divider",
+      "ev": [
+        "insight-timer-login:2"
+      ]
+    },
+    {
+      "name": "Trình bày SSO",
+      "value": "3 nút full-width xếp dọc; Apple nền đen, Google và Facebook viền",
+      "ev": [
+        "insight-timer-login:2"
+      ]
+    },
+    {
+      "name": "Forgot password",
+      "value": "Link màu ngay dưới nút submit",
+      "ev": [
+        "insight-timer-login:2"
+      ]
+    },
+    {
+      "name": "Ô nhập",
+      "value": "Nền xám nhạt, password có nút \"Show\"",
+      "ev": [
+        "insight-timer-login:3"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Gộp email và SSO trên một màn: không bắt chọn phương thức trước rồi mới hiện form.",
+      "ev": [
+        "insight-timer-login:2"
+      ]
+    },
+    {
+      "text": "Tách rõ \"đã có tài khoản\" và \"tạo tài khoản\" ngay từ lối vào, bằng câu chữ của người dùng: \"I already have an account\".",
+      "ev": [
+        "insight-timer-login:1"
+      ]
+    },
+    {
+      "text": "Cho xem app phía sau sheet trước khi yêu cầu đăng nhập — người dùng thấy giá trị trước khi phải cam kết.",
+      "ev": [
+        "insight-timer-login:1"
+      ]
+    },
+    {
+      "text": "Có nút hiện/ẩn mật khẩu (\"Show\") để tự kiểm tra lỗi gõ, nhất là trên bàn phím điện thoại.",
+      "ev": [
+        "insight-timer-login:3",
+        "component:text-input"
+      ]
+    },
+    {
+      "text": "Forgot password đặt ngay dưới nút submit, đúng chỗ người dùng nhìn khi đăng nhập thất bại.",
+      "ev": [
+        "insight-timer-login:2"
+      ]
+    },
+    {
+      "text": "Sau đăng nhập về thẳng Home và giữ tiến độ cũ (\"It's day 2 of 14\") — xác nhận đã vào đúng tài khoản.",
+      "ev": [
+        "insight-timer-login:4"
+      ]
+    },
+    {
+      "text": "Sheet có nút đóng: đăng nhập là lựa chọn, không phải bức tường.",
+      "ev": [
+        "insight-timer-login:2"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Dùng placeholder thay label (\"Email\", \"Password\"): chữ biến mất khi gõ, nên ở màn đã điền không còn biết ô nào là ô nào; một số screen reader bỏ qua placeholder.",
+      "ev": [
+        "insight-timer-login:3",
+        "component:text-input",
+        "ref:govuk"
+      ]
+    },
+    {
+      "text": "Lệch từ ngữ: tiêu đề và nút SSO dùng \"Sign in\" nhưng nút submit là \"Log in\". Chọn một cặp từ và dùng xuyên suốt.",
+      "ev": [
+        "insight-timer-login:2"
+      ]
+    },
+    {
+      "text": "Nút \"Create an account\" là nút chính ngay cả khi người dùng quay lại app; người đã có tài khoản phải tìm nút phụ. Gợi ý (không phải từ nguồn): nếu biết máy từng đăng nhập thì ưu tiên nút đăng nhập.",
+      "ev": [
+        "insight-timer-login:1"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Lối vào đăng nhập",
+      "value": "I already have an account"
+    },
+    {
+      "concept": "Lối vào đăng ký",
+      "value": "Create an account"
+    },
+    {
+      "concept": "Tiêu đề màn",
+      "value": "Sign in"
+    },
+    {
+      "concept": "Nút submit",
+      "value": "Log in"
+    },
+    {
+      "concept": "Quên mật khẩu",
+      "value": "Forgot password?"
+    },
+    {
+      "concept": "Ô định danh",
+      "value": "Email"
+    },
+    {
+      "concept": "SSO",
+      "value": "Sign in with Apple / Google / Facebook"
+    },
+    {
+      "concept": "Divider",
+      "value": "(không có chữ)"
+    }
+  ],
+  "naming_note": "Gợi ý (không phải từ nguồn): dùng một cặp từ duy nhất \"Sign in\" / \"Create account\", tiêu đề và nút submit cùng chữ \"Sign in\"; sentence case cho mọi nút.",
+  "a11y": [
+    {
+      "text": "Thêm label hiển thị cho ô email và password, nối với ô; placeholder chỉ để gợi ý định dạng.",
+      "ev": [
+        "component:text-input",
+        "ref:govuk"
+      ]
+    },
+    {
+      "text": "Ô email/password cần autocomplete (username, current-password) để autofill và trình quản lý mật khẩu hoạt động (WCAG 2.2 1.3.5). Không kiểm được từ ảnh.",
+      "ev": [
+        "ref:govuk"
+      ]
+    },
+    {
+      "text": "Không chặn dán vào ô password (người dùng trình quản lý mật khẩu). Không kiểm được từ ảnh.",
+      "ev": [
+        "ref:govuk"
+      ]
+    },
+    {
+      "text": "Nút \"Show\" cần tên đọc được cho screen reader (ví dụ \"Hiện mật khẩu\") và báo trạng thái đang hiện/ẩn. Không kiểm được từ ảnh.",
+      "ev": [
+        "insight-timer-login:3"
+      ]
+    }
+  ],
+  "sources": {
+    "govuk": {
+      "name": "GOV.UK Design System — Text input",
+      "url": "https://design-system.service.gov.uk/components/text-input/"
+    }
+  },
+  "summary": "Sheet chào mừng đè lên Home tách rõ tạo tài khoản và \"I already have an account\"; form đăng nhập gọn, có Show password và Forgot password ngay dưới nút, xong về Home giữ tiến độ. Điểm trừ: ô chỉ có placeholder và chữ \"Sign in\" / \"Log in\" không thống nhất.",
+  "not_covered": "Flow chỉ có 4 màn: không có màn lỗi, loading, quên mật khẩu, 2FA hay SSO đi tiếp đâu."
+}

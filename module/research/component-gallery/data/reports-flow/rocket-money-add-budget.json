@@ -1,0 +1,286 @@
+{
+  "slug": "rocket-money-add-budget",
+  "updated": "2026-11-25",
+  "purpose": "Thêm hạn mức cho một danh mục chi và xem tiến độ sau khi lưu.",
+  "summary": "Add Budget mở sheet chọn danh mục, có nhóm Recommended và mức \"Average\" từng dòng; chọn xong hạn mức điền sẵn bằng mức trung bình, chỉnh −/+ hoặc kéo đường trên biểu đồ 3 tháng. Lưu có toast. Thẻ danh mục ghi \"left to spend\" / \"$104 over\" bằng chữ (khớp \"Còn\"/\"Vượt\"), nhưng không thấy nhãn Sắp vượt và cảnh báo vượt chỉ là chấm cam.",
+  "steps": [
+    {
+      "step": "Xem Category Budgets",
+      "screen": 1,
+      "note": "Everything Else $262, \"$91 over\", chấm cam; link Add Budget."
+    },
+    {
+      "step": "Chọn danh mục",
+      "screen": 2,
+      "note": "Sheet \"Add a Category Budget\": Recommended (Auto & Transport $382 Average, Dining & Drinks $697 Average), Other Categories."
+    },
+    {
+      "step": "Đặt hạn mức",
+      "screen": 3,
+      "note": "$697 điền sẵn; nút −/+; biểu đồ cột Jul–Sep với đường hạn mức kéo được; Save."
+    },
+    {
+      "step": "Chỉnh mức",
+      "screen": 4,
+      "note": "Lên $800; đường hạn mức trên biểu đồ dịch theo."
+    },
+    {
+      "step": "Lưu xong",
+      "screen": 5,
+      "note": "Toast \"Successfully created budget.\"; Spending \"$455 left to spend\", pill \"$45/day for 10d\"."
+    },
+    {
+      "step": "Thẻ mới trong danh sách",
+      "screen": 6,
+      "note": "Dining & Drinks $241, \"$559 left to spend\"; Everything Else $799, \"$104 over\"."
+    }
+  ],
+  "states": [
+    {
+      "state": "BINH_THUONG (\"left to spend\")",
+      "value": "5, 6"
+    },
+    {
+      "state": "DA_VUOT (\"$N over\" + chấm cam)",
+      "value": "1, 6"
+    },
+    {
+      "state": "SAP_VUOT (≥ 80%) có nhãn",
+      "value": "?"
+    },
+    {
+      "state": "Gợi ý hạn mức điền sẵn",
+      "value": "3"
+    },
+    {
+      "state": "Đang chỉnh hạn mức",
+      "value": "4"
+    },
+    {
+      "state": "Toast lưu thành công",
+      "value": "5"
+    },
+    {
+      "state": "Số ngày còn lại",
+      "value": "5"
+    },
+    {
+      "state": "Nút Save disabled (chưa có hạn mức)",
+      "value": "?"
+    },
+    {
+      "state": "Danh mục không có dữ liệu ($0 Average)",
+      "value": "2"
+    },
+    {
+      "state": "Màn trống MSG-13",
+      "value": "?"
+    },
+    {
+      "state": "Sửa / xoá ngân sách (MSG-14)",
+      "value": "?"
+    },
+    {
+      "state": "Banner cảnh báo khi ghi giao dịch (MSG-15/16)",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Chọn danh mục",
+      "value": "Bottom sheet danh sách, nhóm Recommended trên, Other Categories dưới, mỗi dòng có \"$N Average\"",
+      "ev": [
+        "rocket-money-add-budget:2",
+        "component:list",
+        "component:modal"
+      ]
+    },
+    {
+      "name": "Gợi ý hạn mức",
+      "value": "Điền sẵn bằng mức trung bình ($697 = \"$697 Average\")",
+      "ev": [
+        "rocket-money-add-budget:2",
+        "rocket-money-add-budget:3"
+      ]
+    },
+    {
+      "name": "Nhập hạn mức",
+      "value": "Số lớn + nút −/+; đường kéo trên biểu đồ chi 3 tháng",
+      "ev": [
+        "rocket-money-add-budget:3",
+        "rocket-money-add-budget:4"
+      ]
+    },
+    {
+      "name": "Phản hồi lưu",
+      "value": "Toast \"Successfully created budget.\" có icon check, về màn Budget",
+      "ev": [
+        "rocket-money-add-budget:5",
+        "component:toast"
+      ]
+    },
+    {
+      "name": "Tiến độ danh mục",
+      "value": "Vòng tiến độ quanh icon + \"$N left to spend\" / \"$N over\"",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "component:progress-bar"
+      ]
+    },
+    {
+      "name": "Cảnh báo vượt",
+      "value": "Chấm cam có \"!\" trên vòng + chữ \"over\"",
+      "ev": [
+        "rocket-money-add-budget:1",
+        "rocket-money-add-budget:6",
+        "component:badge"
+      ]
+    },
+    {
+      "name": "Ngày còn lại",
+      "value": "Pill \"$45/day for 10d\" trên thẻ Spending tổng",
+      "ev": [
+        "rocket-money-add-budget:5",
+        "component:badge"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Trạng thái viết bằng chữ ngay dưới tên: \"$559 left to spend\" và \"$104 over\". Khớp SRS 4.1 / PRD US2.2 AC03: \"Còn {số tiền}\" đổi thành \"Vượt {số tiền}\".",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "rocket-money-add-budget:1"
+      ]
+    },
+    {
+      "text": "Hạn mức điền sẵn từ dữ liệu chi trước đó và hiện số tham chiếu ngay ở bước chọn (\"$697 Average\"). Cùng ý BR-20, nhưng BR-20 dùng tổng tháng trước làm tròn lên 50.000 ₫ và là chip chạm để điền, không tự điền.",
+      "ev": [
+        "rocket-money-add-budget:2",
+        "rocket-money-add-budget:3"
+      ]
+    },
+    {
+      "text": "Danh mục có dữ liệu được đẩy lên nhóm Recommended; danh mục $0 Average nằm dưới. Gần UC-05 F: không có dữ liệu thì không gợi ý.",
+      "ev": [
+        "rocket-money-add-budget:2"
+      ]
+    },
+    {
+      "text": "Lưu xong có toast xác nhận và quay về danh sách thấy ngay thẻ mới, khớp UC-05 bước 6 (về SCR-07).",
+      "ev": [
+        "rocket-money-add-budget:5",
+        "rocket-money-add-budget:6",
+        "component:toast"
+      ]
+    },
+    {
+      "text": "Thẻ tổng có \"10d\" (số ngày còn lại) kèm mức chi mỗi ngày: cùng mục đích \"Còn {n} ngày\" (SCR-07 #1).",
+      "ev": [
+        "rocket-money-add-budget:5"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Không thấy nhãn \"Sắp vượt\": chỉ có \"left\" (thường) và \"over\" (vượt). SRS cần 3 trạng thái BINH_THUONG / SAP_VUOT / DA_VUOT với nhãn chữ ở mốc 80%.",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "component:badge"
+      ]
+    },
+    {
+      "text": "Vượt ngân sách báo bằng chấm cam nhỏ \"!\" trên vòng; vòng vẫn màu xanh dương như thẻ bình thường. Dễ bỏ sót. Gợi ý: thanh đổi sang màu vượt + nhãn \"Đã vượt\" (không phải từ nguồn).",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "rocket-money-add-budget:1"
+      ]
+    },
+    {
+      "text": "Danh sách xếp Dining & Drinks (còn dư) trên Everything Else (đã vượt): không theo tiến độ giảm dần như SCR-07.",
+      "ev": [
+        "rocket-money-add-budget:6"
+      ]
+    },
+    {
+      "text": "Nút −/+ và đường kéo biểu đồ không cho thấy cách nhập số chính xác. SCR-08 #2 cần ô số với bàn phím số. Gợi ý giữ ô số, −/+ chỉ là phụ (không phải từ nguồn).",
+      "ev": [
+        "rocket-money-add-budget:3",
+        "rocket-money-add-budget:4",
+        "component:text-input"
+      ]
+    },
+    {
+      "text": "Số ngày chỉ có trên thẻ Spending tổng, không ở header chọn tháng (\"This Month\" + ‹ ›) như SCR-07 #1 yêu cầu.",
+      "ev": [
+        "rocket-money-add-budget:5"
+      ]
+    },
+    {
+      "text": "Không thấy ghi chú lặp lại \"Áp dụng hằng tháng cho tới khi bạn thay đổi\" (SCR-08 #4) trên sheet đặt hạn mức.",
+      "ev": [
+        "rocket-money-add-budget:3"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Thêm ngân sách",
+      "value": "Add Budget / Add a Category Budget"
+    },
+    {
+      "concept": "Còn lại",
+      "value": "$N left to spend"
+    },
+    {
+      "concept": "Vượt",
+      "value": "$N over"
+    },
+    {
+      "concept": "Gợi ý",
+      "value": "Recommended / $N Average"
+    },
+    {
+      "concept": "Lưu",
+      "value": "Save"
+    },
+    {
+      "concept": "Toast",
+      "value": "Successfully created budget."
+    },
+    {
+      "concept": "Ngày còn lại",
+      "value": "$45/day for 10d"
+    },
+    {
+      "concept": "Chọn tháng",
+      "value": "This Month"
+    }
+  ],
+  "naming_note": "\"left to spend\" / \"over\" map thẳng sang \"Còn\" / \"Vượt\". Không có từ cho \"Sắp vượt\".",
+  "a11y": [
+    {
+      "text": "Trạng thái vượt có chữ \"over\", không chỉ dựa vào chấm cam.",
+      "ev": [
+        "rocket-money-add-budget:6",
+        "rocket-money-add-budget:1"
+      ]
+    },
+    {
+      "text": "Chấm cảnh báo nhỏ và vòng tiến độ mảnh; nhãn số tiền ở cột phải ($241, $799) không ghi rõ là đã chi hay hạn mức.",
+      "ev": [
+        "rocket-money-add-budget:6"
+      ]
+    },
+    {
+      "text": "Toast có icon check kèm chữ.",
+      "ev": [
+        "rocket-money-add-budget:5",
+        "component:toast"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Không chụp danh mục ở 80–100% (SAP_VUOT), nút Save disabled, nhập số bằng bàn phím, sửa / xoá ngân sách (MSG-14), màn trống (MSG-13), cảnh báo khi ghi giao dịch (MSG-15/16). Không rõ $241/$799 ở cột phải là đã chi hay hạn mức. Không rõ \"Average\" tính trên mấy tháng."
+}

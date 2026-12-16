@@ -1,0 +1,137 @@
+{
+  "slug": "bluesky-export-data",
+  "updated": "2026-11-25",
+  "states_legend": "Số = màn thấy state đó · — = thấy màn nhưng không có · ? = flow không chụp tới",
+  "sources": {},
+  "purpose": "Xuất dữ liệu tài khoản ra file và lưu qua share sheet.",
+  "summary": "Đủ vòng đời nhận file: sheet giải thích nội dung file → nút đổi thành mờ + vòng xoay khi đang tạo → share sheet → về màn cũ với toast \"File saved successfully!\". Khớp US1.2 AC01 và gần MSG-25. Không chụp lỗi.",
+  "steps": [
+    {
+      "step": "Account → Export my data",
+      "screen": 1,
+      "note": ""
+    },
+    {
+      "step": "Sheet giải thích + nút tải",
+      "screen": 2,
+      "note": ""
+    },
+    {
+      "step": "Đang tạo file",
+      "screen": 3,
+      "note": "Nút mờ + vòng xoay"
+    },
+    {
+      "step": "Share sheet",
+      "screen": 4,
+      "note": "Save to Files"
+    },
+    {
+      "step": "Toast thành công",
+      "screen": 5,
+      "note": ""
+    }
+  ],
+  "states": [
+    {
+      "state": "Sẵn sàng",
+      "value": "2"
+    },
+    {
+      "state": "Đang tạo file (nút disabled + spinner)",
+      "value": "3"
+    },
+    {
+      "state": "Share sheet",
+      "value": "4"
+    },
+    {
+      "state": "Toast thành công",
+      "value": "5"
+    },
+    {
+      "state": "Lỗi",
+      "value": "?"
+    },
+    {
+      "state": "Đóng share sheet không lưu",
+      "value": "?"
+    }
+  ],
+  "patterns": [
+    {
+      "name": "Loading trong nút",
+      "value": "Nút mờ + vòng xoay, chặn bấm lại",
+      "ev": [
+        "bluesky-export-data:3",
+        "component:spinner",
+        "component:button"
+      ]
+    },
+    {
+      "name": "Phản hồi",
+      "value": "Toast trên đầu có icon tích",
+      "ev": [
+        "bluesky-export-data:5",
+        "component:toast"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Nút đổi sang trạng thái loading tại chỗ (mờ + vòng xoay) — khớp DANG_TAO_FILE và US1.3 AC01 chặn bấm lần hai.",
+      "ev": [
+        "bluesky-export-data:3"
+      ]
+    },
+    {
+      "text": "Sau khi lưu về đúng màn cũ + toast \"File saved successfully!\" — gần MSG-25.",
+      "ev": [
+        "bluesky-export-data:5"
+      ]
+    },
+    {
+      "text": "Sheet nói rõ file gồm gì và không gồm gì trước khi tải (PRD 4.3).",
+      "ev": [
+        "bluesky-export-data:2"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Loading không kèm chữ (\"Đang tạo file…\"), chỉ vòng xoay; trình đọc màn hình khó biết (NFR a11y TN04).",
+      "ev": [
+        "bluesky-export-data:3"
+      ]
+    },
+    {
+      "text": "Toast nói \"saved\" dù share sheet có thể là gửi đi chứ không lưu; SRS dùng \"Đã xuất {n} giao dịch\".",
+      "ev": [
+        "bluesky-export-data:5"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Mục",
+      "value": "Export my data"
+    },
+    {
+      "concept": "Nút",
+      "value": "Download CAR file"
+    },
+    {
+      "concept": "Thành công",
+      "value": "File saved successfully!"
+    }
+  ],
+  "a11y": [
+    {
+      "text": "Trạng thái loading chỉ có vòng xoay, không chữ.",
+      "ev": [
+        "bluesky-export-data:3"
+      ]
+    }
+  ],
+  "not_covered": "Không chụp: lỗi tạo file, đóng share sheet không chọn gì (A3)."
+}

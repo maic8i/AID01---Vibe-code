@@ -1,0 +1,98 @@
+{
+  "slug": "export-csv",
+  "flow": "Chọn dữ liệu cần xuất (TN04 · US1.1)",
+  "platform": "ios",
+  "updated": "2026-11-25",
+  "flows": [
+    "buddy-export-csv",
+    "apple-wallet-export",
+    "rocket-money-export-csv"
+  ],
+  "summary": "Buddy gần SCR-11 nhất: chọn From/To, dòng \"FOUND 13 TRANSACTIONS\" trên nút, bấm Export mở thẳng share sheet iOS. Apple Wallet lấy sẵn tháng đang xem và đặt tên file theo kỳ, nhưng vẫn xuất khi kỳ rỗng. Rocket Money gửi CSV qua email (trái PRD 4) và vẫn cho Export khi bộ lọc ra 0 giao dịch.",
+  "common_good": [
+    {
+      "text": "Có lối vào Xuất ngay từ màn dữ liệu đang xem hoặc từ Cài đặt/Tools, 1–2 chạm.",
+      "ev": [
+        "buddy-export-csv:1",
+        "apple-wallet-export:1",
+        "rocket-money-export-csv:1"
+      ]
+    }
+  ],
+  "common_bad": [
+    {
+      "text": "Không app nào có chọn loại Chi/Thu (BR-30) dạng segmented.",
+      "ev": [
+        "buddy-export-csv:2",
+        "apple-wallet-export:1",
+        "rocket-money-export-csv:2"
+      ]
+    }
+  ],
+  "differences": [
+    {
+      "aspect": "Xem trước số giao dịch",
+      "better": "buddy-export-csv",
+      "text": "Buddy hiện \"FOUND 13 TRANSACTIONS\" trên nút; Apple Wallet và Rocket Money không có.",
+      "ev": [
+        "buddy-export-csv:2",
+        "apple-wallet-export:1",
+        "rocket-money-export-csv:2"
+      ]
+    },
+    {
+      "aspect": "Nơi nhận file",
+      "better": "buddy-export-csv",
+      "text": "Buddy mở share sheet iOS (đúng PRD 4.4); Apple Wallet xem trước rồi chia sẻ; Rocket Money gửi email.",
+      "ev": [
+        "buddy-export-csv:3",
+        "apple-wallet-export:3",
+        "rocket-money-export-csv:4"
+      ]
+    },
+    {
+      "aspect": "Tên file theo kỳ",
+      "better": "apple-wallet-export",
+      "text": "Apple Wallet \"Apple Card Transactions - January…\"; Buddy chỉ \"buddy_export\" (trái BR-34).",
+      "ev": [
+        "apple-wallet-export:3",
+        "buddy-export-csv:3"
+      ]
+    },
+    {
+      "aspect": "0 giao dịch",
+      "better": null,
+      "text": "Apple Wallet xuất file rỗng cho kỳ US$0.00; Rocket Money để Export bật khi \"No transactions found\". Cả hai trái BR-35.",
+      "ev": [
+        "apple-wallet-export:3",
+        "rocket-money-export-csv:3"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "text": "SCR-11 theo bố cục Buddy: chip khoảng (BR-29) + segmented loại (BR-30) + dòng \"Sẽ xuất {n} giao dịch, từ … đến …\" ngay trên nút Xuất CSV.",
+      "ev": [
+        "buddy-export-csv:2",
+        "component:segmented-control",
+        "component:badge"
+      ]
+    },
+    {
+      "text": "Bấm Xuất mở thẳng share sheet; tên file chi-tieu_{yyyymmdd}-{yyyymmdd}.csv.",
+      "ev": [
+        "buddy-export-csv:3",
+        "apple-wallet-export:3"
+      ]
+    },
+    {
+      "text": "n = 0 → nút disabled + MSG-21; không xuất file rỗng.",
+      "ev": [
+        "rocket-money-export-csv:3",
+        "component:button"
+      ]
+    }
+  ],
+  "recommendations_note": "Tổng hợp của mình từ 3 report flow và SRS TN04; không phải từ nguồn.",
+  "not_covered": "Không flow nào chụp: nội dung file có dữ liệu (BOM, định dạng, thoát ký tự BR-31–33), chọn khoảng Tuỳ chọn + lỗi MSG-22, đang tạo file, lỗi MSG-23/24, cảnh báo lần đầu MSG-26, toggle kèm danh mục/ngân sách BR-37, toast MSG-25."
+}

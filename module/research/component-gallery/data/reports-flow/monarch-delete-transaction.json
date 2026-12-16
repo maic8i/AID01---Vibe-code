@@ -1,0 +1,114 @@
+{
+  "slug": "monarch-delete-transaction",
+  "updated": "2026-11-25",
+  "purpose": "Xoá một giao dịch từ màn chi tiết.",
+  "summary": "Xoá nằm cuối menu \"…\" ở màn chi tiết, chữ đỏ + icon thùng rác. Bấm là về sổ, giao dịch biến mất. Không thấy toast hay Hoàn tác: trái với BR-07 / MSG-05 của TN01.",
+  "steps": [
+    {
+      "step": "Mở menu ở chi tiết",
+      "screen": 1,
+      "note": "Delete transaction là mục cuối, tách màu đỏ khỏi 5 hành động khác."
+    },
+    {
+      "step": "Sau khi xoá",
+      "screen": 2,
+      "note": "Về Transactions; dòng đã xoá không còn; không có thông báo."
+    }
+  ],
+  "states": [
+    {
+      "state": "Menu hành động",
+      "value": "1"
+    },
+    {
+      "state": "Sổ sau khi xoá",
+      "value": "2"
+    },
+    {
+      "state": "Hộp xác nhận",
+      "value": "?"
+    },
+    {
+      "state": "Toast / Hoàn tác",
+      "value": "—"
+    },
+    {
+      "state": "Vuốt để xoá",
+      "value": "?"
+    }
+  ],
+  "states_legend": "Số = màn có state đó · — = không thấy trong màn tương ứng · ? = flow không chụp tới, không kết luận được",
+  "patterns": [
+    {
+      "name": "Vị trí nút xoá",
+      "value": "Cuối menu \"…\" trong chi tiết, không ở danh sách",
+      "ev": [
+        "monarch-delete-transaction:1"
+      ]
+    },
+    {
+      "name": "Đánh dấu nguy hiểm",
+      "value": "Chữ đỏ + icon thùng rác",
+      "ev": [
+        "monarch-delete-transaction:1"
+      ]
+    },
+    {
+      "name": "Phản hồi sau xoá",
+      "value": "Quay về sổ, không có thông báo",
+      "ev": [
+        "monarch-delete-transaction:2"
+      ]
+    }
+  ],
+  "learn": [
+    {
+      "text": "Hành động xoá tách khỏi các hành động thường: đặt cuối, chữ đỏ, có icon, không chỉ dựa vào màu.",
+      "ev": [
+        "monarch-delete-transaction:1"
+      ]
+    },
+    {
+      "text": "Xoá xong quay về sổ ngay, không giữ người dùng ở màn chi tiết đã không còn.",
+      "ev": [
+        "monarch-delete-transaction:2"
+      ]
+    }
+  ],
+  "avoid": [
+    {
+      "text": "Không có toast \"Đã xoá\" + Hoàn tác: bấm nhầm là mất. SRS BR-07 / MSG-05 cần snackbar Hoàn tác 5 giây.",
+      "ev": [
+        "monarch-delete-transaction:2",
+        "component:toast"
+      ]
+    },
+    {
+      "text": "Xoá phải đi 2 lớp (mở chi tiết → menu \"…\"). PRD US3.2 cần vuốt trái trên dòng hoặc nút Xoá ở màn sửa.",
+      "ev": [
+        "monarch-delete-transaction:1"
+      ]
+    }
+  ],
+  "naming": [
+    {
+      "concept": "Hành động xoá",
+      "value": "Delete transaction"
+    },
+    {
+      "concept": "Menu",
+      "value": "…"
+    }
+  ],
+  "naming_note": "",
+  "a11y": [
+    {
+      "text": "Mục xoá có icon thùng rác ngoài màu đỏ.",
+      "ev": [
+        "monarch-delete-transaction:1"
+      ]
+    }
+  ],
+  "sources": {},
+  "not_covered": "Flow chỉ 2 màn: không chụp hộp xác nhận (nếu có), vuốt để xoá, trạng thái lỗi. Một flow khác của Monarch (cùng tên, 3 màn) dùng sheet \"Delete 1 transaction? · Yes, I'm sure\" + \"cannot be undone\"; chưa lưu."
+}

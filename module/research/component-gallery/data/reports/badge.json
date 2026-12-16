@@ -1,0 +1,85 @@
+{
+  "slug": "badge",
+  "updated": "2026-11-25",
+  "summary": "Nhãn nhỏ chỉ để đọc: trạng thái, thuộc tính, số đếm gắn cạnh một đối tượng. Không bấm được, không focus. Thứ chọn/bỏ chọn được (lọc, gợi ý danh mục) là chip/tag selectable, không phải badge.",
+  "use_when": [
+    { "text": "Trạng thái do hệ thống gán: Fulfilled/Pending, Low stock, Syncing/Failed.", "src": ["polaris"] },
+    { "text": "Thuộc tính quan trọng ảnh hưởng cách người dùng ưu tiên/hành động: status, priority, Locked, New (Atlassian gọi là Lozenge).", "src": ["atl-lozenge"] },
+    { "text": "Đối tượng có nhiều trạng thái và biết trạng thái giúp người dùng (vd việc 'Đã xong'). Một trạng thái thường đủ: không có tag nghĩa là chưa xong.", "src": ["govuk"] },
+    { "text": "Chỉ hiện số: count, metric; +/- cho thay đổi, d/K/M viết tắt (Atlassian Badge).", "src": ["atl-badge"] },
+    { "text": "Metadata trạng thái, danh mục (Primer Label).", "src": ["primer"] }
+  ],
+  "dont_use": [
+    { "text": "Làm link, nút hay bất kỳ thứ tương tác nào: người dùng không nhận ra bấm được, tag tĩnh và tag bấm được trông như nhau.", "src": ["govuk", "carbon"] },
+    { "text": "Nhãn do người dùng tạo, mục gỡ được, danh mục/tag người dùng đặt: dùng Chip (Polaris).", "src": ["polaris"] },
+    { "text": "Metadata chỉ để phân loại/nhóm/lọc: dùng Tag thay Lozenge.", "src": ["atl-lozenge"] },
+    { "text": "Badge số đứng một mình không ngữ cảnh: phải kèm label hoặc tooltip.", "src": ["atl-badge"] },
+    { "text": "Tag đa chức năng trong một phần tử: dễ nhầm, dễ bấm nhầm.", "src": ["carbon"] }
+  ],
+  "vs": [
+    { "component": "Chip / Clickable chip", "diff": "Polaris tách 3: Badge (trạng thái hệ thống), Chip (nhãn tĩnh), Clickable chip (bấm, gỡ, link, mở dialog; dùng cho filter tag, lựa chọn đã chọn).", "src": ["polaris", "polaris-cchip"] },
+    { "component": "Filter chip", "diff": "Material: chip lọc nội dung (vd danh mục mua sắm), thay cho toggle button/checkbox; có selected, removable, disabled. Assist/Input/Suggestion là các loại chip khác.", "src": ["material-chip"] },
+    { "component": "Tag (Carbon)", "diff": "Một component 4 type: read-only (≈ badge), dismissible, selectable (bật/tắt, chọn 1 hoặc nhiều, lọc nội dung), operational (mở thêm tag). Selectable và operational có viền để báo tương tác.", "src": ["carbon"] },
+    { "component": "Lozenge vs Badge vs Tag (Atlassian)", "diff": "Lozenge: thuộc tính quan trọng, nổi. Badge: chỉ số. Tag: metadata mô tả để phân loại/lọc. Lozenge không tương tác; cần đổi trạng thái thì dùng lozenge dropdown trigger.", "src": ["atl-lozenge", "atl-badge"] },
+    { "component": "Tag / InteractionTag (Fluent)", "diff": "Tag tĩnh là span không focus; dismissible thành button. InteractionTag có primary + secondary button. Fluent v9 Tag không selectable.", "src": ["fluent"] }
+  ],
+  "anatomy": [
+    { "part": "Container", "note": "Nền màu theo tone. Carbon: selectable/operational thêm viền.", "src": ["carbon"] },
+    { "part": "Label", "note": "1–2 từ, sentence case. Không viết hoa toàn bộ (khó đọc). Không xuống dòng; tràn thì cắt bằng …", "src": ["polaris", "govuk", "atl-lozenge", "carbon"] },
+    { "part": "Icon (tuỳ chọn)", "note": "Bên trái chữ. Carbon: không dùng icon ở size small. Atlassian: icon nghĩa rõ, dùng tiết kiệm.", "src": ["polaris", "carbon", "atl-lozenge"] },
+    { "part": "Close / remove icon", "note": "Chỉ có ở biến thể dismissible/removable; khi đó không còn là badge read-only.", "src": ["carbon", "polaris-cchip", "fluent"] },
+    { "part": "Trailing metric", "note": "Atlassian: lozenge có thể chứa badge số (trailingMetric), chỉ với màu semantic.", "src": ["atl-lozenge"] }
+  ],
+  "states": [
+    { "state": "Enabled", "note": "Read-only chỉ có enabled / disabled / skeleton.", "src": ["carbon"] },
+    { "state": "Disabled", "note": "Không bắt buộc tương phản WCAG.", "src": ["carbon", "polaris-cchip", "material-chip", "fluent"] },
+    { "state": "Skeleton", "note": "Lúc tải.", "src": ["carbon"] },
+    { "state": "Hover · Focus", "note": "Chỉ có ở loại tương tác (selectable, dismissible, operational, clickable chip).", "src": ["carbon", "polaris-cchip"] },
+    { "state": "Selected", "note": "Chỉ có ở Carbon selectable tag và Material filter chip (selected). Badge/Lozenge/Label/GOV.UK tag không có.", "src": ["carbon", "material-chip"] },
+    { "state": "Soft-disabled", "note": "Material: disabled nhưng vẫn focus được để screen reader thấy.", "src": ["material-chip"] }
+  ],
+  "variants": [
+    { "name": "tone", "values": "auto / neutral / info / success / caution / warning / critical", "note": "Cùng trạng thái cùng tone trong cả app.", "src": ["polaris"] },
+    { "name": "appearance", "values": "danger / warning / success / information / discovery / neutral (+ …Bold, inverse)", "note": "Bold chỉ cho mức nổi cao như số thông báo.", "src": ["atl-badge"] },
+    { "name": "appearance (Lozenge)", "values": "semantic (vd success) / accent (vd accent-red)", "note": "Accent không mang nghĩa, cho nội dung người dùng tạo.", "src": ["atl-lozenge"] },
+    { "name": "variant", "values": "default / primary / secondary / accent / success / attention / severe / danger / done / sponsors", "note": "", "src": ["primer"] },
+    { "name": "Colour (class)", "values": "grey / green / teal / blue / purple / magenta / red / orange / yellow", "note": "Nền nhạt chữ đậm; nền đậm chữ trắng làm người dùng tưởng là nút.", "src": ["govuk"] },
+    { "name": "type", "values": "read-only / dismissible / selectable / operational", "note": "Selectable chỉ dùng core token, không dùng màu theo danh mục.", "src": ["carbon"] },
+    { "name": "size", "values": "base / large / large-100", "note": "base trong bảng/list; large cho trạng thái chính đứng riêng.", "src": ["polaris"] },
+    { "name": "size", "values": "small / medium (mặc định) / large", "note": "Nhóm tag cách nhau 8px.", "src": ["carbon"] },
+    { "name": "size · shape", "values": "extra-small / small / medium · rounded / circular", "note": "appearance filled / outline / brand.", "src": ["fluent"] }
+  ],
+  "naming_props": {
+    "columns": ["Polaris", "Atlassian", "Primer", "Carbon", "Material (filter chip)"],
+    "rows": [
+      { "concept": "Tên component", "values": ["s-badge · s-chip · s-clickable-chip", "Badge · Lozenge · Tag", "Label · CounterLabel · Token", "Tag (type)", "md-filter-chip"] },
+      { "concept": "Màu / nghĩa", "values": ["tone", "appearance", "variant", "type + color token", "—"] },
+      { "concept": "Kích thước", "values": ["size", "—", "size", "size", "—"] },
+      { "concept": "Đang chọn", "values": ["— (không có)", "— (không có)", "—", "selected (selectable)", "selected"] },
+      { "concept": "Gỡ bỏ", "values": ["removable (clickable chip)", "Tag", "Token", "dismissible", "removable"] },
+      { "concept": "Disabled", "values": ["disabled (clickable chip)", "—", "—", "disabled", "disabled · soft-disabled"] }
+    ],
+    "recommendation": "CategoryChip không nên dựa trên badge: badge/lozenge/label/GOV.UK tag đều không tương tác và không có state selected [govuk, atl-lozenge, polaris]. Thứ chọn 1 chạm, chọn nhiều để lọc là Carbon Tag selectable (enabled/hover/focus/selected/disabled, có viền) hoặc Material filter chip (selected, removable, disabled) [carbon, material-chip]; Polaris cũng chuyển mọi thứ người dùng chọn/gỡ sang Clickable chip [polaris-cchip]. Gợi ý đặt tên prop `selected`, `disabled`, `onPress`; chip 'Tất cả' là biến thể operational của Carbon (mở thêm lựa chọn) chứ không phải selectable (không phải từ nguồn: cách map vào iOS là ý riêng)."
+  },
+  "a11y": [
+    { "text": "Không dùng màu đơn lẻ để truyền thông tin; cùng trạng thái cùng màu ở mọi chỗ (WCAG 1.4.1).", "src": ["govuk", "atl-lozenge"] },
+    { "text": "Selectable tag luôn giữ tương phản cao để phân biệt chọn/không chọn.", "src": ["carbon"] },
+    { "text": "Read-only không có tương tác bàn phím; selectable: Tab focus container, Enter/Space bật tắt; dismissible: Tab vào nút đóng.", "src": ["carbon"] },
+    { "text": "Badge/lozenge không focus được nên chữ bị cắt không đọc được qua tooltip: giữ nhãn ngắn.", "src": ["atl-lozenge", "polaris"] },
+    { "text": "Chip phải nằm trong chip set có aria-label; chip cần tên rõ hơn thì thêm aria-label riêng.", "src": ["material-chip"] },
+    { "text": "Badge số định dạng theo locale (Intl.NumberFormat) và phải có label/tooltip nói đếm cái gì.", "src": ["atl-badge"] },
+    { "text": "Nhãn dùng tính từ, không dùng động từ (động từ gợi là bấm được).", "src": ["govuk"] }
+  ],
+  "sources": {
+    "carbon": { "name": "Carbon — Tag usage", "url": "https://carbondesignsystem.com/components/tag/usage/" },
+    "govuk": { "name": "GOV.UK Design System — Tag", "url": "https://design-system.service.gov.uk/components/tag/" },
+    "atl-lozenge": { "name": "Atlassian — Lozenge usage", "url": "https://atlassian.design/components/lozenge/usage" },
+    "atl-badge": { "name": "Atlassian — Badge usage", "url": "https://atlassian.design/components/badge/usage" },
+    "polaris": { "name": "Polaris (App Home) — Badge", "url": "https://shopify.dev/docs/api/app-home/web-components/feedback-and-status-indicators/badge" },
+    "polaris-cchip": { "name": "Polaris (App Home) — Clickable chip", "url": "https://shopify.dev/docs/api/app-home/web-components/actions/clickable-chip" },
+    "primer": { "name": "Primer — Label", "url": "https://primer.style/design/components/label" },
+    "material-chip": { "name": "Material Web — Chips docs", "url": "https://github.com/material-components/material-web/blob/main/docs/components/chip.md" },
+    "fluent": { "name": "Fluent UI v9 — Tags spec (GitHub)", "url": "https://github.com/microsoft/fluentui/blob/master/packages/react-components/react-tags/library/docs/Spec.md" }
+  },
+  "not_covered": "Spectrum badge (404) và m3.material.io (SPA) chưa lấy. Atlassian tab Code (isBold, max) và Primer tab Accessibility chưa đọc. Material Web doc không nói dấu tick khi selected (chỉ có slot selected-icon). Không DS nào nói rõ selected = viền + tick; Carbon chỉ nói selectable có viền và giữ tương phản cao."
+}
